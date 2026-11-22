@@ -12,9 +12,16 @@ const DIST = process.env.DIST ?? join(process.cwd(), 'dist');
 const CACHE = process.env.CACHE_DIR ?? join(process.cwd(), '.cache');
 const MAX_CHARS = 80_000;
 const PER_HOUR = Number(process.env.RATE_PER_HOUR ?? 20);
-const rules: LibraryRule[] = JSON.parse(readFileSync(join(process.cwd(), 'src/rules.json'), 'utf8'));
+const rules: LibraryRule[] = JSON.parse(readFileSync(process.env.RULES ?? join(process.cwd(), 'src/rules.json'), 'utf8'));
 mkdirSync(CACHE, { recursive: true });
 
+const DAILY_CAP = Number(process.env.DAILY_CAP ?? 300);
+let day = new Date().toISOString().slice(0, 10), dayCount = 0;
+function overDailyCap() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (today !== day) { day = today; dayCount = 0; }
+  return ++dayCount > DAILY_CAP;
+}
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
   const now = Date.now();
@@ -37,7 +44,7 @@ async function readBody(req: IncomingMessage, limit: number): Promise<string> {
 }
 
 async function handleAnalyze(req: IncomingMessage, res: ServerResponse) {
-  const ip = (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0].trim() ?? req.socket.remoteAddress ?? '?';
+  const ip = (req.headers['x-real-ip'] as string | undefined) ?? req.socket.remoteAddress ?? '?';
   let body: { pages?: { page: number; text: string }[]; lang?: string };
   try { body = JSON.parse(await readBody(req, MAX_CHARS * 2)); }
   catch (e) { return send(res, (e as Error).message === 'too-large' ? 413 : 400, JSON.stringify({ error: (e as Error).message === 'too-large' ? 'too-large' : 'bad-request' })); }
@@ -50,6 +57,7 @@ async function handleAnalyze(req: IncomingMessage, res: ServerResponse) {
   const file = join(CACHE, key + '.json');
   if (existsSync(file)) return send(res, 200, readFileSync(file));
   if (limited(ip)) return send(res, 429, JSON.stringify({ error: 'rate-limited' }));
+  if (overDailyCap()) return send(res, 503, JSON.stringify({ error: 'model-unavailable' }));
   try {
     const t0 = Date.now();
     const report = await analyze(pages, rules, undefined, lang);

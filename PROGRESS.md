@@ -11,5 +11,9 @@
 - 待做：自建评测集（约 30 份）出硬数字；部署免登录链接；CoDesign 封面与视频；ChatGPT 评审会；README 与 AI 使用声明；提交。
 - 11-22 用户选定方向 A（Leaseproof）；三套色板 + 首页效果图已出（design/），等用户选色板；报名已完成（11-22 用户点 Register，页面显示 Start project）。
 
+## 线上
+- 评委链接：https://leaseproof.43-160-214-187.sslip.io （11-22 上线；新加坡共用服务器，容器 leaseproof 绑 127.0.0.1:18890，nginx 站点 leaseproof，certbot 证书；密钥在 /etc/leaseproof/leaseproof.env；`app/deploy.sh` 部署，自检失败自动回滚到上一版）。保持到 12-16 公布结果之后。
+- 限流：每 IP 每小时 20 次，全站每天 150 次模型调用；示例合同结果打包在页面里，不消耗调用。
+
 ## 已知问题
 - 主办方为首届学生组织，奖金兑付方式待确认。
