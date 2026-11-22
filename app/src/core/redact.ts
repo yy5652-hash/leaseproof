@@ -1,0 +1,38 @@
+// In-browser redaction: personal identifiers are replaced before any text leaves the device.
+// Money amounts, dates and durations are kept because the checks need them.
+
+export interface Redaction { kind: string; count: number }
+export interface RedactResult { text: string; redactions: Redaction[] }
+
+const PATTERNS: [string, RegExp, string][] = [
+  ['email', /[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[EMAIL]'],
+  ['iban', /\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}\b/g, '[ACCOUNT]'],
+  ['sort-code', /\b\d{2}-\d{2}-\d{2}\b/g, '[SORT-CODE]'],
+  ['account', /\b(?:account|acct)\s*(?:no\.?|number|#)?\s*[:.]?\s*\d{6,12}\b/gi, '[ACCOUNT]'],
+  ['phone', /(?:\+?\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)|\d{2,5})[\s.-]?\d{3,4}[\s.-]?\d{3,4}\b/g, '[PHONE]'],
+  ['uk-postcode', /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/g, '[POSTCODE]'],
+  ['us-ssn', /\b\d{3}-\d{2}-\d{4}\b/g, '[SSN]'],
+  ['street', /\b\d{1,5}\s+(?:[A-Z][a-z]+\s){1,3}(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Place|Pl|Drive|Dr|Court|Ct|Boulevard|Blvd|Way|Terrace|Gardens|Square|Sq)\b\.?/g, '[ADDRESS]'],
+];
+
+// "Tenant: Jane Smith", "Landlord(s): Acme Lettings Ltd", "between John Doe ("the Tenant")"
+const NAMED_PARTY = /\b((?:Tenant|Landlord|Lessee|Lessor|Guarantor|Agent)\(?s?\)?(?:'s name)?\s*[:\-]\s*)([A-Z][\w'.-]+(?:\s+[A-Z][\w'.-]+){0,4})/g;
+const DEFINED_PARTY = /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3})(\s*\(\s*"?(?:the\s+)?"?(?:Tenant|Landlord|Guarantor)s?"?\s*\))/g;
+
+export function redact(input: string): RedactResult {
+  const counts = new Map<string, number>();
+  const bump = (k: string, n = 1) => counts.set(k, (counts.get(k) ?? 0) + n);
+  let text = input;
+  text = text.replace(NAMED_PARTY, (_m, label: string) => { bump('name'); return `${label}[NAME]`; });
+  text = text.replace(DEFINED_PARTY, (_m, _n, tail: string) => { bump('name'); return `[NAME]${tail}`; });
+  for (const [kind, re, token] of PATTERNS) {
+    text = text.replace(re, (m) => {
+      // keep money amounts like "1,250.00" that the phone regex could catch
+      if (kind === 'phone' && /[£$€]|\d,\d{3}/.test(m)) return m;
+      if (kind === 'phone' && m.replace(/\D/g, '').length < 9) return m;
+      bump(kind);
+      return token;
+    });
+  }
+  return { text, redactions: [...counts].map(([kind, count]) => ({ kind, count })) };
+}
