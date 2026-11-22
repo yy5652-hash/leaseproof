@@ -17,7 +17,8 @@
     "utilities, council tax, TV licence, communications"
    ]
   },
-  "check_type": "prohibited_term"
+  "check_type": "prohibited_term",
+  "title_zh": "禁止收取的费用（只允许附表 1 所列款项）"
  },
  {
   "id": "eng-tfa-deposit-cap",
@@ -31,7 +32,8 @@
    "weeks_high_rent": 6,
    "rent_threshold_gbp": 50000
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "押金超过法定上限"
  },
  {
   "id": "eng-tfa-holding-deposit-cap",
@@ -43,7 +45,8 @@
   "params": {
    "weeks": 1
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "定金超过一周房租"
  },
  {
   "id": "eng-tfa-default-late-rent",
@@ -56,7 +59,8 @@
    "days_late_min": 14,
    "interest_above_boe_base_pct": 3
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "逾期房租罚款（逾期满 14 天后才可收）"
  },
  {
   "id": "eng-tfa-lost-keys",
@@ -68,7 +72,8 @@
   "params": {
    "cap": "reasonable costs, evidenced"
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "丢失钥匙只能收合理且有凭据的费用"
  },
  {
   "id": "eng-tfa-variation-assignment-fee",
@@ -81,7 +86,8 @@
    "cap_gbp": 50,
    "or": "reasonable costs if greater"
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "变更或转让租约费用上限"
  },
  {
   "id": "eng-tfa-holding-deposit-repay",
@@ -94,7 +100,8 @@
    "repay_days": 7,
    "agreement_deadline_days": 15
   },
-  "check_type": "notice"
+  "check_type": "notice",
+  "title_zh": "定金须按期退还"
  },
  {
   "id": "eng-ha2004-deposit-protection",
@@ -106,7 +113,8 @@
   "params": {
    "prescribed_information_days": 30
   },
-  "check_type": "required_term"
+  "check_type": "required_term",
+  "title_zh": "押金须存入官方保护计划"
  },
  {
   "id": "eng-rra-periodic-no-fixed-term",
@@ -118,7 +126,8 @@
   "params": {
    "max_rent_period": "monthly or 28 days"
   },
-  "check_type": "void_term"
+  "check_type": "void_term",
+  "title_zh": "固定租期无效，租约按月滚动"
  },
  {
   "id": "eng-rra-tenant-notice-two-months",
@@ -130,7 +139,8 @@
   "params": {
    "months": 2
   },
-  "check_type": "notice"
+  "check_type": "notice",
+  "title_zh": "租客提前两个月通知即可退租"
  },
  {
   "id": "eng-rra-rent-in-advance",
@@ -144,7 +154,8 @@
    "initial_rent_days": 28,
    "gov_guide_summary_months": 1
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "预付房租受限"
  },
  {
   "id": "eng-rra-rent-increase-s13",
@@ -157,7 +168,8 @@
    "min_gap_weeks": 52,
    "notice_months_per_gov_roadmap": 2
   },
-  "check_type": "notice"
+  "check_type": "notice",
+  "title_zh": "涨租每年最多一次，须走第 13 条通知"
  },
  {
   "id": "eng-rra-rent-bidding-ban",
@@ -167,7 +179,8 @@
   "citation": "Renters' Rights Act 2025 s.56(3) (Chapter 6 of Part 1); SI 2026/421 reg 3",
   "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/56/enacted",
   "params": {},
-  "check_type": "prohibited_term"
+  "check_type": "prohibited_term",
+  "title_zh": "禁止竞价抬租"
  },
  {
   "id": "eng-rra-no-child-benefit-bans",
@@ -183,7 +196,8 @@
     35
    ]
   },
-  "check_type": "prohibited_term"
+  "check_type": "prohibited_term",
+  "title_zh": "不得一律拒绝有孩子或领福利的租客"
  },
  {
   "id": "eng-rra-pet-request",
@@ -195,7 +209,8 @@
   "params": {
    "response_days": 28
   },
-  "check_type": "required_term"
+  "check_type": "required_term",
+  "title_zh": "租客有权申请养宠物"
  },
  {
   "id": "nyc-gol-7108-deposit-cap",
@@ -207,7 +222,8 @@
   "params": {
    "months": 1
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "押金不得超过一个月房租"
  },
  {
   "id": "nyc-gol-7108-return-14-days",
@@ -219,7 +235,8 @@
   "params": {
    "days": 14
   },
-  "check_type": "notice"
+  "check_type": "notice",
+  "title_zh": "搬走后 14 天内退押金并附明细"
  },
  {
   "id": "nyc-rpl-238a-late-fee",
@@ -233,7 +250,8 @@
    "max_usd": 50,
    "max_pct_of_rent": 5
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "逾期费上限（宽限 5 天，最多 50 美元或 5%）"
  },
  {
   "id": "nyc-rpl-238a-application-fee",
@@ -246,7 +264,8 @@
    "max_usd": 20,
    "recent_check_days": 30
   },
-  "check_type": "numeric_cap"
+  "check_type": "numeric_cap",
+  "title_zh": "申请费只能收背景调查费，最多 20 美元"
  },
  {
   "id": "nyc-fare-act-broker-fee",
@@ -260,7 +279,8 @@
    "civil_penalty_subsequent_usd": 2000,
    "disclosure_retention_years": 3
   },
-  "check_type": "prohibited_term"
+  "check_type": "prohibited_term",
+  "title_zh": "房东方中介费不得转嫁租客（FARE 法案）"
  },
  {
   "id": "nyc-rpl-227e-mitigate",
@@ -270,7 +290,8 @@
   "citation": "Real Property Law s.227-e",
   "source_url": "https://www.nysenate.gov/legislation/laws/RPP/227-E",
   "params": {},
-  "check_type": "void_term"
+  "check_type": "void_term",
+  "title_zh": "租客提前搬走，房东须尽力转租减损"
  },
  {
   "id": "nyc-rpl-235b-habitability",
@@ -280,7 +301,8 @@
   "citation": "Real Property Law s.235-b(1)-(2)",
   "source_url": "https://www.nysenate.gov/legislation/laws/RPP/235-B",
   "params": {},
-  "check_type": "void_term"
+  "check_type": "void_term",
+  "title_zh": "宜居保证不可放弃"
  },
  {
   "id": "nyc-gol-5321-negligence",
@@ -290,7 +312,8 @@
   "citation": "General Obligations Law s.5-321",
   "source_url": "https://www.nysenate.gov/legislation/laws/GOB/5-321",
   "params": {},
-  "check_type": "void_term"
+  "check_type": "void_term",
+  "title_zh": "免除房东自身过失责任的条款无效"
  },
  {
   "id": "nyc-rpl-234-attorney-fees",
@@ -300,7 +323,8 @@
   "citation": "Real Property Law s.234(1)",
   "source_url": "https://www.nysenate.gov/legislation/laws/RPP/234",
   "params": {},
-  "check_type": "required_term"
+  "check_type": "required_term",
+  "title_zh": "律师费条款对租客同样适用"
  },
  {
   "id": "nyc-gol-7103-deposit-trust",
@@ -312,7 +336,8 @@
   "params": {
    "interest_account_units": 6
   },
-  "check_type": "required_term"
+  "check_type": "required_term",
+  "title_zh": "押金须信托保管，不得混用"
  },
  {
   "id": "nyc-rpl-226c-renewal-notice",
@@ -327,7 +352,8 @@
    "days_over_2y": 90,
    "increase_threshold_pct": 5
   },
-  "check_type": "notice"
+  "check_type": "notice",
+  "title_zh": "不续约或涨租超 5% 须提前通知"
  },
  {
   "id": "nyc-rpl-235e-late-notice",
@@ -339,6 +365,18 @@
   "params": {
    "days": 5
   },
-  "check_type": "notice"
+  "check_type": "notice",
+  "title_zh": "逾期 5 天须书面通知租客"
+ },
+ {
+  "id": "eng-rra-s21-abolished",
+  "jurisdiction": "england",
+  "title": "No-fault eviction (section 21) abolished",
+  "rule": "From 1 May 2026 assured shorthold tenancies are abolished, so a landlord of a private tenancy in England can no longer end it with a section 21 'no-fault' notice; possession needs a section 8 ground.",
+  "citation": "Renters' Rights Act 2025 s.2(b) (omits Housing Act 1988 Part 1 Chapter 2, incl. s.21); SI 2026/421 reg 2(a)",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/2",
+  "params": {},
+  "check_type": "void_term",
+  "title_zh": "无过错驱逐（第 21 条）已废除"
  }
 ]

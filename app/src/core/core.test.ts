@@ -37,6 +37,11 @@ describe('redact', () => {
     expect(r.text).toContain('£1,300.00');
     expect(r.redactions.map(x => x.kind).sort()).toEqual(['email', 'name', 'phone', 'sort-code', 'street', 'uk-postcode'].sort());
   });
+  it('redacts US addresses with ordinal streets and ZIP codes', () => {
+    const r = redact('Apartment 5B at 340 East 12th Street, New York, NY 10003. Rent $2,400.00 per month.');
+    expect(r.text).not.toMatch(/340 East|10003/);
+    expect(r.text).toContain('$2,400.00');
+  });
   it('redacts defined parties', () => {
     expect(redact('between Acme Lettings ("the Landlord") and').text).toContain('[NAME] ("the Landlord")');
   });

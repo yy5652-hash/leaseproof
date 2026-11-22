@@ -33,11 +33,11 @@ ${lines}
 For each finding:
 - quote: copy the exact words from the lease (one sentence or clause). Never paraphrase, fix typos or join text from different places; findings whose quote is not in the lease are discarded.
 - severity: "illegal" when the clause breaks the rule as written, "risky" when it depends on facts not in the lease, "check" when the tenant should ask about it.
-- explanation: plain English for a student, no legal advice beyond what the rule says.
+- explanation: plain language for a student, no legal advice beyond what the rule says.
 Report each problem once. If nothing matches, return an empty list.`;
 }
 
-export async function extract(leaseText: string, rules: RuleForModel[], client = new Anthropic()): Promise<{ data: Extraction; usage: unknown; refused: boolean }> {
+export async function extract(leaseText: string, rules: RuleForModel[], lang: 'en' | 'zh' = 'en', client = new Anthropic()): Promise<{ data: Extraction; usage: unknown; refused: boolean }> {
   const ids = rules.map(r => r.id) as [string, ...string[]];
   const res = await client.beta.messages.parse({
     model: MODEL,
@@ -46,7 +46,7 @@ export async function extract(leaseText: string, rules: RuleForModel[], client =
     fallbacks: 'default',
     output_config: { effort: 'medium', format: betaZodOutputFormat(findingSchema(ids)) },
     system: [{ type: 'text', text: systemPrompt(rules), cache_control: { type: 'ephemeral', ttl: '1h' } }],
-    messages: [{ role: 'user', content: `Lease text (pages separated by form feeds):\n\n${leaseText}` }],
+    messages: [{ role: 'user', content: `Write every explanation in ${lang === 'zh' ? 'Simplified Chinese' : 'English'}; quotes stay in the lease's own words.\n\nLease text (pages separated by form feeds):\n\n${leaseText}` }],
   });
   if (res.stop_reason === 'refusal' || !res.parsed_output) {
     return { data: { jurisdiction: 'other', findings: [] }, usage: res.usage, refused: true };

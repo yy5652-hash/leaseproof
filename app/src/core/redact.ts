@@ -11,8 +11,9 @@ const PATTERNS: [string, RegExp, string][] = [
   ['account', /\b(?:account|acct)\s*(?:no\.?|number|#)?\s*[:.]?\s*\d{6,12}\b/gi, '[ACCOUNT]'],
   ['phone', /(?:\+?\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)|\d{2,5})[\s.-]?\d{3,4}[\s.-]?\d{3,4}\b/g, '[PHONE]'],
   ['uk-postcode', /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/g, '[POSTCODE]'],
+  ['us-zip', /\b(?:NY|NJ|CA|MA|PA|CT|IL|TX|DC|WA)\s+\d{5}(?:-\d{4})?\b/g, '[ZIP]'],
   ['us-ssn', /\b\d{3}-\d{2}-\d{4}\b/g, '[SSN]'],
-  ['street', /\b\d{1,5}\s+(?:[A-Z][a-z]+\s){1,3}(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Place|Pl|Drive|Dr|Court|Ct|Boulevard|Blvd|Way|Terrace|Gardens|Square|Sq)\b\.?/g, '[ADDRESS]'],
+  ['street', /\b\d{1,5}[A-Z]?\s+(?:(?:[A-Z][a-z]+|\d{1,3}(?:st|nd|rd|th))\s){1,4}(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Place|Pl|Drive|Dr|Court|Ct|Boulevard|Blvd|Way|Terrace|Gardens|Square|Sq)\b\.?/g, '[ADDRESS]'],
 ];
 
 // "Tenant: Jane Smith", "Landlord(s): Acme Lettings Ltd", "between John Doe ("the Tenant")"

@@ -5,7 +5,7 @@ import { findRent, findDeposits, weeksOfRent } from '../src/core/money';
 import { extract, type RuleForModel } from './extract';
 
 export interface Finding {
-  rule_id: string; title: string; citation: string; source_url?: string;
+  rule_id: string; title: string; title_zh?: string; citation: string; source_url?: string;
   quote: string; page?: number; clause?: string;
   severity: 'illegal' | 'risky' | 'check'; explanation: string;
   amount: number | null; origin: 'computed' | 'model';
@@ -15,7 +15,7 @@ export interface Report {
   findings: Finding[]; stats: { proposed: number; verified: number; dropped: number; computed: number };
   refused: boolean;
 }
-export interface LibraryRule extends RuleForModel { source_url?: string; params?: Record<string, number> }
+export interface LibraryRule extends RuleForModel { title_zh?: string; source_url?: string; params?: Record<string, unknown> }
 
 const fmt = (n: number, c: string) => `${c === 'GBP' ? '£' : '$'}${n.toFixed(2).replace(/\.00$/, '')}`;
 
@@ -28,7 +28,7 @@ export function moneyChecks(pages: Page[], jurisdiction: string, rules: Map<stri
   const add = (id: string, quote: string, explanation: string, amount: number) => {
     const r = rules.get(id); if (!r) return;
     const v = verifyQuote(quote, pages, clauses);
-    out.push({ rule_id: id, title: r.title, citation: r.citation, source_url: r.source_url, quote, page: v.page, clause: v.clauseId,
+    out.push({ rule_id: id, title: r.title, title_zh: r.title_zh, citation: r.citation, source_url: r.source_url, quote, page: v.page, clause: v.clauseId,
       severity: 'illegal', explanation, amount, origin: 'computed' });
   };
   for (const d of findDeposits(text, rent)) {
@@ -60,10 +60,10 @@ function guessJurisdiction(text: string): string {
   return 'other';
 }
 
-export async function analyze(pages: Page[], library: LibraryRule[], extractFn = extract): Promise<Report> {
+export async function analyze(pages: Page[], library: LibraryRule[], extractFn: typeof extract = extract, lang: 'en' | 'zh' = 'en'): Promise<Report> {
   const rules = new Map(library.map(r => [r.id, r]));
   const text = pages.map(p => p.text).join('\n\f\n');
-  const { data, refused } = await extractFn(text, library);
+  const { data, refused } = await extractFn(text, library, lang);
   const jurisdiction = data.jurisdiction !== 'other' ? data.jurisdiction : guessJurisdiction(text);
   const computed = moneyChecks(pages, jurisdiction, rules);
   const clauses = segment(pages);
@@ -76,7 +76,7 @@ export async function analyze(pages: Page[], library: LibraryRule[], extractFn =
     // numeric caps are owned by code: skip the model's version of a computed rule
     if (computed.some(c => c.rule_id === f.rule_id)) continue;
     if (verified.some(x => x.rule_id === f.rule_id && x.quote === f.quote)) continue;
-    verified.push({ ...f, title: r.title, citation: r.citation, source_url: r.source_url, page: v.page, clause: v.clauseId, origin: 'model' });
+    verified.push({ ...f, title: r.title, title_zh: r.title_zh, citation: r.citation, source_url: r.source_url, page: v.page, clause: v.clauseId, origin: 'model' });
   }
   const rent = findRent(pages.map(p => p.text).join('\n'));
   const order = { illegal: 0, risky: 1, check: 2 };
