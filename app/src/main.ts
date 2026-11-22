@@ -57,7 +57,7 @@ function home() {
       <h1>${esc(t().title)}</h1>
       <p class="lead">${esc(t().lead)}</p>
       <div class="actions">
-        <label class="btn primary" tabindex="0" role="button" data-act="upload-label">${esc(t().upload)}<input type="file" accept="application/pdf,.pdf,.txt" hidden id="file"></label>
+        <button class="btn primary" data-act="upload">${esc(t().upload)}</button><input type="file" accept="application/pdf,.pdf,.txt" hidden id="file">
         <button class="btn" data-act="paste">${esc(t().paste)}</button>
         <button class="btn ghost" data-act="sample">${esc(t().sample)}</button>
       </div>
@@ -124,7 +124,7 @@ function result(v: Extract<View, { name: 'result' }>) {
   const email = draftEmail(report.findings, cur);
   return `<main class="result">
     <section class="summary" aria-label="Summary">
-      <p class="big">${esc(t().issues(fix.length))}${ask.length ? `<span class="sub">${esc(t().toCheck(ask.length))}</span>` : ''}</p>
+      <h1 class="big">${esc(t().issues(fix.length))}${ask.length ? `<span class="sub">${esc(t().toCheck(ask.length))}</span>` : ''}</h1>
       ${stake > 0 ? `<p class="stake"><span class="num">${esc(money(stake, cur))}</span> ${esc(t().atStake)}</p>` : ''}
       <p class="ok">${esc(t().verified(report.findings.length))}</p>
       ${redactionLine(redactions)}
@@ -138,7 +138,7 @@ function result(v: Extract<View, { name: 'result' }>) {
     </article>
     ${report.findings.length ? `<section class="email"><h2>${esc(t().emailTitle)}</h2><p class="fine">${esc(t().emailNote)}</p>
       <textarea id="email" rows="14" spellcheck="true">${esc(email)}</textarea>
-      <div class="actions"><button class="btn primary" data-act="copy">${esc(t().copy)}</button><button class="btn ghost" data-act="home">${esc(t().again)}</button></div></section>` : `<div class="actions center"><button class="btn primary" data-act="home">${esc(t().again)}</button></div>`}
+      <div class="actions"><button class="btn primary" data-act="copy" aria-live="polite">${esc(t().copy)}</button><button class="btn ghost" data-act="home">${esc(t().again)}</button></div></section>` : `<div class="actions center"><button class="btn primary" data-act="home">${esc(t().again)}</button></div>`}
   </main>`;
 }
 
@@ -192,16 +192,13 @@ app.addEventListener('click', e => {
   }
   const act = el.dataset.act;
   if (act === 'home') { e.preventDefault(); setView({ name: 'home' }); }
+  if (act === 'upload') document.querySelector<HTMLInputElement>('#file')?.click();
   if (act === 'paste') setView({ name: 'paste' });
   if (act === 'sample') void check([{ page: 1, text: sampleText }], true);
   if (act === 'copy') {
     const ta = document.querySelector<HTMLTextAreaElement>('#email')!;
     void navigator.clipboard.writeText(ta.value).then(() => { el.textContent = t().copied; });
   }
-});
-app.addEventListener('keydown', e => {
-  const el = e.target as HTMLElement;
-  if (el.dataset.act === 'upload-label' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); document.querySelector<HTMLInputElement>('#file')?.click(); }
 });
 app.addEventListener('change', e => {
   const input = e.target as HTMLInputElement;

@@ -2,6 +2,7 @@
 // The browser redacts personal details before sending; the server never sees the PDF.
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { analyze, type LibraryRule } from './analyze';
@@ -61,20 +62,23 @@ async function handleAnalyze(req: IncomingMessage, res: ServerResponse) {
   }
 }
 
-function serveStatic(url: string, res: ServerResponse) {
+function serveStatic(req: IncomingMessage, url: string, res: ServerResponse) {
   const path = normalize(decodeURIComponent(url.split('?')[0])).replace(/^(\.\.[/\\])+/, '');
   let file = join(DIST, path);
   if (!file.startsWith(DIST)) return send(res, 403, 'forbidden', 'text/plain');
   if (!existsSync(file) || statSync(file).isDirectory()) file = join(DIST, 'index.html');
   if (!existsSync(file)) return send(res, 404, 'not found', 'text/plain');
   const type = TYPES[extname(file)] ?? 'application/octet-stream';
-  res.writeHead(200, { 'content-type': type, 'cache-control': file.includes('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache' });
-  res.end(readFileSync(file));
+  const headers: Record<string, string> = { 'content-type': type, 'cache-control': file.includes('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache', 'x-content-type-options': 'nosniff' };
+  let body = readFileSync(file);
+  if (/text|javascript|json|svg/.test(type) && /gzip/.test(String(req.headers['accept-encoding'] ?? ''))) { body = gzipSync(body); headers['content-encoding'] = 'gzip'; headers.vary = 'accept-encoding'; }
+  res.writeHead(200, headers);
+  res.end(body);
 }
 
 createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/api/health') return send(res, 200, JSON.stringify({ ok: true, rules: rules.length }));
   if (req.method === 'POST' && req.url === '/api/analyze') { void handleAnalyze(req, res); return; }
-  if (req.method === 'GET') return serveStatic(req.url ?? '/', res);
+  if (req.method === 'GET') return serveStatic(req, req.url ?? '/', res);
   send(res, 405, 'method not allowed', 'text/plain');
 }).listen(PORT, () => console.log(`leaseproof on :${PORT}`));
