@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaseproof mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Palettes extracted from public-domain paintings (see DESIGN.md) */
+:root[data-p=a]{--bg:#f8f1df;--card:#fffcf2;--text:#1d2f45;--muted:#5b6b78;--primary:#2b4a69;--accent:#a8732a;--risk:#a4412c;--ok:#3f6e5a;--line:#e3d8bd;--name:"Hokusai · Under the Wave off Kanagawa, c.1830–32"}
+:root[data-p=b]{--bg:#121c27;--card:#1b2835;--text:#f3efe6;--muted:#b8b0a0;--primary:#d4a35c;--on:#121c27;--accent:#d4a35c;--risk:#e08a74;--ok:#9cc29a;--line:#2e3d4c;--name:"Vermeer · Young Woman with a Water Pitcher, c.1662"}
+:root[data-p=c]{--bg:#eef4f5;--card:#ffffff;--text:#1b2f38;--muted:#516671;--primary:#305769;--accent:#2f7d8c;--risk:#a2453a;--ok:#3c7a63;--line:#d3e0e3;--name:"Monet · Water Lilies, 1906"}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 48px}
+.logo{font:600 22px Fraunces,serif;color:var(--primary);display:flex;gap:8px;align-items:center}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--primary);display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;left:6px;top:4px;width:6px;height:10px;border:solid var(--card);border-width:0 2px 2px 0;transform:rotate(45deg)}
+nav .r{display:flex;gap:24px;color:var(--muted);font-size:14px;align-items:center}
+.pill{border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+main{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;padding:32px 48px 48px;max-width:1440px;margin:auto}
+h1{font:600 52px/1.08 Fraunces,serif;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{margin:16px 0 28px;color:var(--muted);font-size:18px;max-width:30em}
+.drop{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center}
+.btn{display:inline-block;background:var(--primary);color:var(--on,#fff);border-radius:10px;padding:12px 20px;font-weight:600;margin-top:12px}
+.trust{display:flex;gap:24px;margin-top:20px;font-size:14px;color:var(--muted)}
+.trust b{color:var(--text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.score{font:600 15px Inter;color:var(--risk)}
+.flag{border-left:4px solid var(--risk);padding:12px 16px;margin:12px 0;background:var(--bg);border-radius:0 10px 10px 0}
+.flag.ok{border-color:var(--ok)}
+.flag h3{font-size:15px;margin-bottom:6px}
+q{display:block;font-size:14px;background:color-mix(in srgb,var(--accent) 16%,transparent);padding:6px 8px;border-radius:6px;quotes:none}
+.src{font-size:13px;color:var(--primary);margin-top:6px}
+.tag{font-size:12px;color:var(--ok);font-weight:600}
+footer{padding:0 48px 24px;font-size:12px;color:var(--muted)}
+</style></head>
+<body>
+<script>document.documentElement.dataset.p=new URLSearchParams(location.search).get('p')||'a'</script>
+<nav><div class="logo"><i></i>Leaseproof</div><div class="r"><span>How it works</span><span>Accuracy</span><span class="pill">EN · 中文</span></div></nav>
+<main>
+<section>
+<h1>Read your lease <em>before</em> it costs you.</h1>
+<p class="sub">For students renting abroad. Upload a tenancy agreement and see every illegal fee, deposit trap and notice clause — each one quoted from your contract and linked to the law.</p>
+<div class="drop"><b>Drop your lease PDF here</b><div style="color:var(--muted);font-size:14px">Names, addresses and account numbers are removed in your browser first</div><span class="btn">Check my lease</span></div>
+<div class="trust"><span><b>England &amp; NYC</b> rules</span><span><b>Every quote</b> verified word-for-word</span><span><b>No sign-up</b></span></div>
+</section>
+<section class="card">
+<div class="head"><b>Sample result · 12-month AST, London</b><span class="score">3 issues · £410 at stake</span></div>
+<div class="flag"><h3>Banned fee: tenancy renewal charge</h3>
+<q>“The Tenant shall pay a renewal fee of £180 upon any extension of this Agreement.”</q>
+<div class="src">Tenant Fees Act 2019, s.1 &amp; Sch.1 → legislation.gov.uk</div><span class="tag">✓ Quote found on page 4, clause 7.2</span></div>
+<div class="flag"><h3>Deposit above the legal cap</h3>
+<q>“A deposit equal to six (6) weeks’ rent shall be paid…”</q>
+<div class="src">Tenant Fees Act 2019, Sch.1 para 2 — cap is 5 weeks</div><span class="tag">✓ Quote found on page 2, clause 3.1</span></div>
+<div class="flag ok"><h3>Break clause looks standard</h3>
+<q>“Either party may end this tenancy after month 6 on two months’ notice.”</q><span class="tag">✓ Quote found on page 5, clause 11</span></div>
+<span class="btn">Draft an email to my landlord</span>
+</section>
+</main>
+<footer>Mockup · palette from <span id="n"></span></footer>
+<script>document.getElementById('n').textContent=getComputedStyle(document.documentElement).getPropertyValue('--name').replace(/"/g,'')</script>
+</body></html>
