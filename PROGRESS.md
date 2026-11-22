@@ -7,7 +7,8 @@
 
 ## 下一步
 - 11-22 方向 A、色板 A（北斋）已定；后端核心（脱敏、条款切分、逐字校验、押金计算、Claude 抽取）已跑通，见 EXPERIMENTS.md。
-- 待做：补 s.21 规则；自建评测集（约 30 份）；前端（等 frontend-design 等插件）；部署（免登录）。
+- 11-22 网站第一版完成（app/，本地 `cd app && npm run build && npx tsx --env-file=../.env server/server.ts` → localhost:8787）：上传 PDF / 粘贴 / 示例三入口，批注式结果页，中英双语，深浅色，手机适配，邮件草稿；Lighthouse 100/100/100/100；Design 插件无障碍审查 + 设计评审已改完。
+- 待做：自建评测集（约 30 份）出硬数字；部署免登录链接；CoDesign 封面与视频；ChatGPT 评审会；README 与 AI 使用声明；提交。
 - 11-22 用户选定方向 A（Leaseproof）；三套色板 + 首页效果图已出（design/），等用户选色板；报名已完成（11-22 用户点 Register，页面显示 Start project）。
 
 ## 已知问题

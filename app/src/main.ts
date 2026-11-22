@@ -129,9 +129,10 @@ function result(v: Extract<View, { name: 'result' }>) {
       <p class="ok">${esc(t().verified(report.findings.length))}</p>
       ${redactionLine(redactions)}
       ${report.findings.length === 0 ? `<p class="empty">${esc(t().none)}</p>` : ''}
+      ${report.findings.length ? `<ul class="jump">${rows.flatMap((r, i) => r.fs.map(f => `<li class="sev-${f.severity}"><a href="#row-${i}">${esc(title(f))}</a>${f.clause && f.clause !== '0' ? `<span>${esc(lang === 'zh' ? `第 ${f.clause} 条` : `clause ${f.clause}`)}</span>` : ''}</li>`)).join('')}</ul>` : ''}
     </section>
     <article class="paper doc">
-      ${rows.map(r => `<div class="clause${r.fs.length ? ' marked sev-' + r.fs[0].severity : ''}${r.head ? ' head' : ''}">
+      ${rows.map((r, i) => `<div class="clause${r.fs.length ? ' marked sev-' + r.fs[0].severity : ''}${r.head ? ' head' : ''}" id="row-${i}">
           <p class="lease">${highlight(r.text, r.fs.map(f => f.quote))}</p>
           ${r.fs.length ? `<div class="notes">${r.fs.map(note).join('')}</div>` : ''}
         </div>`).join('')}

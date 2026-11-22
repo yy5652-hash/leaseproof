@@ -88,6 +88,15 @@ textarea { width: 100%; font: 400 16px/1.55 var(--serif); color: var(--ink); bac
 .stake .num { font-weight: 700; font-size: 26px; color: var(--ochre); }
 .summary .ok { margin: 4px 0; }
 .empty { max-width: 40em; }
+.jump { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 32px; max-width: 980px; }
+.jump li { padding: 6px 0 6px 14px; border-left: 3px solid var(--prussian); display: flex; justify-content: space-between; gap: 12px; }
+.jump li.sev-illegal { border-color: var(--risk); }
+.jump li.sev-check { border-color: var(--foam); }
+.jump a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.jump a:hover { text-decoration: underline; }
+.jump span { color: var(--foam); font-size: 14px; white-space: nowrap; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .doc { padding: 40px 0; }
 .email { max-width: 760px; padding: 48px 0 0; }
 .email textarea { font: 400 15px/1.55 var(--sans); }
