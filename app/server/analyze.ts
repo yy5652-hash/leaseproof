@@ -1,0 +1,89 @@
+// Full check: deterministic money rules + model findings, then every quote is
+// verified against the original text. Unverified findings never reach the user.
+import { segment, verifyQuote, type Page } from '../src/core/text';
+import { findRent, findDeposits, weeksOfRent } from '../src/core/money';
+import { extract, type RuleForModel } from './extract';
+
+export interface Finding {
+  rule_id: string; title: string; citation: string; source_url?: string;
+  quote: string; page?: number; clause?: string;
+  severity: 'illegal' | 'risky' | 'check'; explanation: string;
+  amount: number | null; origin: 'computed' | 'model';
+}
+export interface Report {
+  jurisdiction: string; rent?: { perMonth: number; perWeek: number; currency: string };
+  findings: Finding[]; stats: { proposed: number; verified: number; dropped: number; computed: number };
+  refused: boolean;
+}
+export interface LibraryRule extends RuleForModel { source_url?: string; params?: Record<string, number> }
+
+const fmt = (n: number, c: string) => `${c === 'GBP' ? '£' : '$'}${n.toFixed(2).replace(/\.00$/, '')}`;
+
+export function moneyChecks(pages: Page[], jurisdiction: string, rules: Map<string, LibraryRule>): Finding[] {
+  const text = pages.map(p => p.text).join('\n');
+  const rent = findRent(text);
+  if (!rent) return [];
+  const out: Finding[] = [];
+  const clauses = segment(pages);
+  const add = (id: string, quote: string, explanation: string, amount: number) => {
+    const r = rules.get(id); if (!r) return;
+    const v = verifyQuote(quote, pages, clauses);
+    out.push({ rule_id: id, title: r.title, citation: r.citation, source_url: r.source_url, quote, page: v.page, clause: v.clauseId,
+      severity: 'illegal', explanation, amount, origin: 'computed' });
+  };
+  for (const d of findDeposits(text, rent)) {
+    if (jurisdiction === 'england' && d.kind === 'deposit') {
+      const cap = rent.annual >= 50000 ? 6 : 5;
+      const w = weeksOfRent(d.amount, rent);
+      if (w > cap + 0.01) add('eng-tfa-deposit-cap', d.quote,
+        `This deposit is ${w.toFixed(1)} weeks' rent (${fmt(d.amount, d.currency)}). The legal cap is ${cap} weeks (${fmt(cap * rent.perWeek, d.currency)}).`,
+        Math.round((d.amount - cap * rent.perWeek) * 100) / 100);
+    }
+    if (jurisdiction === 'england' && d.kind === 'holding') {
+      const w = weeksOfRent(d.amount, rent);
+      if (w > 1.01) add('eng-tfa-holding-deposit-cap', d.quote,
+        `This holding deposit is ${w.toFixed(1)} weeks' rent. The cap is one week (${fmt(rent.perWeek, d.currency)}).`,
+        Math.round((d.amount - rent.perWeek) * 100) / 100);
+    }
+    if (jurisdiction === 'nyc' && d.kind === 'deposit' && d.amount > rent.perMonth + 0.01) {
+      add('nyc-deposit-cap', d.quote,
+        `This deposit is ${fmt(d.amount, d.currency)}, more than one month's rent (${fmt(rent.perMonth, d.currency)}).`,
+        Math.round((d.amount - rent.perMonth) * 100) / 100);
+    }
+  }
+  return out;
+}
+
+function guessJurisdiction(text: string): string {
+  if (/£|England|Housing Act|assured (shorthold )?tenancy|Tenant Fees Act/i.test(text)) return 'england';
+  if (/\$|New York|NYC|Real Property Law|Rent Stabiliz/i.test(text)) return 'nyc';
+  return 'other';
+}
+
+export async function analyze(pages: Page[], library: LibraryRule[], extractFn = extract): Promise<Report> {
+  const rules = new Map(library.map(r => [r.id, r]));
+  const text = pages.map(p => p.text).join('\n\f\n');
+  const { data, refused } = await extractFn(text, library);
+  const jurisdiction = data.jurisdiction !== 'other' ? data.jurisdiction : guessJurisdiction(text);
+  const computed = moneyChecks(pages, jurisdiction, rules);
+  const clauses = segment(pages);
+  const verified: Finding[] = [];
+  let dropped = 0;
+  for (const f of data.findings) {
+    const r = rules.get(f.rule_id);
+    const v = verifyQuote(f.quote, pages, clauses);
+    if (!r || !v.found) { dropped++; continue; }
+    // numeric caps are owned by code: skip the model's version of a computed rule
+    if (computed.some(c => c.rule_id === f.rule_id)) continue;
+    if (verified.some(x => x.rule_id === f.rule_id && x.clause === v.clauseId)) continue;
+    verified.push({ ...f, title: r.title, citation: r.citation, source_url: r.source_url, page: v.page, clause: v.clauseId, origin: 'model' });
+  }
+  const rent = findRent(pages.map(p => p.text).join('\n'));
+  const order = { illegal: 0, risky: 1, check: 2 };
+  const findings = [...computed, ...verified].sort((a, b) => order[a.severity] - order[b.severity]);
+  return {
+    jurisdiction, refused, findings,
+    rent: rent ? { perMonth: rent.perMonth, perWeek: rent.perWeek, currency: rent.currency } : undefined,
+    stats: { proposed: data.findings.length, verified: verified.length, dropped, computed: computed.length },
+  };
+}
