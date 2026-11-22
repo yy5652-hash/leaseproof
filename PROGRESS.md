@@ -6,6 +6,8 @@
 - 调研文件已写：COMPETITION_ANALYSIS.md、JUDGING_MAP.md、COMPETITOR_ANALYSIS.md、PLAN.md。
 
 ## 下一步
+- 11-22 方向 A、色板 A（北斋）已定；后端核心（脱敏、条款切分、逐字校验、押金计算、Claude 抽取）已跑通，见 EXPERIMENTS.md。
+- 待做：补 s.21 规则；自建评测集（约 30 份）；前端（等 frontend-design 等插件）；部署（免登录）。
 - 11-22 用户选定方向 A（Leaseproof）；三套色板 + 首页效果图已出（design/），等用户选色板；报名已完成（11-22 用户点 Register，页面显示 Start project）。
 
 ## 已知问题

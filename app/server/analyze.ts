@@ -46,7 +46,7 @@ export function moneyChecks(pages: Page[], jurisdiction: string, rules: Map<stri
         Math.round((d.amount - rent.perWeek) * 100) / 100);
     }
     if (jurisdiction === 'nyc' && d.kind === 'deposit' && d.amount > rent.perMonth + 0.01) {
-      add('nyc-deposit-cap', d.quote,
+      add('nyc-gol-7108-deposit-cap', d.quote,
         `This deposit is ${fmt(d.amount, d.currency)}, more than one month's rent (${fmt(rent.perMonth, d.currency)}).`,
         Math.round((d.amount - rent.perMonth) * 100) / 100);
     }
@@ -75,7 +75,7 @@ export async function analyze(pages: Page[], library: LibraryRule[], extractFn =
     if (!r || !v.found) { dropped++; continue; }
     // numeric caps are owned by code: skip the model's version of a computed rule
     if (computed.some(c => c.rule_id === f.rule_id)) continue;
-    if (verified.some(x => x.rule_id === f.rule_id && x.clause === v.clauseId)) continue;
+    if (verified.some(x => x.rule_id === f.rule_id && x.quote === f.quote)) continue;
     verified.push({ ...f, title: r.title, citation: r.citation, source_url: r.source_url, page: v.page, clause: v.clauseId, origin: 'model' });
   }
   const rent = findRent(pages.map(p => p.text).join('\n'));

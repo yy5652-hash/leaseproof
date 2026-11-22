@@ -1,0 +1,344 @@
+[
+ {
+  "id": "eng-tfa-prohibited-payments",
+  "jurisdiction": "england",
+  "title": "Prohibited payments: only Schedule 1 payments allowed",
+  "rule": "A landlord or agent cannot require any payment in connection with a tenancy unless Schedule 1 of the Tenant Fees Act permits it (so admin, renewal, referencing, check-out and cleaning fees are banned).",
+  "citation": "Tenant Fees Act 2019 s.1(1), s.3(1), Sch.1",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/section/3",
+  "params": {
+   "permitted_payments": [
+    "rent",
+    "tenancy deposit",
+    "holding deposit",
+    "default payment",
+    "change/assignment fee",
+    "early termination payment",
+    "utilities, council tax, TV licence, communications"
+   ]
+  },
+  "check_type": "prohibited_term"
+ },
+ {
+  "id": "eng-tfa-deposit-cap",
+  "jurisdiction": "england",
+  "title": "Tenancy deposit cap",
+  "rule": "Deposit may not exceed 5 weeks' rent (annual rent under 50,000 GBP) or 6 weeks' rent (annual rent 50,000 GBP or more); any excess is a prohibited payment.",
+  "citation": "Tenant Fees Act 2019 Sch.1 para 2(3)",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
+  "params": {
+   "weeks": 5,
+   "weeks_high_rent": 6,
+   "rent_threshold_gbp": 50000
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "eng-tfa-holding-deposit-cap",
+  "jurisdiction": "england",
+  "title": "Holding deposit cap",
+  "rule": "A holding deposit may not exceed one week's rent; any excess is a prohibited payment.",
+  "citation": "Tenant Fees Act 2019 Sch.1 para 3(3)",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
+  "params": {
+   "weeks": 1
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "eng-tfa-default-late-rent",
+  "jurisdiction": "england",
+  "title": "Late-rent default charge",
+  "rule": "A charge for late rent is allowed only if rent is unpaid for 14 days, and is limited to interest at no more than 3% above the Bank of England base rate.",
+  "citation": "Tenant Fees Act 2019 Sch.1 para 4(2)(b), 4(5)",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
+  "params": {
+   "days_late_min": 14,
+   "interest_above_boe_base_pct": 3
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "eng-tfa-lost-keys",
+  "jurisdiction": "england",
+  "title": "Lost keys / security device",
+  "rule": "Charges for a lost key or security device are limited to costs reasonably incurred by the landlord or agent as a result of the loss.",
+  "citation": "Tenant Fees Act 2019 Sch.1 para 4(2)(a), 4(3)",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
+  "params": {
+   "cap": "reasonable costs, evidenced"
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "eng-tfa-variation-assignment-fee",
+  "jurisdiction": "england",
+  "title": "Change / assignment / novation fee",
+  "rule": "A fee for varying, assigning or novating a tenancy at the tenant's request is capped at the greater of 50 GBP or the reasonable costs of the person receiving it.",
+  "citation": "Tenant Fees Act 2019 Sch.1 para 6(2)",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
+  "params": {
+   "cap_gbp": 50,
+   "or": "reasonable costs if greater"
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "eng-tfa-holding-deposit-repay",
+  "jurisdiction": "england",
+  "title": "Holding deposit must be repaid within 7 days (ADDED)",
+  "rule": "A holding deposit must be repaid within 7 days of the tenancy being agreed, the landlord deciding not to proceed, or the 15-day deadline for agreement passing, unless a Sch.2 exception applies and written notice is given within 7 days.",
+  "citation": "Tenant Fees Act 2019 Sch.2 paras 2(1), 3, 4, 5",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/2",
+  "params": {
+   "repay_days": 7,
+   "agreement_deadline_days": 15
+  },
+  "check_type": "notice"
+ },
+ {
+  "id": "eng-ha2004-deposit-protection",
+  "jurisdiction": "england",
+  "title": "Deposit protection and prescribed information",
+  "rule": "A deposit must be dealt with under an authorised scheme from receipt, and prescribed information given to the tenant within 30 days of receipt.",
+  "citation": "Housing Act 2004 s.213(1), (5)-(6)",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2004/34/section/213",
+  "params": {
+   "prescribed_information_days": 30
+  },
+  "check_type": "required_term"
+ },
+ {
+  "id": "eng-rra-periodic-no-fixed-term",
+  "jurisdiction": "england",
+  "title": "Fixed terms are ineffective; tenancy is periodic",
+  "rule": "Any term making an assured tenancy a fixed-term tenancy has no effect and the tenancy runs as a periodic tenancy with rent periods of at most one month; assured shorthold tenancies are abolished.",
+  "citation": "Renters' Rights Act 2025 ss.1-2 (new Housing Act 1988 s.4A); SI 2026/421 reg 2",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/1/enacted",
+  "params": {
+   "max_rent_period": "monthly or 28 days"
+  },
+  "check_type": "void_term"
+ },
+ {
+  "id": "eng-rra-tenant-notice-two-months",
+  "jurisdiction": "england",
+  "title": "Tenant may end a periodic tenancy on 2 months' notice",
+  "rule": "A tenant can end an assured periodic tenancy by giving not less than two months' notice, or a shorter period if the landlord agrees in writing.",
+  "citation": "Renters' Rights Act 2025 s.20 (new Protection from Eviction Act 1977 s.5(1ZA)); SI 2026/421 reg 2",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/20/enacted",
+  "params": {
+   "months": 2
+  },
+  "check_type": "notice"
+ },
+ {
+  "id": "eng-rra-rent-in-advance",
+  "jurisdiction": "england",
+  "title": "Rent in advance limit",
+  "rule": "Before the tenancy is entered into no rent may be required or taken (except a holding deposit/deposit); after signing, only initial rent (first rent period plus up to the first 28 days) can be due in advance, and later rent may not be due in advance.",
+  "citation": "Renters' Rights Act 2025 s.8 (HA 1988 s.4B); s.9 (Tenant Fees Act 2019 Sch.1 para 1(1A), s.5A)",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/9/enacted",
+  "params": {
+   "pre_tenancy_rent": "prohibited",
+   "initial_rent_days": 28,
+   "gov_guide_summary_months": 1
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "eng-rra-rent-increase-s13",
+  "jurisdiction": "england",
+  "title": "Rent increases once a year via section 13",
+  "rule": "Rent can rise only by a section 13 notice (or agreement/tribunal), not earlier than 52 weeks after the tenancy start or last increase, and the tribunal route is available to challenge it.",
+  "citation": "Renters' Rights Act 2025 ss.6-7; Housing Act 1988 s.13(2), (3A); SI 2026/421 reg 7",
+  "source_url": "https://www.legislation.gov.uk/ukpga/1988/50/section/13",
+  "params": {
+   "min_gap_weeks": 52,
+   "notice_months_per_gov_roadmap": 2
+  },
+  "check_type": "notice"
+ },
+ {
+  "id": "eng-rra-rent-bidding-ban",
+  "jurisdiction": "england",
+  "title": "Rental bidding ban",
+  "rule": "Landlords and agents must state a specific rent and must not invite, encourage or accept offers above it.",
+  "citation": "Renters' Rights Act 2025 s.56(3) (Chapter 6 of Part 1); SI 2026/421 reg 3",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/56/enacted",
+  "params": {},
+  "check_type": "prohibited_term"
+ },
+ {
+  "id": "eng-rra-no-child-benefit-bans",
+  "jurisdiction": "england",
+  "title": "No blanket bans on children or benefit claimants",
+  "rule": "It is unlawful to block someone from enquiring about, viewing or renting a dwelling because a child would live with or visit them, or because they are a benefits claimant; tenancy terms to that effect are also covered.",
+  "citation": "Renters' Rights Act 2025 ss.33-35 (Chapter 3 of Part 1); SI 2026/421 reg 3",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/34/enacted",
+  "params": {
+   "sections": [
+    33,
+    34,
+    35
+   ]
+  },
+  "check_type": "prohibited_term"
+ },
+ {
+  "id": "eng-rra-pet-request",
+  "jurisdiction": "england",
+  "title": "Right to request a pet",
+  "rule": "Every assured tenancy (except social housing) has an implied term that the tenant may request consent to keep a pet; the landlord must respond in writing within 28 days and not unreasonably refuse.",
+  "citation": "Renters' Rights Act 2025 s.11 (new Housing Act 1988 s.16A); SI 2026/421 reg 2",
+  "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/11/enacted",
+  "params": {
+   "response_days": 28
+  },
+  "check_type": "required_term"
+ },
+ {
+  "id": "nyc-gol-7108-deposit-cap",
+  "jurisdiction": "nyc",
+  "title": "Security deposit maximum one month",
+  "rule": "A security deposit or advance may not exceed one month's rent (non-rent-stabilized dwellings).",
+  "citation": "General Obligations Law s.7-108(1-a)(a)",
+  "source_url": "https://www.nysenate.gov/legislation/laws/GOB/7-108",
+  "params": {
+   "months": 1
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "nyc-gol-7108-return-14-days",
+  "jurisdiction": "nyc",
+  "title": "Deposit return with itemized statement in 14 days",
+  "rule": "The landlord must return the deposit with an itemized statement of deductions within 14 days after the tenant vacates; if it fails to, it forfeits any right to retain any part of the deposit.",
+  "citation": "General Obligations Law s.7-108(1-a)(e)",
+  "source_url": "https://www.nysenate.gov/legislation/laws/GOB/7-108",
+  "params": {
+   "days": 14
+  },
+  "check_type": "notice"
+ },
+ {
+  "id": "nyc-rpl-238a-late-fee",
+  "jurisdiction": "nyc",
+  "title": "Late fee limit",
+  "rule": "A late fee may be charged only if rent is unpaid more than five days after due, and may not exceed 50 USD or 5% of monthly rent, whichever is less.",
+  "citation": "Real Property Law s.238-a(2)",
+  "source_url": "https://www.nysenate.gov/legislation/laws/RPP/238-A",
+  "params": {
+   "grace_days": 5,
+   "max_usd": 50,
+   "max_pct_of_rent": 5
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "nyc-rpl-238a-application-fee",
+  "jurisdiction": "nyc",
+  "title": "Application / background check fee",
+  "rule": "No fee for processing or accepting an application is allowed except a background and credit check fee limited to the actual cost or 20 USD, whichever is less; waived if the applicant supplies a check from the past 30 days.",
+  "citation": "Real Property Law s.238-a(1)(a)-(b)",
+  "source_url": "https://www.nysenate.gov/legislation/laws/RPP/238-A",
+  "params": {
+   "max_usd": 20,
+   "recent_check_days": 30
+  },
+  "check_type": "numeric_cap"
+ },
+ {
+  "id": "nyc-fare-act-broker-fee",
+  "jurisdiction": "nyc",
+  "title": "FARE Act: landlord's agent cannot charge the tenant",
+  "rule": "A landlord's agent (including an agent who lists the unit with the landlord's authorization) cannot impose or collect any fee from a tenant, except the background/credit check fee in RPL 238-a(1); nobody may condition a rental on the tenant hiring an agent; listings and an itemized signed disclosure must show all tenant-paid fees.",
+  "citation": "NYC Admin. Code ss.20-699.21(a), (c), (d); 20-699.22; Local Law 119 of 2024",
+  "source_url": "https://intro.nyc/local-laws/2024-119",
+  "params": {
+   "civil_penalty_first_usd": 1000,
+   "civil_penalty_subsequent_usd": 2000,
+   "disclosure_retention_years": 3
+  },
+  "check_type": "prohibited_term"
+ },
+ {
+  "id": "nyc-rpl-227e-mitigate",
+  "jurisdiction": "nyc",
+  "title": "Landlord must mitigate if tenant leaves early",
+  "rule": "If a tenant leaves in breach of the lease, the landlord must take reasonable and customary actions to re-rent at fair market value; a lease clause waiving this is void.",
+  "citation": "Real Property Law s.227-e",
+  "source_url": "https://www.nysenate.gov/legislation/laws/RPP/227-E",
+  "params": {},
+  "check_type": "void_term"
+ },
+ {
+  "id": "nyc-rpl-235b-habitability",
+  "jurisdiction": "nyc",
+  "title": "Warranty of habitability cannot be waived",
+  "rule": "Every residential lease carries an implied warranty that the premises are fit for habitation; any tenant waiver or modification of it is void.",
+  "citation": "Real Property Law s.235-b(1)-(2)",
+  "source_url": "https://www.nysenate.gov/legislation/laws/RPP/235-B",
+  "params": {},
+  "check_type": "void_term"
+ },
+ {
+  "id": "nyc-gol-5321-negligence",
+  "jurisdiction": "nyc",
+  "title": "Landlord cannot contract out of its own negligence",
+  "rule": "A lease clause exempting the landlord from liability for injury to person or property caused by its own negligence is void and unenforceable.",
+  "citation": "General Obligations Law s.5-321",
+  "source_url": "https://www.nysenate.gov/legislation/laws/GOB/5-321",
+  "params": {},
+  "check_type": "void_term"
+ },
+ {
+  "id": "nyc-rpl-234-attorney-fees",
+  "jurisdiction": "nyc",
+  "title": "Reciprocal attorney's fees",
+  "rule": "If the lease lets the landlord recover attorney's fees, a matching covenant is implied for the tenant to recover reasonable fees in an action where the landlord fails to perform or the tenant successfully defends; landlord cannot recover fees on a default judgment; waiver is void.",
+  "citation": "Real Property Law s.234(1)",
+  "source_url": "https://www.nysenate.gov/legislation/laws/RPP/234",
+  "params": {},
+  "check_type": "required_term"
+ },
+ {
+  "id": "nyc-gol-7103-deposit-trust",
+  "jurisdiction": "nyc",
+  "title": "Deposit held in trust (ADDED)",
+  "rule": "A security deposit must be held in trust and not mingled with the landlord's own money; for buildings with six or more units it must go in an interest-bearing account, and tenants must be told the bank's name and address.",
+  "citation": "General Obligations Law s.7-103(1), (2), (2-a)",
+  "source_url": "https://www.nysenate.gov/legislation/laws/GOB/7-103",
+  "params": {
+   "interest_account_units": 6
+  },
+  "check_type": "required_term"
+ },
+ {
+  "id": "nyc-rpl-226c-renewal-notice",
+  "jurisdiction": "nyc",
+  "title": "Notice of rent increase of 5% or more or non-renewal (ADDED)",
+  "rule": "Landlord must give at least 30 days (under 1 year of occupancy or lease), 60 days (1-2 years) or 90 days (over 2 years) notice before a lease ends if it will raise rent by 5% or more or not renew.",
+  "citation": "Real Property Law s.226-c",
+  "source_url": "https://www.nysenate.gov/legislation/laws/RPP/226-C",
+  "params": {
+   "days_under_1y": 30,
+   "days_1_2y": 60,
+   "days_over_2y": 90,
+   "increase_threshold_pct": 5
+  },
+  "check_type": "notice"
+ },
+ {
+  "id": "nyc-rpl-235e-late-notice",
+  "jurisdiction": "nyc",
+  "title": "Written notice of missed rent within 5 days (ADDED)",
+  "rule": "If rent is not received within five days of the due date, the landlord must send a written notice of non-receipt by certified mail.",
+  "citation": "Real Property Law s.235-e(d)",
+  "source_url": "https://www.nysenate.gov/legislation/laws/RPP/235-E",
+  "params": {
+   "days": 5
+  },
+  "check_type": "notice"
+ }
+]

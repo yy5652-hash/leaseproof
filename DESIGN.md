@@ -1,4 +1,4 @@
-# DESIGN — Leaseproof（色板待用户选定）
+# DESIGN — Leaseproof（11-22 用户选定方案 A：北斋）
 
 三套候选色板，均取自公有领域画作（脚本 design/extract.py、design/accents.py，Pillow median-cut 取主色，按规则只调明度不换色相）。
 

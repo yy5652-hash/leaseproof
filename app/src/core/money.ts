@@ -13,7 +13,7 @@ function cur(sym: string): Currency { return sym === '£' ? 'GBP' : 'USD'; }
 
 /** Sentences (roughly) so each figure carries its own quote. */
 export function sentences(text: string): string[] {
-  return text.replace(/\n+/g, ' ').split(/(?<=[.;])\s+(?=[A-Z(\d])/).map(s => s.trim()).filter(Boolean);
+  return text.split(/\n+/).map(l => l.replace(/^\s*(?:\d{1,2}(?:\.\d{1,2})*\.?|\(\w{1,3}\))\s+/, '')).join('\n').split(/\n|(?<=[.;])\s+(?=[A-Z(\d])/).map(s => s.trim()).filter(Boolean);
 }
 
 export function findRent(text: string): Rent | null {
