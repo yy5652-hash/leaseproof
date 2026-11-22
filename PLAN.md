@@ -37,3 +37,11 @@
   - 第一版完成后开 ChatGPT 评审会（规则未禁止把自己作品给第三方 AI 看），以评委和目标用户两种身份按 5 项评分表打分，改到无高优先级意见。
   - 提交前按 SUBMISSION_CHECKLIST.md 核对；核对通过后按持续授权直接提交，事后记录。
 - 演示视频按技能 demo-video-spec 做；本作品免登录，不涉及 login-signup-spec。
+
+## 评委交付标准第 0 条「美观靠工具」（11-22 新增）
+- 网站：frontend-design 技能实现（套选定画作色板）→ UI Design Review（ui-review / ui-polish / ui-compare，375 与 1440）→ Design 插件 design-critique、accessibility-review。
+- 封面：CoDesign create / video-thumbnail-template，brand 套画作色板；不用网页截图凑封面。
+- 视频：20 秒短片 CoDesign launch-video；2–3 分钟介绍片 video-shotcraft；按 demo-video-spec。
+- 封面与视频过 CoDesign judge（8 维度均 ≥8），网站过 UI Design Review，再开 ChatGPT 评审会。
+- 规则未限制 AI 生成素材。
+- 现状（11-22 查）：本机只装了 band-peer、ls-clad 两个插件，上述技能/插件都未安装，已告知杂活会话；装好前先做后端与核心流程。
