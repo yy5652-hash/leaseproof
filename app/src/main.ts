@@ -66,6 +66,7 @@ function home() {
     </section>
     ${paperPreview()}
   </main>
+  <section class="proof"><h2>${esc(t().proofTitle)}</h2><p class="proofline">${esc(t().proof)}</p><p class="fine">${esc(t().proofHow)}</p></section>
   <section class="how"><h2>${esc(t().howTitle)}</h2><ol>${t().how.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>`;
 }
 

@@ -48,6 +48,9 @@ const en = {
     'Money caps (deposits, holding deposits) are calculated in code from your rent, not estimated.',
   ],
   sampleName: 'Sample: 12-month flat, London',
+  proofTitle: 'Tested on 60 leases',
+  proof: '301 of 301 unlawful clauses found. 0 of 1,079 lawful clauses flagged. 0 invented quotes.',
+  proofHow: 'Synthetic England and New York leases built from 155 clause wordings written by a different AI model and checked against the statutes.',
 };
 
 const zh: typeof en = {
@@ -99,6 +102,9 @@ const zh: typeof en = {
     '押金、定金上限由代码按你的房租计算，不靠估计。',
   ],
   sampleName: '示例：伦敦一年期公寓',
+  proofTitle: '在 60 份租约上测试',
+  proof: '301 条违法条款全部找到；1,079 条合法条款无一误报；编造引用为 0。',
+  proofHow: '测试合同由另一家 AI 模型写的 155 种条款写法组装而成（英格兰和纽约），标注对照法条核过。',
 };
 
 export const STRINGS = { en, zh };

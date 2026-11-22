@@ -41,11 +41,12 @@ export function findDeposits(text: string, rent: Rent | null): DepositFigure[] {
   const out: DepositFigure[] = [];
   for (const s of sentences(text)) {
     if (!/deposit/i.test(s)) continue;
-    if (/return|refund|repay|protect|scheme|deduct/i.test(s) && !/(shall|must|will)\s+pay/i.test(s)) continue;
+    if (/\b(returned?|refunded?|repaid|repay|protect\w*|scheme|deduct\w*)\b/i.test(s) && !/(shall|must|will)\s+pay|\bis\b|\bequals?\b|required/i.test(s)) continue;
     const kind = /holding/i.test(s) ? 'holding' : 'deposit';
-    const m = s.match(MONEY);
-    if (m) { out.push({ amount: toNumber(m[2]), currency: cur(m[1]), quote: s, kind }); continue; }
+    // "N weeks'/months' rent" wins over money figures, which may be thresholds ("if annual rent is below £50,000")
     const w = s.toLowerCase().match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b(?:\s*\(\d+\))?\s+(week|month)s?['’]?\s+rent/);
+    const m = s.replace(/(annual|yearly)\s+rent\s+(is\s+)?(below|under|above|over|of|at least|exceeds?)\s+[£$]\s?[\d,]+(\.\d{2})?/gi, '').match(MONEY);
+    if (!w && m) { out.push({ amount: toNumber(m[2]), currency: cur(m[1]), quote: s, kind }); continue; }
     if (w && rent) {
       const n = NUM_WORDS[w[1]] ?? parseInt(w[1], 10);
       const amount = w[2] === 'week' ? n * rent.perWeek : n * rent.perMonth;

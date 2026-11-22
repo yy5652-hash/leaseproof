@@ -19,6 +19,11 @@ describe('money', () => {
     expect(weeksOfRent(d[0].amount, r)).toBeCloseTo(6, 5);
     expect(weeksOfRent(d[1].amount, r)).toBeCloseTo(1.33, 2);
   });
+  it('ignores rent thresholds inside a deposit sentence', () => {
+    const r = findRent('The Rent is £1,300 per calendar month.')!;
+    const d = findDeposits("The refundable deposit is five weeks' rent if annual rent is below £50,000, or six weeks' rent if annual rent is £50,000 or more.", r);
+    expect(weeksOfRent(d[0].amount, r)).toBeCloseTo(5, 5);
+  });
   it('handles weekly rent and dollar amounts', () => {
     expect(findRent('The rent is £350 per week.')!.perMonth).toBeCloseTo(1516.67, 2);
     expect(findRent('Monthly rent: $2,450.00 per month.')!.currency).toBe('USD');

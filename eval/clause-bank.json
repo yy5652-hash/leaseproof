@@ -1,0 +1,1103 @@
+{
+  "england": {
+    "slots": [
+      {
+        "slot": "parties",
+        "heading": "Parties and premises",
+        "variants": [
+          {
+            "text": "[LANDLORD] lets [PROPERTY ADDRESS] to [TENANT] as the tenant’s main home, together with use of the shared entrance and bin store.",
+            "violates": []
+          },
+          {
+            "text": "Your home is the dwelling at [PROPERTY ADDRESS]; [LANDLORD] is your landlord and [TENANT] is the named tenant. Children may live with or visit you, and receiving benefits does not disqualify you from renting.",
+            "violates": []
+          },
+          {
+            "text": "No child may live at or visit the premises, and any household with children is ineligible for this letting.",
+            "violates": [
+              "eng-rra-no-child-benefit-bans"
+            ],
+            "note": "Excludes households and visitors solely because they include children."
+          },
+          {
+            "text": "Applicants receiving housing benefit or Universal Credit will not be allowed to view or rent the property.",
+            "violates": [
+              "eng-rra-no-child-benefit-bans"
+            ],
+            "note": "Blocks viewing and renting because the applicant receives benefits."
+          }
+        ]
+      },
+      {
+        "slot": "term",
+        "heading": "Nature and duration of tenancy",
+        "variants": [
+          {
+            "text": "An assured periodic tenancy begins on [START DATE] and continues from month to month until lawfully ended; there is no fixed expiry date.",
+            "violates": []
+          },
+          {
+            "text": "You rent on a rolling monthly basis from [START DATE]. There is no minimum fixed stay, and the tenancy ends through the applicable notice or possession procedure.",
+            "violates": []
+          },
+          {
+            "text": "This assured tenancy is granted for a fixed term of twelve months and automatically expires at the end of that term.",
+            "violates": [
+              "eng-rra-periodic-no-fixed-term"
+            ],
+            "note": "Purports to create a fixed term for a new assured tenancy."
+          },
+          {
+            "text": "The tenancy is periodic, but each rental period lasts three calendar months.",
+            "violates": [
+              "eng-rra-periodic-no-fixed-term"
+            ],
+            "note": "Assured periodic rent periods cannot exceed one month."
+          }
+        ]
+      },
+      {
+        "slot": "rent",
+        "heading": "Rent",
+        "variants": [
+          {
+            "text": "The agreed rent is £{RENT} per calendar month, payable by bank transfer on the first day of each monthly rental period.",
+            "violates": []
+          },
+          {
+            "text": "Your monthly rent is £{RENT}. Pay it on the monthly tenancy anniversary; the advertised rent is the agreed amount.",
+            "violates": []
+          },
+          {
+            "text": "The advertised rent is £{RENT} per month, but applicants must bid above that figure and the highest offer will be accepted.",
+            "violates": [
+              "eng-rra-rent-bidding-ban"
+            ],
+            "note": "Invites and accepts offers above a stated advertised rent."
+          },
+          {
+            "text": "The asking rent is £{RENT} monthly; the agent encourages you to offer more to secure the home.",
+            "violates": [
+              "eng-rra-rent-bidding-ban"
+            ],
+            "note": "Encourages rental offers above the advertised amount."
+          }
+        ]
+      },
+      {
+        "slot": "rent_increases",
+        "heading": "Rent review",
+        "variants": [
+          {
+            "text": "Any rent increase must use the section 13 procedure with at least two months’ notice, take effect no earlier than 52 weeks after commencement or the last increase, and preserve the tenant’s tribunal challenge rights.",
+            "violates": []
+          },
+          {
+            "text": "There is no automatic rent review. The landlord must use a valid section 13 notice, wait at least 52 weeks from the start or last rise before the new rent takes effect, give at least two months’ notice, and allow a tribunal challenge.",
+            "violates": []
+          },
+          {
+            "text": "Rent automatically rises by 4% every six months from the start of this tenancy without a section 13 notice.",
+            "violates": [
+              "eng-rra-rent-increase-s13"
+            ],
+            "note": "Automatic six-monthly increases bypass section 13 and the annual limit."
+          },
+          {
+            "text": "After the first year the landlord may increase rent by email on seven days’ notice, and the tenant waives any right to ask the tribunal to review it.",
+            "violates": [
+              "eng-rra-rent-increase-s13"
+            ],
+            "note": "Substitutes an informal seven-day process and removes tribunal rights."
+          }
+        ]
+      },
+      {
+        "slot": "rent_advance",
+        "heading": "Timing of rent payments",
+        "variants": [
+          {
+            "text": "No rent is payable or accepted before all parties sign this agreement. The first month’s rent is due on the tenancy start date and later instalments on the first day of the period they cover.",
+            "violates": []
+          },
+          {
+            "text": "Once both sides have signed, you may be asked for the first month’s rent before moving in. Each later month’s rent falls due only when that month of the tenancy begins.",
+            "violates": []
+          },
+          {
+            "text": "The applicant must pay the first month’s rent before either party signs the tenancy agreement.",
+            "violates": [
+              "eng-rra-rent-in-advance"
+            ],
+            "note": "Requires rent before the tenancy agreement is entered into."
+          },
+          {
+            "text": "Immediately after signing and before moving in, the tenant must pay six months’ rent in advance.",
+            "violates": [
+              "eng-rra-rent-in-advance"
+            ],
+            "note": "Requires more than the permitted initial month before the tenancy starts."
+          }
+        ]
+      },
+      {
+        "slot": "deposit",
+        "heading": "Tenancy deposit",
+        "variants": [
+          {
+            "text": "The refundable tenancy deposit is five weeks’ rent, calculated as monthly rent multiplied by twelve and divided by 52, then multiplied by five.",
+            "violates": []
+          },
+          {
+            "text": "Your security deposit equals four weeks’ rent, using annual rent divided by 52 to calculate a week. It is separate from the rent and remains subject to deposit protection.",
+            "violates": []
+          },
+          {
+            "text": "The refundable deposit is five weeks’ rent if annual rent is below £50,000, or six weeks’ rent if annual rent is £50,000 or more; a week is annual rent divided by 52.",
+            "violates": []
+          },
+          {
+            "text": "A refundable security deposit of seven weeks’ rent is required, calculated using annual rent divided by 52.",
+            "violates": [
+              "eng-tfa-deposit-cap",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Seven weeks exceeds both the five-week and six-week caps; the excess is prohibited."
+          },
+          {
+            "text": "The tenant must lodge eight weeks’ rent as the tenancy deposit before occupation.",
+            "violates": [
+              "eng-tfa-deposit-cap",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Eight weeks exceeds the deposit cap at either annual-rent threshold."
+          },
+          {
+            "text": "The security deposit is six weeks’ rent where annual rent is below £50,000, increasing to seven weeks’ rent where annual rent is £50,000 or more.",
+            "violates": [
+              "eng-tfa-deposit-cap",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Each branch exceeds the applicable deposit cap by one week, so the variant violates it at either rent level."
+          }
+        ]
+      },
+      {
+        "slot": "holding_deposit",
+        "heading": "Holding deposit amount",
+        "variants": [
+          {
+            "text": "Any holding deposit is limited to one week’s rent, calculated as twelve times the monthly rent divided by 52.",
+            "violates": []
+          },
+          {
+            "text": "To reserve the home, the applicant may pay a refundable holding deposit of half a week’s rent. A week is calculated from annual rent divided by 52.",
+            "violates": []
+          },
+          {
+            "text": "A holding deposit of two weeks’ rent is required to reserve the property.",
+            "violates": [
+              "eng-tfa-holding-deposit-cap",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Two weeks exceeds the one-week holding-deposit cap."
+          },
+          {
+            "text": "The reservation payment is a refundable holding deposit equal to one month’s rent.",
+            "violates": [
+              "eng-tfa-holding-deposit-cap",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "A full month exceeds one week, regardless of the monthly rent chosen."
+          }
+        ]
+      },
+      {
+        "slot": "holding_deposit_return",
+        "heading": "Holding deposit repayment",
+        "variants": [
+          {
+            "text": "The holding deposit will be repaid within seven calendar days of signing, of the landlord deciding not to proceed, or of the agreement deadline passing. The deadline is 15 days after receipt unless changed in writing; retention is allowed only under a statutory exception with written reasons given within seven days of the relevant event.",
+            "violates": []
+          },
+          {
+            "text": "If we sign the tenancy, you get the holding deposit back within seven calendar days. If the landlord declines or the 15-day agreement deadline passes without a tenancy, repayment is also due within seven calendar days unless a statutory retention exception applies and written reasons are supplied within that period.",
+            "violates": []
+          },
+          {
+            "text": "Where the landlord withdraws for reasons unrelated to the applicant and no statutory retention exception applies, the holding deposit will be repaid 30 days after withdrawal.",
+            "violates": [
+              "eng-tfa-holding-deposit-repay"
+            ],
+            "note": "Defers an unconditionally due refund beyond seven days."
+          },
+          {
+            "text": "Even after the tenancy is signed, the holding deposit remains with the agent for 21 days before being refunded and will not be credited to rent or the tenancy deposit.",
+            "violates": [
+              "eng-tfa-holding-deposit-repay"
+            ],
+            "note": "Holds the money beyond seven days without an agreed application to rent or deposit."
+          }
+        ]
+      },
+      {
+        "slot": "deposit_protection",
+        "heading": "Deposit protection and information",
+        "variants": [
+          {
+            "text": "The landlord will comply with an authorised deposit scheme’s initial requirements and protect the deposit within 30 days of receipt, and will give the tenant all prescribed information within the same 30 days.",
+            "violates": []
+          },
+          {
+            "text": "Your deposit will be handled under an authorised tenancy deposit scheme from receipt, with protection completed within 30 days. You will receive the prescribed scheme information within 30 days of the landlord receiving the money.",
+            "violates": []
+          },
+          {
+            "text": "The landlord will keep the deposit outside any authorised scheme throughout the tenancy and will not provide prescribed information.",
+            "violates": [
+              "eng-ha2004-deposit-protection"
+            ],
+            "note": "Expressly excludes statutory protection and prescribed information."
+          },
+          {
+            "text": "Deposit protection and the prescribed information will both be arranged 60 days after the landlord receives the deposit.",
+            "violates": [
+              "eng-ha2004-deposit-protection"
+            ],
+            "note": "Both required steps are delayed beyond 30 days from receipt."
+          }
+        ]
+      },
+      {
+        "slot": "deposit_return",
+        "heading": "Returning the tenancy deposit",
+        "variants": [
+          {
+            "text": "The agreed balance of the tenancy deposit will be returned within ten days after the parties agree the deductions, subject to the deposit scheme’s dispute process.",
+            "violates": []
+          },
+          {
+            "text": "At move-out, deductions may cover evidenced unpaid rent or tenant-caused damage beyond fair wear and tear. We will return the agreed balance within ten days of agreement and use the scheme process for disputed sums.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "fees",
+        "heading": "Administration and end-of-tenancy charges",
+        "variants": [
+          {
+            "text": "There is no administration, referencing, renewal, check-out or compulsory cleaning fee payable by the tenant.",
+            "violates": []
+          },
+          {
+            "text": "You do not pay us to process your application or prepare the agreement. Leave the home as clean as it was at move-in, allowing for fair wear and tear; you need not buy a professional cleaning service.",
+            "violates": []
+          },
+          {
+            "text": "Before the tenancy is granted, the tenant must pay a £150 administration fee and a £45 referencing fee.",
+            "violates": [
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Administration and referencing charges are not permitted Schedule 1 payments."
+          },
+          {
+            "text": "The tenant must pay £90 whenever the agreement is renewed and a £75 check-out inspection fee on departure.",
+            "violates": [
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Mandatory renewal and check-out fees are prohibited."
+          },
+          {
+            "text": "Regardless of the condition on departure, the tenant must pay the landlord a £180 professional cleaning fee.",
+            "violates": [
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "A compulsory cleaning charge is prohibited, unlike an evidenced damages claim."
+          }
+        ]
+      },
+      {
+        "slot": "late_payment",
+        "heading": "Late rent",
+        "variants": [
+          {
+            "text": "If rent remains unpaid for at least 14 days, simple interest may be charged on the overdue amount at an annual rate no higher than three percentage points above the Bank of England base rate; there is no fixed late fee.",
+            "violates": []
+          },
+          {
+            "text": "We do not charge a late-payment penalty or interest on overdue rent. The rent itself remains payable.",
+            "violates": []
+          },
+          {
+            "text": "Once rent is seven days overdue, interest is payable at an annual rate of two percentage points above the Bank of England base rate.",
+            "violates": [
+              "eng-tfa-default-late-rent",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Charges interest before the rent has been unpaid for 14 days."
+          },
+          {
+            "text": "After rent has been unpaid for 14 days, interest is charged at an annual rate of ten percentage points above the Bank of England base rate.",
+            "violates": [
+              "eng-tfa-default-late-rent",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Exceeds the three-percentage-point interest ceiling."
+          }
+        ]
+      },
+      {
+        "slot": "keys",
+        "heading": "Keys and security devices",
+        "variants": [
+          {
+            "text": "If the tenant loses a key or entry fob, the tenant must reimburse only the reasonable replacement costs actually incurred, supported by written evidence supplied to the tenant.",
+            "violates": []
+          },
+          {
+            "text": "Keep your keys safe; if one is lost, we will supply a replacement at no charge.",
+            "violates": []
+          },
+          {
+            "text": "For each lost key the tenant must pay the actual reasonable replacement cost plus a £60 penalty retained by the agent.",
+            "violates": [
+              "eng-tfa-lost-keys",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "The penalty is additional to, and exceeds, reasonably incurred costs."
+          },
+          {
+            "text": "A lost entry fob costs the landlord £12 to replace, but the tenant must pay a fixed £100 replacement charge.",
+            "violates": [
+              "eng-tfa-lost-keys",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "The stated charge exceeds the stated actual replacement cost."
+          }
+        ]
+      },
+      {
+        "slot": "tenancy_changes",
+        "heading": "Tenant-requested changes",
+        "variants": [
+          {
+            "text": "For a variation, assignment or novation requested by the tenant, the charge is £50; any higher charge must be limited to evidenced reasonable costs actually incurred.",
+            "violates": []
+          },
+          {
+            "text": "If you ask us to change a named tenant or another agreed term, we will make the change without an administration charge, subject to any consent required by law.",
+            "violates": []
+          },
+          {
+            "text": "Every tenant-requested variation attracts a £150 fee, even where the landlord’s reasonable costs are only £20.",
+            "violates": [
+              "eng-tfa-variation-assignment-fee",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "£150 exceeds both £50 and the expressly stated reasonable costs."
+          },
+          {
+            "text": "For an assignment requested by the tenant, the agent charges £200 despite incurring reasonable costs of £40.",
+            "violates": [
+              "eng-tfa-variation-assignment-fee",
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "The fee exceeds the greater of £50 and the actual reasonable costs."
+          }
+        ]
+      },
+      {
+        "slot": "repairs",
+        "heading": "Condition and repairs",
+        "variants": [
+          {
+            "text": "The landlord remains responsible for statutory repairs to the structure, exterior and installations for water, sanitation, heating and hot water. The tenant must report faults promptly and take reasonable care of the home.",
+            "violates": []
+          },
+          {
+            "text": "Tell the landlord when something breaks, and use the home with reasonable care. The landlord keeps all legal duties to repair and to provide a home fit for human habitation.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "pets",
+        "heading": "Keeping a pet",
+        "variants": [
+          {
+            "text": "The tenant may request consent in writing to keep a pet, identifying the animal. The landlord will give a written decision within 28 days and will not unreasonably refuse consent.",
+            "violates": []
+          },
+          {
+            "text": "You may ask to keep an animal at home. We will consider each written request on its merits and reply in writing within 28 days, with reasons for any reasonable refusal.",
+            "violates": []
+          },
+          {
+            "text": "No pets are allowed under any circumstances, and the tenant has no right to request consent.",
+            "violates": [
+              "eng-rra-pet-request"
+            ],
+            "note": "Removes the right to request a pet and imposes a blanket refusal."
+          },
+          {
+            "text": "The landlord may ignore a complete written pet request for 90 days and may refuse consent solely because the landlord dislikes all animals.",
+            "violates": [
+              "eng-rra-pet-request"
+            ],
+            "note": "Expressly permits an overdue response and an unreasonable refusal."
+          }
+        ]
+      },
+      {
+        "slot": "ending",
+        "heading": "Tenant’s notice",
+        "variants": [
+          {
+            "text": "The tenant may end the assured periodic tenancy on at least two months’ written notice expiring on a rent due date or the day before; a shorter period may be agreed by the landlord in writing.",
+            "violates": []
+          },
+          {
+            "text": "You can leave by giving two months’ written notice ending on the day rent is due or the preceding day. The landlord may agree in writing to accept less notice.",
+            "violates": []
+          },
+          {
+            "text": "The tenant must give at least four months’ notice to end this periodic tenancy, and a two-month notice will not be accepted.",
+            "violates": [
+              "eng-rra-tenant-notice-two-months"
+            ],
+            "note": "Imposes a notice requirement longer than the tenant’s statutory two months."
+          },
+          {
+            "text": "To end this rolling tenancy the tenant must provide six months’ written notice, even if two months’ notice would otherwise expire on the correct rent day.",
+            "violates": [
+              "eng-rra-tenant-notice-two-months"
+            ],
+            "note": "Overrides the statutory right with an excessive six-month requirement."
+          }
+        ]
+      },
+      {
+        "slot": "landlord_ending",
+        "heading": "Landlord seeking possession",
+        "variants": [
+          {
+            "text": "The landlord may seek possession only on an applicable statutory ground using the section 8 procedure, with the required notice and court process; section 21 is unavailable.",
+            "violates": []
+          },
+          {
+            "text": "A landlord’s request to leave does not by itself end your right to occupy. Any claim for possession must rely on a lawful section 8 ground and follow the required notice and court procedure.",
+            "violates": []
+          },
+          {
+            "text": "The landlord may end this tenancy without giving a reason by serving a section 21 notice with two months’ notice.",
+            "violates": [
+              "eng-rra-s21-abolished"
+            ],
+            "note": "Purports to preserve the abolished section 21 no-fault route."
+          },
+          {
+            "text": "At any time the landlord may recover possession under section 21 without proving any statutory ground.",
+            "violates": [
+              "eng-rra-s21-abolished"
+            ],
+            "note": "Authorises no-fault possession under a provision abolished for these tenancies."
+          }
+        ]
+      },
+      {
+        "slot": "access",
+        "heading": "Landlord access",
+        "variants": [
+          {
+            "text": "For an inspection or repair, the landlord will request access at a reasonable time on at least 24 hours’ written notice and arrange it with the tenant, except in a genuine emergency.",
+            "violates": []
+          },
+          {
+            "text": "We will contact you at least 48 hours ahead to agree a suitable time for routine visits. Immediate access is reserved for a genuine emergency such as a serious water leak.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "liability",
+        "heading": "Responsibility for loss",
+        "variants": [
+          {
+            "text": "Each party remains responsible for loss caused by its own negligence or breach of legal duty; nothing in this agreement excludes the landlord’s statutory liabilities.",
+            "violates": []
+          },
+          {
+            "text": "Take reasonable care of your belongings and report hazards promptly. The landlord remains liable where the law makes the landlord responsible, including for negligent acts.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "legal_costs",
+        "heading": "Legal expenses",
+        "variants": [
+          {
+            "text": "Each party bears its own legal expenses unless a court or tribunal orders otherwise; no automatic legal administration fee is payable by the tenant.",
+            "violates": []
+          },
+          {
+            "text": "The tenant is not required to pay the landlord’s solicitor bills merely because a disagreement arises. Any costs awarded by a court will be dealt with under that order.",
+            "violates": []
+          },
+          {
+            "text": "Whenever the landlord sends a solicitor’s letter, the tenant must pay a £120 legal administration fee, whether or not any court awards costs.",
+            "violates": [
+              "eng-tfa-prohibited-payments"
+            ],
+            "note": "Creates a compulsory contractual administration payment outside Schedule 1."
+          }
+        ]
+      },
+      {
+        "slot": "utilities",
+        "heading": "Utilities and council tax",
+        "variants": [
+          {
+            "text": "The tenant pays the council tax and the actual metered gas, electricity and water charges attributable to the tenant’s occupation, directly to the relevant authorities and suppliers.",
+            "violates": []
+          },
+          {
+            "text": "Set up your own electricity, water and council tax accounts where required, and pay those bills directly. Broadband is optional and may be arranged with a provider of your choice.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "subletting",
+        "heading": "Assignment and subletting",
+        "variants": [
+          {
+            "text": "The tenant must obtain the landlord’s written consent before assigning or subletting, subject to any statutory rights that apply; requesting consent attracts no fee.",
+            "violates": []
+          },
+          {
+            "text": "Please ask for written permission before letting someone else rent all or part of your home. We will consider the request under the applicable law and do not charge for considering it.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "quiet_enjoyment",
+        "heading": "Quiet enjoyment",
+        "variants": [
+          {
+            "text": "The tenant may occupy the premises without unlawful interference by the landlord or anyone acting for the landlord, subject to lawful access arrangements.",
+            "violates": []
+          },
+          {
+            "text": "This is your home while the tenancy continues. The landlord will respect your privacy and will not harass you or interrupt essential services to make you leave.",
+            "violates": []
+          }
+        ]
+      }
+    ]
+  },
+  "nyc": {
+    "slots": [
+      {
+        "slot": "parties",
+        "heading": "Owner, tenant and apartment",
+        "variants": [
+          {
+            "text": "[LANDLORD] rents the apartment at [PROPERTY ADDRESS] to [TENANT] for residential use, with access to the building’s common entrance and mail area.",
+            "violates": []
+          },
+          {
+            "text": "Your landlord is [LANDLORD], and your home is the non-rent-stabilized apartment at [PROPERTY ADDRESS]. The named tenant is [TENANT].",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "term",
+        "heading": "Lease term",
+        "variants": [
+          {
+            "text": "The lease runs for one year from [START DATE], subject to lawful early termination and all applicable tenant protections.",
+            "violates": []
+          },
+          {
+            "text": "This rental begins on [START DATE] and continues month to month. Any termination must comply with applicable law and required notices.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "rent",
+        "heading": "Monthly rent",
+        "variants": [
+          {
+            "text": "Monthly rent is ${RENT}, due on the first day of each monthly rental period; the landlord will provide payment receipts as required by law.",
+            "violates": []
+          },
+          {
+            "text": "Pay ${RENT} each month on your monthly lease anniversary. The owner will identify a payment address and provide the receipts required by law.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "rent_increases",
+        "heading": "Rent changes",
+        "variants": [
+          {
+            "text": "No rent increase takes effect during an agreed fixed term unless otherwise lawfully agreed. A proposed renewal increase of 5% or more requires at least 90 days’ written notice, including the required Good Cause Eviction disclosures, and remains subject to applicable law.",
+            "violates": []
+          },
+          {
+            "text": "The rent stays the same during any fixed term. For a lawful renewal offer increasing rent by 5% or more, we will give at least 90 days’ written notice and all legally required disclosures.",
+            "violates": []
+          },
+          {
+            "text": "A renewal increase of 5% or more may take effect on ten days’ written notice regardless of the tenant’s lease length or time in occupancy.",
+            "violates": [
+              "nyc-rpl-226c-renewal-notice"
+            ],
+            "note": "Ten days falls below every applicable 30-, 60- or 90-day notice tier."
+          },
+          {
+            "text": "The tenant waives advance written notice of any renewal rent increase, including an increase of exactly 5%.",
+            "violates": [
+              "nyc-rpl-226c-renewal-notice"
+            ],
+            "note": "Expressly waives notice for an increase at the statutory threshold."
+          }
+        ]
+      },
+      {
+        "slot": "deposit",
+        "heading": "Security deposit",
+        "variants": [
+          {
+            "text": "The refundable security deposit is {DEPOSIT_1M}, equal to one month’s rent; no last-month rent deposit or additional security is required.",
+            "violates": []
+          },
+          {
+            "text": "Your refundable security deposit is half of one month’s rent. There is no separate pet deposit or advance for the final month.",
+            "violates": []
+          },
+          {
+            "text": "The tenant must pay {DEPOSIT_2M}, equal to two months’ rent, as a security deposit.",
+            "violates": [
+              "nyc-gol-7108-deposit-cap"
+            ],
+            "note": "Requires security exceeding one month’s rent."
+          },
+          {
+            "text": "Security consists of one month’s rent plus an additional refundable pet deposit of half a month’s rent, both payable to the landlord.",
+            "violates": [
+              "nyc-gol-7108-deposit-cap"
+            ],
+            "note": "The combined security requirement is one and a half months’ rent."
+          }
+        ]
+      },
+      {
+        "slot": "deposit_trust",
+        "heading": "Custody of security",
+        "variants": [
+          {
+            "text": "Security remains the tenant’s money and will be kept in trust, separate from the landlord’s funds, in an interest-bearing account at a bank in New York State. The landlord will give written notice of the bank’s name and address and the amount deposited, and account for interest as the law requires.",
+            "violates": []
+          },
+          {
+            "text": "We will not mix your security with operating funds or spend it on building bills. It will be placed in an interest-bearing New York bank account, with the bank’s name, address and deposit amount supplied to you in writing and interest handled under state law.",
+            "violates": []
+          },
+          {
+            "text": "The landlord may mingle the tenant’s security with personal funds and use it for operating expenses until the lease ends.",
+            "violates": [
+              "nyc-gol-7103-deposit-trust"
+            ],
+            "note": "Authorises commingling and use of money that must remain in trust."
+          },
+          {
+            "text": "The tenant waives the right to written disclosure of the bank’s name and address, and the landlord will provide neither when banking the deposit.",
+            "violates": [
+              "nyc-gol-7103-deposit-trust"
+            ],
+            "note": "Expressly waives the mandatory bank disclosure."
+          },
+          {
+            "text": "The building contains eight residential units. The landlord will keep the security in a non-interest-bearing account throughout the tenancy.",
+            "violates": [
+              "nyc-gol-7103-deposit-trust"
+            ],
+            "note": "The stated eight-unit building requires an interest-bearing security account."
+          }
+        ]
+      },
+      {
+        "slot": "deposit_return",
+        "heading": "Security refund and deductions",
+        "variants": [
+          {
+            "text": "Within 14 days after the tenant vacates, the landlord will deliver an itemized deduction statement and return the remaining security. Missing that deadline forfeits the landlord’s right to retain any security; ordinary wear and tear is not deductible.",
+            "violates": []
+          },
+          {
+            "text": "We will send your refund and an itemized account of lawful deductions within 14 days after you move out. If we miss the deadline, we lose the right to keep any of the deposit.",
+            "violates": []
+          },
+          {
+            "text": "The landlord has 45 days after the tenant vacates to send the security refund and itemized deductions.",
+            "violates": [
+              "nyc-gol-7108-return-14-days"
+            ],
+            "note": "Extends the refund and statement deadline beyond 14 days after vacancy."
+          },
+          {
+            "text": "The landlord may retain security for deductions even if no itemized statement is provided within 14 days after the tenant vacates.",
+            "violates": [
+              "nyc-gol-7108-return-14-days"
+            ],
+            "note": "Preserves a retention right that is forfeited when the deadline is missed."
+          }
+        ]
+      },
+      {
+        "slot": "fees",
+        "heading": "Application screening",
+        "variants": [
+          {
+            "text": "No application processing fee is charged; any combined credit and background screening reimbursement is limited to actual cost or $20, whichever is lower, and is waived if the applicant supplies a check from the past 30 days. Before collecting it, the landlord will supply the report and the screening provider’s receipt or invoice.",
+            "violates": []
+          },
+          {
+            "text": "Applying is free, and the landlord pays for any credit or background checks without seeking reimbursement from the applicant.",
+            "violates": []
+          },
+          {
+            "text": "Every applicant must pay the landlord a nonrefundable $100 application processing fee, separate from any screening cost.",
+            "violates": [
+              "nyc-rpl-238a-application-fee"
+            ],
+            "note": "Charges for application processing rather than the limited screening exception."
+          },
+          {
+            "text": "The landlord charges a compulsory $40 combined credit and background check fee even when the applicant provides a check completed within the past 30 days.",
+            "violates": [
+              "nyc-rpl-238a-application-fee"
+            ],
+            "note": "Exceeds $20 and disregards the recent-check waiver."
+          }
+        ]
+      },
+      {
+        "slot": "broker",
+        "heading": "Broker services and fee disclosure",
+        "variants": [
+          {
+            "text": "The landlord pays any broker it hires or authorizes to list the apartment, and renting is not conditional on the tenant hiring an agent. Any lawful tenant-paid fees must appear in the listing and in an itemized disclosure signed by the tenant before signing the lease.",
+            "violates": []
+          },
+          {
+            "text": "You need not hire a broker to rent this home, and you owe nothing for the landlord’s broker. The listing will identify all lawful tenant-paid fees, which will also be itemized in a disclosure for you to sign before the lease.",
+            "violates": []
+          },
+          {
+            "text": "The broker who listed this apartment with the landlord’s authorization will collect a commission of one month’s rent from the tenant as a condition of renting.",
+            "violates": [
+              "nyc-fare-act-broker-fee"
+            ],
+            "note": "Passes the landlord’s listing agent’s commission to the tenant."
+          },
+          {
+            "text": "The apartment will be rented only if the tenant first hires the landlord’s designated broker as the tenant’s own agent and agrees to pay that broker’s fee.",
+            "violates": [
+              "nyc-fare-act-broker-fee"
+            ],
+            "note": "Conditions the rental on the tenant hiring an agent."
+          }
+        ]
+      },
+      {
+        "slot": "late_payment",
+        "heading": "Late payment charge",
+        "variants": [
+          {
+            "text": "Only if rent remains unpaid more than five days after its due date may a single late charge be assessed for that monthly instalment, capped at the lower of $50 and 5% of monthly rent.",
+            "violates": []
+          },
+          {
+            "text": "There is no late fee or interest charge for overdue rent under this lease. Unpaid rent remains due.",
+            "violates": []
+          },
+          {
+            "text": "A late charge equal to the lower of $50 and 5% of monthly rent is imposed the day after rent is due.",
+            "violates": [
+              "nyc-rpl-238a-late-fee"
+            ],
+            "note": "Charges before the five-day grace period has elapsed."
+          },
+          {
+            "text": "If rent remains unpaid more than five days after the due date, the landlord charges a fixed $100 late fee.",
+            "violates": [
+              "nyc-rpl-238a-late-fee"
+            ],
+            "note": "A $100 charge exceeds the $50 ceiling at every rent level."
+          }
+        ]
+      },
+      {
+        "slot": "missed_rent_notice",
+        "heading": "Notice of unpaid rent",
+        "variants": [
+          {
+            "text": "If rent has not been received within five days of its due date, the landlord will send written notice of non-receipt to the tenant by certified mail.",
+            "violates": []
+          },
+          {
+            "text": "When a rent payment is still missing after five days, we will mail you a written nonpayment notice by certified mail; an optional email reminder does not replace that notice.",
+            "violates": []
+          },
+          {
+            "text": "If rent is not received within five days after it is due, the landlord will notify the tenant solely by ordinary email, with no certified-mail notice.",
+            "violates": [
+              "nyc-rpl-235e-late-notice"
+            ],
+            "note": "Substitutes email alone for the required certified-mail notice."
+          },
+          {
+            "text": "The tenant waives written notice of missed rent, and the landlord need not send certified mail when payment is more than five days overdue.",
+            "violates": [
+              "nyc-rpl-235e-late-notice"
+            ],
+            "note": "Purports to remove the statutory missed-rent notice duty."
+          }
+        ]
+      },
+      {
+        "slot": "keys",
+        "heading": "Keys and building access",
+        "variants": [
+          {
+            "text": "The landlord will provide the keys and entry devices needed for access at move-in without an additional charge, and the tenant will return them on departure.",
+            "violates": []
+          },
+          {
+            "text": "You will receive working apartment and building keys at no extra cost. Report a missing key promptly so that safe access can be arranged.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "repairs",
+        "heading": "Condition and habitability",
+        "variants": [
+          {
+            "text": "The landlord retains the nonwaivable duty to maintain a habitable apartment and safe living conditions; the tenant must promptly report defects and allow lawfully arranged repair access.",
+            "violates": []
+          },
+          {
+            "text": "Tell us about leaks, pests or loss of heat as soon as you can. Accepting the apartment does not waive the warranty of habitability or the landlord’s repair duties.",
+            "violates": []
+          },
+          {
+            "text": "The apartment is accepted as is, and the tenant waives the warranty of habitability, including claims arising from unsafe living conditions.",
+            "violates": [
+              "nyc-rpl-235b-habitability"
+            ],
+            "note": "Expressly waives the nonwaivable habitability warranty."
+          },
+          {
+            "text": "Even if heat, hot water or essential sanitation fails, the landlord has no duty to restore habitable conditions and the tenant releases all habitability claims.",
+            "violates": [
+              "nyc-rpl-235b-habitability"
+            ],
+            "note": "Removes essential habitability duties and remedies."
+          }
+        ]
+      },
+      {
+        "slot": "pets",
+        "heading": "Animals in the apartment",
+        "variants": [
+          {
+            "text": "Household pets are permitted if kept safely and without unreasonable disturbance, subject to applicable law; no additional pet deposit or pet fee is charged.",
+            "violates": []
+          },
+          {
+            "text": "Please keep any pet under control in common areas and clean up after it. Assistance animals and all other animal-related rights remain protected by applicable law, and there is no separate animal charge.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "ending",
+        "heading": "Tenant departure before lease expiry",
+        "variants": [
+          {
+            "text": "If the tenant leaves in breach of the lease, the landlord will take reasonable and customary steps to re-rent at fair market value or the lease rent if lower, applying replacement rent to reduce any recoverable loss.",
+            "violates": []
+          },
+          {
+            "text": "Moving out early may leave you responsible for lawful losses, but the owner must make reasonable customary efforts to find another renter at the lower of fair market rent and your lease rent. The owner may not collect double rent for the same period.",
+            "violates": []
+          },
+          {
+            "text": "If the tenant leaves early, the landlord has no duty to seek another tenant and may leave the apartment empty while claiming all remaining rent.",
+            "violates": [
+              "nyc-rpl-227e-mitigate"
+            ],
+            "note": "Expressly disclaims the duty to mitigate by making reasonable re-rental efforts."
+          },
+          {
+            "text": "The tenant waives the landlord’s duty to mitigate and agrees that the landlord may reject all replacement applicants solely to preserve the tenant’s rent liability.",
+            "violates": [
+              "nyc-rpl-227e-mitigate"
+            ],
+            "note": "Waives mitigation and authorises deliberate avoidance of re-rental."
+          }
+        ]
+      },
+      {
+        "slot": "renewal_notice",
+        "heading": "Notice of non-renewal",
+        "variants": [
+          {
+            "text": "Any lawful non-renewal requires at least 90 days’ written notice, with the required Good Cause Eviction disclosure and a lawful basis where required. Failure to give timely notice leaves the existing terms in force until the required notice period has run.",
+            "violates": []
+          },
+          {
+            "text": "We will give at least 90 days’ written notice before any lawful decision not to renew, including all required disclosures and any legally required grounds. Your existing terms continue until the notice period has expired if notice is late.",
+            "violates": []
+          },
+          {
+            "text": "The landlord may refuse renewal on ten days’ written notice regardless of the length of the lease or occupancy.",
+            "violates": [
+              "nyc-rpl-226c-renewal-notice"
+            ],
+            "note": "Ten days is below every statutory non-renewal notice tier."
+          },
+          {
+            "text": "The tenant waives all advance notice of non-renewal, and the landlord may announce non-renewal on the last day of the lease.",
+            "violates": [
+              "nyc-rpl-226c-renewal-notice"
+            ],
+            "note": "Eliminates mandatory advance non-renewal notice."
+          }
+        ]
+      },
+      {
+        "slot": "access",
+        "heading": "Owner’s access",
+        "variants": [
+          {
+            "text": "Routine inspections and non-emergency repairs will be scheduled at reasonable times with the tenant and with all notice required by law, with at least one week’s written notice. Genuine emergencies permit necessary immediate access.",
+            "violates": []
+          },
+          {
+            "text": "We will arrange ordinary visits with you and give at least one week’s written notice for routine inspections and at least 48 hours for non-emergency repairs. Emergency access remains available where the law permits it.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "liability",
+        "heading": "Loss and negligence",
+        "variants": [
+          {
+            "text": "The tenant is responsible for damage caused by the tenant’s own negligence, and the landlord remains liable for injury or property damage caused by the landlord’s negligence.",
+            "violates": []
+          },
+          {
+            "text": "Report hazards promptly and use the apartment with reasonable care. Nothing here releases the owner or its agents from liability for their own negligent acts or omissions.",
+            "violates": []
+          },
+          {
+            "text": "The landlord is released from all liability for personal injury or property damage caused by the landlord’s own negligence.",
+            "violates": [
+              "nyc-gol-5321-negligence"
+            ],
+            "note": "Expressly exempts the landlord from liability for its own negligence."
+          },
+          {
+            "text": "The tenant must indemnify the landlord against claims for injury caused solely by the landlord’s negligent maintenance, and the landlord bears no liability for that negligence.",
+            "violates": [
+              "nyc-gol-5321-negligence"
+            ],
+            "note": "Shifts liability for the landlord’s sole negligence onto the tenant."
+          }
+        ]
+      },
+      {
+        "slot": "legal_costs",
+        "heading": "Attorney’s fees",
+        "variants": [
+          {
+            "text": "If the landlord may recover reasonable attorney’s fees for a tenant’s breach, the tenant has reciprocal rights for the landlord’s breach or a successful defense as provided by RPL 234. The landlord cannot recover attorney’s fees on a default judgment.",
+            "violates": []
+          },
+          {
+            "text": "No contractual right to attorney’s fees is granted to either party; any fee entitlement supplied by statute remains available.",
+            "violates": []
+          },
+          {
+            "text": "The landlord may recover attorney’s fees for the tenant’s breach, but the tenant waives all reciprocal fee rights even after successfully defending the landlord’s case.",
+            "violates": [
+              "nyc-rpl-234-attorney-fees"
+            ],
+            "note": "Expressly waives the reciprocal right implied when landlord fees are provided."
+          },
+          {
+            "text": "The landlord may recover its attorney’s fees on a default judgment against the tenant.",
+            "violates": [
+              "nyc-rpl-234-attorney-fees"
+            ],
+            "note": "Permits landlord attorney’s fees on a default judgment."
+          }
+        ]
+      },
+      {
+        "slot": "utilities",
+        "heading": "Utility accounts",
+        "variants": [
+          {
+            "text": "The tenant pays the separately metered electricity and optional internet service directly to the chosen providers; the landlord supplies legally required heat and hot water.",
+            "violates": []
+          },
+          {
+            "text": "Electricity used in the apartment is billed to the tenant by the utility, and internet is optional. The owner remains responsible for all services that the law requires the owner to supply.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "subletting",
+        "heading": "Subletting and assignment",
+        "variants": [
+          {
+            "text": "Requests to sublet or assign must follow the applicable statutory procedure, including any required written request for consent; the tenant retains all rights granted by law.",
+            "violates": []
+          },
+          {
+            "text": "Contact the owner in writing before arranging a sublet or transfer. The owner will handle the request under New York law, and no statutory right to seek consent is waived.",
+            "violates": []
+          }
+        ]
+      },
+      {
+        "slot": "quiet_enjoyment",
+        "heading": "Quiet enjoyment",
+        "variants": [
+          {
+            "text": "The tenant is entitled to use the apartment peacefully without unlawful interference by the landlord, subject to lawful access and the rights of other residents.",
+            "violates": []
+          },
+          {
+            "text": "We will respect your privacy and your right to live in the home. The owner will not harass you or shut off required services to force you out.",
+            "violates": []
+          }
+        ]
+      }
+    ]
+  }
+}
