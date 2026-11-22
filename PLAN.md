@@ -44,4 +44,4 @@
 - 视频：20 秒短片 CoDesign launch-video；2–3 分钟介绍片 video-shotcraft；按 demo-video-spec。
 - 封面与视频过 CoDesign judge（8 维度均 ≥8），网站过 UI Design Review，再开 ChatGPT 评审会。
 - 规则未限制 AI 生成素材。
-- 现状（11-22 查）：本机只装了 band-peer、ls-clad 两个插件，上述技能/插件都未安装，已告知杂活会话；装好前先做后端与核心流程。
+- 现状（11-22 重启后）：frontend-design、Design（design-critique / accessibility-review）、CoDesign（create / brand / judge / launch-video / animate / video-thumbnail-template）可用；UI Design Review 与 video-shotcraft 未装，网站审查用 design-critique + accessibility-review 代替，长片走 Remotion + demo-video-spec；IMG.LY 未登录，生成素材时请用户登录。
