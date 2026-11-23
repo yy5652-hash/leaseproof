@@ -19,3 +19,10 @@
 
 ## 已知问题
 - 主办方为首届学生组织，奖金兑付方式待确认。
+
+## 2026-11-23 介绍片 v1
+- 横屏 2:11（1920×1080）+ 竖屏 0:58（1080×1920），桌面 ~/Desktop/Leaseproof-影片/Leaseproof_20261123_1258_v1_*.mp4。
+- 管线：film/capture.cjs（线上网站截图）→ film/stage.html + render.cjs（逐帧合成，混音 -16 LUFS）；旁白 VibeVoice en-Frank_man，Whisper WER 4.8%。
+- 片中 /api/analyze 返回的是同一份合同此前真实模型运行的存档结果（app/src/sample-report.*.json），因为线上 key 余额不足。
+- **已知问题（阻塞评委通道）**：11-23 线上 Anthropic 账户 "credit balance is too low"，上传新租约返回 502；示例页正常。需用户充值或提供新 key，之后重写 /etc/leaseproof/leaseproof.env 并重启容器。
+- 等待中文提示也改成实测"约 10 秒"（已部署）。

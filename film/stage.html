@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --bg: #14202d; --sheet: #1b2a3a; --ink: #efe6cf; --dim: #b5b9b3; --blue: #9cc0e4; --ochre: #d9a55a; --risk: #e07a5f; --paper: #fffcf2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--W); height: var(--H); overflow: hidden; }
+body { background: radial-gradient(ellipse at 50% 30%, #203247 0%, #14202d 55%, #0d1620 100%); font-family: 'Public Sans', sans-serif; color: var(--ink); position: relative; }
+#waves { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; opacity: 0; z-index: 11; pointer-events: none; }
+#screen { position: absolute; overflow: hidden; border-radius: 20px; background: #f8f1df; box-shadow: 0 0 0 1px rgba(239,230,207,.16), 0 30px 90px rgba(0,0,0,.55), 0 0 140px rgba(156,192,228,.10); }
+#screen img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+#spot { position: absolute; border-radius: 14px; box-shadow: 0 0 0 4000px rgba(13,22,32,.40), 0 0 0 3px rgba(217,165,90,.95); pointer-events: none; }
+#cursor { position: absolute; width: 34px; height: 34px; margin: -3px 0 0 -6px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+#ripple { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 4px solid rgba(217,165,90,.95); }
+#head { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; letter-spacing: -0.02em; }
+#sub { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; color: rgba(239,230,207,.84); font-weight: 400; line-height: 1.35; }
+.card { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 30%, #203247 0%, #14202d 55%, #0d1620 100%); }
+.serif { font-family: 'Newsreader', serif; }
+/* hook */
+#hook { width: 1500px; text-align: left; }
+#hook .clause { font-size: 50px; line-height: 1.4; color: var(--ink); position: relative; }
+#hook .clause .no { color: var(--dim); margin-right: 22px; }
+#hook mark { background: linear-gradient(90deg, rgba(217,165,90,.42) var(--hl, 0%), transparent var(--hl, 0%)); color: inherit; padding: 0 4px; }
+#hook .amt { margin-top: 70px; display: flex; align-items: baseline; gap: 36px; }
+#hook .amt b { font-size: 190px; font-weight: 800; letter-spacing: -0.05em; color: var(--ochre); line-height: 1; }
+#hook .amt span { font-size: 58px; font-weight: 600; }
+/* context */
+#ctx { display: flex; gap: 40px; width: 1640px; }
+#ctx .c { flex: 1; background: rgba(27,42,58,.92); border: 1px solid rgba(156,192,228,.22); border-radius: 22px; padding: 44px 42px; }
+#ctx .p { font-size: 26px; color: var(--blue); font-weight: 600; margin-bottom: 22px; }
+#ctx .t { font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; min-height: 160px; }
+#ctx .l { font-size: 25px; color: var(--dim); margin-top: 26px; }
+/* flow */
+#flow { display: flex; align-items: stretch; gap: 26px; width: 1680px; }
+#flow .s { flex: 1; background: rgba(27,42,58,.92); border: 1px solid rgba(156,192,228,.22); border-radius: 22px; padding: 44px 40px; }
+#flow .n { width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--blue); color: var(--blue); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 28px; margin-bottom: 26px; }
+#flow .t { font-size: 42px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 16px; }
+#flow .d { font-size: 29px; line-height: 1.4; color: var(--dim); }
+#flow .s.on3 { border-color: rgba(217,165,90,.8); }
+#flow .s.on3 .n { border-color: var(--ochre); color: var(--ochre); }
+#flow .arrow { align-self: center; width: 40px; height: 2px; background: rgba(156,192,228,.45); flex: none; }
+/* numbers */
+#nums { text-align: center; }
+#nums .k { font-size: 32px; color: var(--blue); font-weight: 500; margin-bottom: 70px; }
+#nums .row { display: flex; gap: 90px; justify-content: center; }
+#nums .v { font-size: 150px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+#nums .v i { font-style: normal; color: #7d8a96; }
+#nums .l { font-size: 31px; color: var(--dim); margin-top: 20px; max-width: 420px; line-height: 1.3; }
+#nums .x { margin-top: 64px; font-size: 32px; color: var(--ochre); font-weight: 600; }
+/* duo */
+#duo { position: relative; width: 1700px; height: 860px; }
+#duo .lap { position: absolute; left: 0; top: 60px; width: 1180px; height: 738px; border-radius: 18px; overflow: hidden; background: #f8f1df; box-shadow: 0 0 0 1px rgba(239,230,207,.16), 0 30px 90px rgba(0,0,0,.5); }
+#duo .lap img { width: 100%; }
+#duo .ph { position: absolute; right: 30px; top: 0; width: 400px; height: 860px; border-radius: 52px; border: 12px solid #2b3c50; overflow: hidden; background: #f8f1df; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+#duo .ph img { width: 100%; }
+/* end */
+#end { flex-direction: column; text-align: center; }
+#end .logo { display: flex; align-items: center; gap: 30px; justify-content: center; }
+#end .logo svg { width: 118px; height: 118px; color: var(--blue); }
+#end .logo span { font-size: 116px; font-weight: 800; letter-spacing: -0.04em; }
+#end .tag { font-size: 52px; margin-top: 26px; font-weight: 400; font-family: 'Newsreader', serif; }
+#end .url { margin-top: 60px; font-size: 34px; font-weight: 600; color: var(--ochre); }
+#end .credit { position: absolute; bottom: 42px; left: 90px; right: 90px; font-size: 22px; color: #9aa3a8; line-height: 1.6; }
+/* portrait */
+body.portrait #hook { width: 900px; } body.portrait #hook .clause { font-size: 54px; } body.portrait #hook .amt { flex-direction: column; gap: 10px; } body.portrait #hook .amt b { font-size: 220px; }
+body.portrait #nums .row { flex-direction: column; gap: 60px; align-items: center; } body.portrait #nums .k { font-size: 34px; padding: 0 60px; margin-bottom: 60px; } body.portrait #nums .l { max-width: 700px; }
+body.portrait #end .logo span { font-size: 96px; } body.portrait #end .logo svg { width: 100px; height: 100px; } body.portrait #end .tag { font-size: 50px; padding: 0 80px; } body.portrait #end .credit { font-size: 22px; left: 60px; right: 60px; bottom: 90px; }
+</style>
+</head>
+<body>
+<svg id="waves" viewBox="0 0 1920 220" preserveAspectRatio="none"><path id="wp1" fill="none" stroke="#9cc0e4" stroke-width="2.5"/><path id="wp2" fill="none" stroke="#9cc0e4" stroke-width="1.5" opacity=".6"/></svg>
+<div id="screen"><img id="a"><img id="b"><div id="spot"></div><div id="ripple"></div>
+<svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 10.5-6.8 1.3 3.9 7.6-3 1.5-3.9-7.7L4 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<div id="head"></div><div id="sub"></div>
+
+<div class="card" id="c-hook"><div id="hook">
+  <p class="clause serif"><span class="no">4.1</span><span id="typed"></span></p>
+  <div class="amt" id="amt"><b>£780</b><span>the law doesn't allow.</span></div>
+</div></div>
+
+<div class="card" id="c-ctx"><div id="ctx">
+  <div class="c"><div class="p">England, from 1 May 2026</div><div class="t">Fixed terms and section 21 evictions end</div><div class="l">Renters' Rights Act 2025</div></div>
+  <div class="c"><div class="p">England</div><div class="t">Deposit capped at 5 weeks' rent; most fees banned</div><div class="l">Tenant Fees Act 2019</div></div>
+  <div class="c"><div class="p">New York City</div><div class="t">Deposit capped at one month; no broker fee for tenants</div><div class="l">HSTPA 2019 and the FARE Act</div></div>
+</div></div>
+
+<div class="card" id="c-flow"><div id="flow">
+  <div class="s"><div class="n">1</div><div class="t">In your browser</div><div class="d">Names, emails, phone numbers and addresses are removed before anything is sent.</div></div>
+  <div class="arrow"></div>
+  <div class="s"><div class="n">2</div><div class="t">Claude Opus 5.5</div><div class="d">Reads the lease against 28 rules, each checked against the statute.</div></div>
+  <div class="arrow"></div>
+  <div class="s"><div class="n">3</div><div class="t">Word-for-word check</div><div class="d">Every quote is matched against your file. A quote that isn't there is dropped.</div></div>
+</div></div>
+
+<div class="card" id="c-nums"><div id="nums">
+  <div class="k">60 test leases, built from clause wordings written by a different AI model</div>
+  <div class="row">
+    <div><div class="v">301<i>/301</i></div><div class="l">unlawful clauses found</div></div>
+    <div><div class="v">0<i>/1,079</i></div><div class="l">lawful clauses flagged</div></div>
+    <div><div class="v">0</div><div class="l">invented quotes</div></div>
+  </div>
+  <div class="x">Median check: 8 seconds</div>
+</div></div>
+
+<div class="card" id="c-duo"><div id="duo"><div class="lap"><img id="zh"></div><div class="ph"><img id="mob"></div></div></div>
+
+<div class="card" id="c-end"><div id="end">
+  <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 13.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Leaseproof</span></div>
+  <div class="tag">Read your lease before you sign it.</div>
+  <div class="url">leaseproof.43-160-214-187.sslip.io</div>
+  <div class="credit">Built for SLAY HACKS 2026 with Claude Code and OpenAI Codex. In the product: Claude Opus 5.5, on text with personal details removed in the browser.<br>Voice: Microsoft VibeVoice. Music: Satie, Gymnopédie No. 1 (Robin Alciatore, Musopen); Grieg, Morning Mood (Musopen Symphony); public domain.<br>Colours from Katsushika Hokusai, Under the Wave off Kanagawa (c. 1830–32), The Met, public domain. Leaseproof is not legal advice.</div>
+</div></div>
+<script>
+const $ = (id) => document.getElementById(id);
+let L;
+const HOOK = "A deposit equal to six (6) weeks' rent shall be paid on signing.";
+const HL = "six (6) weeks' rent";
+window.setup = (layout, imgs) => {
+  L = layout;
+  document.documentElement.style.setProperty('--W', L.W + 'px');
+  document.documentElement.style.setProperty('--H', L.H + 'px');
+  if (L.portrait) document.body.classList.add('portrait');
+  Object.assign($('screen').style, { left: L.sx + 'px', top: L.sy + 'px', width: L.sw + 'px', height: L.sh + 'px' });
+  Object.assign($('head').style, { top: L.headY + 'px', fontSize: L.headSize + 'px' });
+  Object.assign($('sub').style, { top: L.subY + 'px', fontSize: L.subSize + 'px', width: L.subW + 'px' });
+  $('waves').setAttribute('viewBox', `0 0 ${L.W} 220`);
+  if (imgs.zh) $('zh').src = imgs.zh;
+  if (imgs.mob) $('mob').src = imgs.mob;
+  return Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => true);
+};
+const wave = (t, amp, len, ph, y) => { let d = ''; for (let x = 0; x <= L.W; x += 12) d += (x ? 'L' : 'M') + x + ' ' + (y + amp * Math.sin((x / len) * 2 * Math.PI + ph + t * 0.6)).toFixed(1); return d; };
+const load = (img, src) => new Promise((r) => { if (img.dataset.src === src) return r(); img.onload = r; img.dataset.src = src; img.src = src; });
+const place = (img, s) => { const k = L.sw / s.cam.w; img.style.width = s.pw + 'px'; img.style.transform = `scale(${k}) translate(${-s.cam.x}px, ${-s.cam.y}px)`; };
+const toScreen = (s, x, y) => { const k = L.sw / s.cam.w; return [(x - s.cam.x) * k, (y - s.cam.y) * k, k]; };
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const rise = (el, p) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 24}px)`; };
+window.apply = async (st) => {
+  $('wp1').setAttribute('d', wave(st.t, 26, 640, 0, 120)); $('wp2').setAttribute('d', wave(st.t, 18, 420, 1.7, 160));
+  if (st.cur) {
+    $('screen').style.display = 'block';
+    await load($('a'), st.cur.src); place($('a'), st.cur);
+    if (st.prev) { await load($('b'), st.prev.src); place($('b'), st.prev); $('b').style.opacity = 1 - st.mix; $('b').style.display = 'block'; } else $('b').style.display = 'none';
+    $('b').style.zIndex = 2; $('a').style.zIndex = 1;
+    const sp = $('spot');
+    if (st.spot) { const [x, y, k] = toScreen(st.cur, st.spot.x - 10, st.spot.y - 10); Object.assign(sp.style, { display: 'block', opacity: st.spot.o, left: x + 'px', top: y + 'px', width: (st.spot.w + 20) * k + 'px', height: (st.spot.h + 20) * k + 'px', zIndex: 3 }); } else sp.style.display = 'none';
+    const c = $('cursor');
+    if (st.cursor) { const [x, y] = toScreen(st.cur, st.cursor.x, st.cursor.y); Object.assign(c.style, { display: 'block', left: x + 'px', top: y + 'px', opacity: st.cursor.o, zIndex: 5, transform: `scale(${st.cursor.press ? .82 : 1})` }); } else c.style.display = 'none';
+    const r = $('ripple');
+    if (st.ripple) { const [x, y] = toScreen(st.cur, st.ripple.x, st.ripple.y); Object.assign(r.style, { display: 'block', left: x + 'px', top: y + 'px', opacity: 1 - st.ripple.p, transform: `scale(${0.4 + st.ripple.p * 1.2})`, zIndex: 4 }); } else r.style.display = 'none';
+  } else $('screen').style.display = 'none';
+  $('head').textContent = st.head ? st.head.text : ''; $('head').style.opacity = st.head ? st.head.o : 0; $('head').style.transform = `translateY(${st.head ? (1 - st.head.o) * 14 : 0}px)`;
+  $('sub').textContent = st.sub || '';
+  for (const id of ['hook', 'ctx', 'flow', 'nums', 'duo', 'end']) {
+    const e = $('c-' + id); const o = st.cards[id] || 0;
+    e.style.display = o > 0 ? 'flex' : 'none'; e.style.opacity = o; e.style.zIndex = 10;
+  }
+  $('waves').style.opacity = 0.22 * Math.max(st.cards.hook || 0, st.cards.end || 0);
+  const lt = st.lt;
+  if (st.cards.hook) {
+    const n = Math.round(clamp((lt - 0.3) / 1.6) * HOOK.length);
+    const shown = HOOK.slice(0, n); const i = HOOK.indexOf(HL);
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    $('typed').innerHTML = n <= i ? esc(shown) : esc(HOOK.slice(0, i)) + `<mark style="--hl:${(clamp((lt - 2.1) / 0.6) * 100).toFixed(1)}%">${esc(HOOK.slice(i, Math.min(n, i + HL.length)))}</mark>` + esc(HOOK.slice(i + HL.length, Math.max(n, i + HL.length)));
+    rise($('amt'), clamp((lt - 2.9) / 0.6));
+  }
+  if (st.cards.ctx) [...$('ctx').children].forEach((c, k) => rise(c, clamp((lt - [0.5, 4.2, 8.0][k]) / 0.6)));
+  if (st.cards.flow) { const ss = [...$('flow').querySelectorAll('.s')], ar = [...$('flow').querySelectorAll('.arrow')]; const at = st.flowAt || [0.4, 5, 9.5]; ss.forEach((c, k) => rise(c, clamp((lt - at[k]) / 0.6))); ar.forEach((a, k) => a.style.opacity = clamp((lt - at[k + 1] + 0.3) / 0.4)); ss[2].classList.toggle('on3', lt > at[2] + 2.5); }
+  if (st.cards.nums) { const v = [...$('nums').querySelectorAll('.row > div')]; const at = st.numsAt || [0.4, 6.0, 9.0, 10.5]; rise($('nums').querySelector('.k'), clamp((lt - 0.1) / 0.6)); v.forEach((c, k) => rise(c, clamp((lt - at[k]) / 0.6))); rise($('nums').querySelector('.x'), clamp((lt - at[3]) / 0.6)); }
+  if (st.cards.duo) { const im = $('zh'); im.style.transform = `translateY(${-lt * 14}px)`; $('mob').style.transform = `translateY(${-lt * 30}px)`; }
+};
+</script>
+</body>
+</html>
