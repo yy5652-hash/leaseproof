@@ -53,3 +53,37 @@ export async function extract(leaseText: string, rules: RuleForModel[], lang: 'e
   }
   return { data: res.parsed_output, usage: res.usage, refused: false };
 }
+
+// Local open model (Gemma 4 31B on the owner's Mac via mlx-lm, OpenAI-compatible API). Same prompt and schema;
+// the JSON is validated here and findings with an unknown rule id are dropped. LLM_URL selects this path.
+export const LOCAL_MODEL = process.env.LLM_MODEL ?? 'gemma-4-31B-it-qat-4bit';
+export async function extractLocal(leaseText: string, rules: RuleForModel[], lang: 'en' | 'zh' = 'en'): Promise<{ data: Extraction; usage: unknown; refused: boolean }> {
+  const ids = new Set(rules.map(r => r.id));
+  const shape = '{"jurisdiction": "england" | "nyc" | "other", "findings": [{"rule_id": string, "quote": string, "severity": "illegal" | "risky" | "check", "explanation": string, "amount": number | null}]}';
+  const res = await fetch(process.env.LLM_URL!.replace(/\/$/, '') + '/v1/chat/completions', {
+    method: 'POST', headers: { 'content-type': 'application/json', ...(process.env.LLM_TOKEN ? { authorization: `Bearer ${process.env.LLM_TOKEN}` } : {}) },
+    signal: AbortSignal.timeout(Number(process.env.LLM_TIMEOUT_MS ?? 240_000)),
+    body: JSON.stringify({
+      model: process.env.LLM_MODEL_PATH ?? LOCAL_MODEL, temperature: 0, max_tokens: 6000,
+      messages: [
+        { role: 'system', content: systemPrompt(rules) + `\n\nAnswer with one JSON object only, no prose and no code fence, in this shape:\n${shape}\nrule_id must be one of the ids listed above.` },
+        { role: 'user', content: `Write every explanation in ${lang === 'zh' ? 'Simplified Chinese' : 'English'}; quotes stay in the lease's own words.\n\nLease text (pages separated by form feeds):\n\n${leaseText}` },
+      ],
+    }),
+  });
+  if (!res.ok) throw new Error(`local model ${res.status}`);
+  const body = await res.json() as { choices: { message: { content: string } }[]; usage?: unknown };
+  const raw = body.choices[0]?.message?.content ?? '';
+  const json = raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1);
+  const loose = z.object({ jurisdiction: z.string(), findings: z.array(z.object({ rule_id: z.string(), quote: z.string(), severity: z.string(), explanation: z.string(), amount: z.number().nullable().optional() })) });
+  const p = loose.safeParse((() => { try { return JSON.parse(json); } catch { return null; } })());
+  if (!p.success) throw new Error('local model returned invalid JSON');
+  const jur = (['england', 'nyc'].includes(p.data.jurisdiction) ? p.data.jurisdiction : 'other') as Extraction['jurisdiction'];
+  const findings = p.data.findings
+    .filter(f => ids.has(f.rule_id))
+    .map(f => ({ ...f, severity: (['illegal', 'risky', 'check'].includes(f.severity) ? f.severity : 'check') as 'illegal' | 'risky' | 'check', amount: f.amount ?? null })) as Extraction['findings'];
+  return { data: { jurisdiction: jur, findings }, usage: body.usage, refused: false };
+}
+
+/** The extractor the server uses: the local model when LLM_URL is set, else Claude. */
+export const activeExtract = process.env.LLM_URL ? extractLocal : extract;

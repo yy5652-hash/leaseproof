@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { redact } from '../src/core/redact';
 import { normalize } from '../src/core/text';
 import { analyze, type LibraryRule, type Report } from '../server/analyze';
+import { activeExtract } from '../server/extract';
 
 interface Variant { text: string; violates: string[]; note?: string }
 interface Slot { slot: string; heading: string; variants: Variant[] }
@@ -88,7 +89,7 @@ async function worker() {
     const { l, r } = jobs[next++];
     const t0 = Date.now();
     try {
-      const report = await analyze([{ page: 1, text: redact(l.text).text }], rules);
+      const report = await analyze([{ page: 1, text: redact(l.text).text }], rules, activeExtract);
       const sc = { ...score(l, report), seconds: (Date.now() - t0) / 1000, id: l.id, repeat: r };
       results.push(sc);
       console.log(`${l.id}#${r} planted ${sc.planted} found ${sc.found} exact ${sc.exact} fp ${sc.fpStrong} check-fp ${sc.fpCheck} dropped ${sc.dropped} ${sc.seconds}s`);

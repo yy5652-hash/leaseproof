@@ -6,6 +6,7 @@ import { gzipSync } from 'node:zlib';
 import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { analyze, type LibraryRule } from './analyze';
+import { activeExtract } from './extract';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const DIST = process.env.DIST ?? join(process.cwd(), 'dist');
@@ -60,7 +61,7 @@ async function handleAnalyze(req: IncomingMessage, res: ServerResponse) {
   if (overDailyCap()) return send(res, 503, JSON.stringify({ error: 'model-unavailable' }));
   try {
     const t0 = Date.now();
-    const report = await analyze(pages, rules, undefined, lang);
+    const report = await analyze(pages, rules, activeExtract, lang);
     const out = JSON.stringify({ ...report, seconds: (Date.now() - t0) / 1000 });
     if (!report.refused) writeFileSync(file, out);
     send(res, 200, out);
