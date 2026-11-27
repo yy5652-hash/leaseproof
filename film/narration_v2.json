@@ -34,8 +34,8 @@
  },
  {
   "id": "n9",
-  "say": "We tested it on sixty leases, built from clause wordings written by a different AI model. It found all three hundred and one unlawful clauses, and flagged none of the one thousand and seventy-nine lawful ones.",
-  "cap": "We tested it on 60 leases, built from clause wordings written by a different AI model. It found all 301 unlawful clauses, and flagged none of the 1,079 lawful ones."
+  "say": "We tested it on sixty leases, built from clause wordings written by a different AI model. It found two hundred and eighty-nine of the three hundred and one unlawful clauses, flagged none of the one thousand and seventy-nine lawful ones, and invented no quotes.",
+  "cap": "We tested it on 60 leases, built from clause wordings written by a different AI model. It found 289 of the 301 unlawful clauses, flagged none of the 1,079 lawful ones, and invented no quotes."
  },
  {
   "id": "n10",

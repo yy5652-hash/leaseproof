@@ -26,3 +26,10 @@
 - 片中 /api/analyze 返回的是同一份合同此前真实模型运行的存档结果（app/src/sample-report.*.json），因为线上 key 余额不足。
 - **已知问题（阻塞评委通道）**：11-23 线上 Anthropic 账户 "credit balance is too low"，上传新租约返回 502；示例页正常。需用户充值或提供新 key，之后重写 /etc/leaseproof/leaseproof.env 并重启容器。
 - 等待中文提示也改成实测"约 10 秒"（已部署）。
+
+## 2026-11-27 换 Gemini 免费档 + 封面/视频 v2
+- 模型：Anthropic 余额用完、用户不充值 → Gemini 免费档（AI Studio 新项目 Leaseproof，hudson5652yu）。免费档每个模型每天 20 次，server 按 Flash → Flash-Lite 轮换，额度用完的模型跳过到重置时间。线上已部署并真实验证（纽约示例 8/8）。
+- 评测（同 60 份租约）：289/301 找到，0/1,079 误报，0 编造引用；Flash 119/119（23 份），Flash-Lite 170/182。eval/README.md 已更新，Claude 旧结果保留。
+- 网站证据区、示例页（Gemini 真实结果）、等待提示（约 30 秒）、原理说明（Gemini + 免费档数据说明）已上线。
+- 封面 v2：289 of 301；修掉 ✓ 缺字。视频 v2：横屏 2:13、竖屏 0:60，旁白第 5/8/9/13 句重配，桌面 Leaseproof_20261127_1504_v2_*。
+- 注意：评测和录片都会消耗当天免费额度；评审期间（12-08..14）不要跑评测。

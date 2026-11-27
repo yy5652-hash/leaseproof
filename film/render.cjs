@@ -13,8 +13,8 @@ const SCALE = Number(opt('scale', 1));
 const FPS = 30;
 const WORK = path.join(__dirname, 'work', MODE);
 const meta = JSON.parse(fs.readFileSync(path.join(WORK, 'shots.json'))).shots;
-const NAR = JSON.parse(fs.readFileSync(path.join(__dirname, 'narration_v1.json')));
-const wavDur = (id) => (fs.statSync(path.join(__dirname, 'audio', id + '.wav')).size - 44) / (44100 * 2);
+const NAR = JSON.parse(fs.readFileSync(path.join(__dirname, 'narration_v2.json')));
+const wavDur = (id) => (fs.statSync(path.join(__dirname, 'audio_v2', id + '.wav')).size - 44) / (44100 * 2);
 const CAP = Object.fromEntries(NAR.map((l) => [l.id, l.cap || l.say]));
 
 const LAYOUT = MODE === 'landscape'
@@ -61,8 +61,8 @@ const LAND = () => ({
   S6: { dur: 15, say: [['n6', 0.3], ['n12', 5.6]], head: [[0.3, 14.8, 'Deposit cap: calculated from your rent']],
     keys: [[0, 'result', cam('result', 'clean', 1220, 0.5)], [1.0, 'result', cam('result', 'dep', 1220, 0.5)]],
     spot: [[1.6, 14.7, 'result', 'dep']] },
-  S7: { dur: 9.2, say: [['n13', 0.5]], head: [[0.5, 9, 'Not unlawful, worth asking about']],
-    keys: [[0, 'result', cam('result', 'dep', 1220, 0.5)], [1.0, 'result', cam('result', 'pet', 1220, 0.5)]],
+  S7: { dur: 9.6, say: [['n13', 0.5]], head: [[0.5, 9.4, 'Pets: tenants have the right to ask']],
+    keys: [[0, 'result', cam('result', 'dep', 1220, 0.5)], [1.0, 'result', cam('result', 'pet', 1220, 0.5)], [9.3, 'result', cam('result', 'pet', 1220, 0.5)]],
     spot: [[1.6, 8.9, 'result', 'pet']] },
   S8: { dur: 7.2, say: [['n7', 0.3]], head: [[0.3, 7, 'Jump to any issue. Copy the email.']],
     keys: [[0, 'result', cam('result', 'jump', 1300, 0.5)], [2.4, 'result', cam('result', 'jump', 1300, 0.5)], [3.0, 'result', cam('result', 'email', 1150, 0.55)], [5.0, 'result_copied', cam('result', 'email', 1150, 0.55)]],
@@ -71,8 +71,8 @@ const LAND = () => ({
   S9: { dur: 10, say: [['n14', 0.4]], head: [[0.4, 9.8, 'Not legal advice. Free help, on every page.']],
     keys: [[0, 'result_copied', cam('result_copied', 'email', 1150, 0.55)], [1.0, 'result_copied', cam('result_copied', 'foot', 1150, 0.7)]],
     spot: [[1.6, 9.7, 'result_copied', 'foot']] },
-  S10: { dur: 16.2, card: 'flow', say: [['n8', 0.6]], flowAt: [0.4, 0.9, 6.0] },
-  S11: { dur: 14, card: 'nums', say: [['n9', 0.8]], numsAt: [6.9, 9.6, 11.2, 12.2] },
+  S10: { dur: 15.0, card: 'flow', say: [['n8', 0.6]], flowAt: [0.4, 0.9, 6.6] },
+  S11: { dur: 16.8, card: 'nums', say: [['n9', 0.8]], numsAt: [6.8, 11.0, 14.0, 15.0] },
   S12: { dur: 6, card: 'duo', say: [['n10', 0.6]] },
   S13: { dur: 7.4, card: 'end', say: [['n11', 1.0]] },
 });
@@ -82,7 +82,7 @@ const PORT = (L) => ({
     keys: [[0, 'm_home', cam('m_home', 'h1+actions', 390, 0.4)]], cursor: [[2.8, 4.2, 'm_home', 'actions', 0.2]] },
   S4: { dur: 9.0, say: [['n4', 0.3]], head: [[0.3, 8.8, 'Removed in your browser']],
     keys: [[0, 'm_busy', cam('m_busy', null, 390)]] },
-  S5: { dur: 9.6, say: [['n5', 0.6]], head: [[0.6, 9.4, '9 issues · £780 at stake']],
+  S5: { dur: 10.2, say: [['n5', 0.6]], head: [[0.6, 10.0, '9 issues · £780 at stake']],
     keys: [[0, 'm_result', cam('m_result', 'h1+stake', 390, 0.3)], [4.8, 'm_result', cam('m_result', 'h1+stake', 390, 0.3)], [6.2, 'm_result', cam('m_result', 'renew', 390, 0.5)]],
     spot: [[0.9, 4.6, 'm_result', 'h1+stake'], [6.6, 9.4, 'm_result', 'renew']] },
   S6: { dur: 5.6, say: [['n6', 0.3]], head: [[0.3, 5.4, 'Deposit cap: from your rent']],
@@ -91,7 +91,7 @@ const PORT = (L) => ({
   S11: L.S11,
   S13: L.S13,
 });
-const SCENES = MODE === 'landscape' ? LAND() : PORT({ S1: { dur: 7.5, card: 'hook', say: [['n1', 1.2]] }, S11: { dur: 14, card: 'nums', say: [['n9', 0.8]], numsAt: [6.9, 9.6, 11.2, 12.2] }, S13: { dur: 7.4, card: 'end', say: [['n11', 1.0]] } });
+const SCENES = MODE === 'landscape' ? LAND() : PORT({ S1: { dur: 7.5, card: 'hook', say: [['n1', 1.2]] }, S11: { dur: 16.8, card: 'nums', say: [['n9', 0.8]], numsAt: [6.8, 11.0, 14.0, 15.0] }, S13: { dur: 6.2, card: 'end', say: [['n11', 1.0]] } });
 const ORDER = Object.keys(SCENES);
 
 // Captions: split long lines into sentence chunks timed by length.
@@ -176,7 +176,7 @@ function stateAt(t) {
 
 async function mixAudio(out) {
   const inputs = [], filters = [];
-  T.say.forEach((l, n) => { inputs.push('-i', path.join(__dirname, 'audio', l.id + '.wav')); filters.push(`[${n}:a]aresample=48000,adelay=${Math.round(l.a * 1000)}:all=1[v${n}]`); });
+  T.say.forEach((l, n) => { inputs.push('-i', path.join(__dirname, 'audio_v2', l.id + '.wav')); filters.push(`[${n}:a]aresample=48000,adelay=${Math.round(l.a * 1000)}:all=1[v${n}]`); });
   const nv = T.say.length;
   filters.push(`${T.say.map((_, n) => `[v${n}]`).join('')}amix=inputs=${nv}:normalize=0,apad=whole_dur=${END},volume=1.6[narr]`);
   filters.push('[narr]asplit=2[narrA][narrK]');
