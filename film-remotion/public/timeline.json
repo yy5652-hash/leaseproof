@@ -1,0 +1,222 @@
+{
+ "END": 132.9,
+ "say": [
+  {
+   "id": "n1",
+   "a": 1.2,
+   "b": 5.6000000000000005
+  },
+  {
+   "id": "n2",
+   "a": 8.1,
+   "b": 19.833333333333332
+  },
+  {
+   "id": "n3",
+   "a": 21.900000000000002,
+   "b": 24.96666666666667
+  },
+  {
+   "id": "n4",
+   "a": 26.6,
+   "b": 34.6
+  },
+  {
+   "id": "n5",
+   "a": 36.300000000000004,
+   "b": 45.233333333333334
+  },
+  {
+   "id": "n6",
+   "a": 46.2,
+   "b": 50.733333333333334
+  },
+  {
+   "id": "n12",
+   "a": 51.50000000000001,
+   "b": 59.900000000000006
+  },
+  {
+   "id": "n13",
+   "a": 61.400000000000006,
+   "b": 69.93333333333334
+  },
+  {
+   "id": "n7",
+   "a": 70.8,
+   "b": 75.2
+  },
+  {
+   "id": "n14",
+   "a": 78.10000000000001,
+   "b": 86.76666666666668
+  },
+  {
+   "id": "n8",
+   "a": 88.3,
+   "b": 101.36666666666666
+  },
+  {
+   "id": "n9",
+   "a": 103.5,
+   "b": 118.3
+  },
+  {
+   "id": "n10",
+   "a": 120.1,
+   "b": 124.1
+  },
+  {
+   "id": "n11",
+   "a": 126.5,
+   "b": 130.1
+  }
+ ],
+ "subs": [
+  {
+   "a": 1.2,
+   "b": 5.6000000000000005,
+   "text": "This lease asks a student for money the law doesn't allow."
+  },
+  {
+   "a": 8.1,
+   "b": 12.224444444444444,
+   "text": "Students sign leases in their first week in a new country."
+  },
+  {
+   "a": 12.224444444444444,
+   "b": 15.78,
+   "text": "In England, the rules changed on the first of May."
+  },
+  {
+   "a": 15.78,
+   "b": 19.833333333333332,
+   "text": "Many leases still carry clauses that stopped being legal."
+  },
+  {
+   "a": 21.900000000000002,
+   "b": 24.96666666666667,
+   "text": "Leaseproof reads your lease before you sign it."
+  },
+  {
+   "a": 26.6,
+   "b": 27.69090909090909,
+   "text": "Upload the PDF."
+  },
+  {
+   "a": 27.69090909090909,
+   "b": 32.85454545454546,
+   "text": "Names, emails, phone numbers and addresses are removed in your browser,"
+  },
+  {
+   "a": 32.85454545454546,
+   "b": 34.6,
+   "text": "before anything is sent."
+  },
+  {
+   "a": 36.300000000000004,
+   "b": 42.022916666666674,
+   "text": "About half a minute later, every clause that breaks the law is marked on the page,"
+  },
+  {
+   "a": 42.022916666666674,
+   "b": 45.23333333333334,
+   "text": "quoted word for word, with the statute linked."
+  },
+  {
+   "a": 46.2,
+   "b": 48.429508196721315,
+   "text": "The deposit cap isn't guessed."
+  },
+  {
+   "a": 48.429508196721315,
+   "b": 50.733333333333334,
+   "text": "It's calculated from your rent."
+  },
+  {
+   "a": 51.50000000000001,
+   "b": 55.28000000000001,
+   "text": "Here, six weeks' rent is a deposit of £1,800."
+  },
+  {
+   "a": 55.28000000000001,
+   "b": 59.900000000000006,
+   "text": "The legal limit is five weeks, so that's £300 too much."
+  },
+  {
+   "a": 61.400000000000006,
+   "b": 63.94726368159205,
+   "text": "Even a blanket ban on pets gets flagged."
+  },
+  {
+   "a": 63.94726368159205,
+   "b": 69.93333333333334,
+   "text": "Since May, tenants in England have the right to ask, and a landlord can't unreasonably say no."
+  },
+  {
+   "a": 70.8,
+   "b": 75.2,
+   "text": "Jump to any issue, then copy a ready-made email asking your landlord to fix them."
+  },
+  {
+   "a": 78.10000000000001,
+   "b": 80.57619047619049,
+   "text": "Leaseproof explains the rules it checks."
+  },
+  {
+   "a": 80.57619047619049,
+   "b": 85.52857142857144,
+   "text": "It isn't legal advice, and every result points to free help: Shelter in England,"
+  },
+  {
+   "a": 85.52857142857144,
+   "b": 86.76666666666668,
+   "text": "and 311 in New York."
+  },
+  {
+   "a": 88.3,
+   "b": 93.66897689768976,
+   "text": "Google's Gemini reads the lease against 28 rules, each checked against the statute."
+  },
+  {
+   "a": 93.66897689768976,
+   "b": 98.06765676567656,
+   "text": "Every quote it returns is matched, word for word, against your file."
+  },
+  {
+   "a": 98.06765676567656,
+   "b": 101.36666666666666,
+   "text": "A quote that isn't in your lease never reaches you."
+  },
+  {
+   "a": 103.5,
+   "b": 110.23439153439153,
+   "text": "We tested it on 60 leases, built from clause wordings written by a different AI model."
+  },
+  {
+   "a": 110.23439153439153,
+   "b": 116.4989417989418,
+   "text": "It found 289 of the 301 unlawful clauses, flagged none of the 1,079 lawful ones,"
+  },
+  {
+   "a": 116.4989417989418,
+   "b": 118.3,
+   "text": "and invented no quotes."
+  },
+  {
+   "a": 120.1,
+   "b": 124.1,
+   "text": "In English or Chinese, on a laptop or a phone."
+  },
+  {
+   "a": 126.5,
+   "b": 127.36086956521739,
+   "text": "Leaseproof."
+  },
+  {
+   "a": 127.36086956521739,
+   "b": 130.1,
+   "text": "Read your lease before you sign it."
+  }
+ ]
+}

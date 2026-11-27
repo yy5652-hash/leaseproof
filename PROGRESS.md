@@ -33,3 +33,8 @@
 - 网站证据区、示例页（Gemini 真实结果）、等待提示（约 30 秒）、原理说明（Gemini + 免费档数据说明）已上线。
 - 封面 v2：289 of 301；修掉 ✓ 缺字。视频 v2：横屏 2:13、竖屏 0:60，旁白第 5/8/9/13 句重配，桌面 Leaseproof_20261127_1504_v2_*。
 - 注意：评测和录片都会消耗当天免费额度；评审期间（12-08..14）不要跑评测。
+
+## 2026-11-27 去 AI 味：封面 v3 + 视频 v3
+- 用户：「ai味道太强这不好 你自己读全局md」。v2 问题：封面是奶油底+阴影卡片+波浪色块（网页截图式），视频是深蓝渐变+圆角卡片+①②③步骤卡+截图下小标题（模板套路），且没按全局规则用 Remotion + video-shotcraft。
+- 封面 v3（design/cover-v3.png，CoDesign 0aa5c09ea66e → 2ec63b4b8b80，judge pass）：大都会博物馆公有领域原图《神奈川冲浪里》（Met 45434，design/paintings/hokusai-met.jpg）满幅，天空留白处写标题、说明、289/301，普鲁士蓝题签式 wordmark。
+- 视频 v3：film-remotion/（Remotion 4.0.484，video-shotcraft 自主创作模式，PageCam 的 CSS zoom 运镜法）。线上真实截图做 2.5D 浮动纸面，深色普鲁士夜蓝底，一屏一个超大数字；开场是合同原文条款被朱红线划出，第二镜用北斋原画慢推 + "1 May 2026"；旁白和配乐沿用 v2 的混音（public/film.wav、p/film.wav），时间轴相同。`npx remotion render src/index.ts Land|Port out/*.mp4`。

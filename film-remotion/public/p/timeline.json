@@ -1,0 +1,132 @@
+{
+ "END": 59.900000000000006,
+ "say": [
+  {
+   "id": "n1",
+   "a": 1.2,
+   "b": 5.6000000000000005
+  },
+  {
+   "id": "n3",
+   "a": 8,
+   "b": 11.066666666666666
+  },
+  {
+   "id": "n4",
+   "a": 12.4,
+   "b": 20.4
+  },
+  {
+   "id": "n5",
+   "a": 21.700000000000003,
+   "b": 30.633333333333336
+  },
+  {
+   "id": "n6",
+   "a": 31.6,
+   "b": 36.13333333333333
+  },
+  {
+   "id": "n9",
+   "a": 37.699999999999996,
+   "b": 52.5
+  },
+  {
+   "id": "n11",
+   "a": 54.7,
+   "b": 58.300000000000004
+  }
+ ],
+ "subs": [
+  {
+   "a": 1.2,
+   "b": 5.6000000000000005,
+   "text": "This lease asks a student for money the law doesn't allow."
+  },
+  {
+   "a": 8,
+   "b": 11.066666666666666,
+   "text": "Leaseproof reads your lease before you sign it."
+  },
+  {
+   "a": 12.4,
+   "b": 13.500917431192661,
+   "text": "Upload the PDF."
+  },
+  {
+   "a": 13.500917431192661,
+   "b": 14.528440366972479,
+   "text": "Names, emails,"
+  },
+  {
+   "a": 14.528440366972479,
+   "b": 18.638532110091745,
+   "text": "phone numbers and addresses are removed in your browser,"
+  },
+  {
+   "a": 18.638532110091745,
+   "b": 20.400000000000002,
+   "text": "before anything is sent."
+  },
+  {
+   "a": 21.700000000000003,
+   "b": 23.52887139107612,
+   "text": "About half a minute later,"
+  },
+  {
+   "a": 23.52887139107612,
+   "b": 27.397637795275596,
+   "text": "every clause that breaks the law is marked on the page,"
+  },
+  {
+   "a": 27.397637795275596,
+   "b": 30.63333333333334,
+   "text": "quoted word for word, with the statute linked."
+  },
+  {
+   "a": 31.6,
+   "b": 33.829508196721314,
+   "text": "The deposit cap isn't guessed."
+  },
+  {
+   "a": 33.829508196721314,
+   "b": 36.13333333333333,
+   "text": "It's calculated from your rent."
+  },
+  {
+   "a": 37.699999999999996,
+   "b": 39.75775401069518,
+   "text": "We tested it on 60 leases,"
+  },
+  {
+   "a": 39.75775401069518,
+   "b": 44.42727272727272,
+   "text": "built from clause wordings written by a different AI model."
+  },
+  {
+   "a": 44.42727272727272,
+   "b": 47.67219251336898,
+   "text": "It found 289 of the 301 unlawful clauses,"
+  },
+  {
+   "a": 47.67219251336898,
+   "b": 50.67967914438502,
+   "text": "flagged none of the 1,079 lawful ones,"
+  },
+  {
+   "a": 50.67967914438502,
+   "b": 52.49999999999999,
+   "text": "and invented no quotes."
+  },
+  {
+   "a": 54.7,
+   "b": 55.560869565217395,
+   "text": "Leaseproof."
+  },
+  {
+   "a": 55.560869565217395,
+   "b": 58.300000000000004,
+   "text": "Read your lease before you sign it."
+  }
+ ]
+}
