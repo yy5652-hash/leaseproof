@@ -1,0 +1,193 @@
+{
+ "summary": {
+  "leases": 30,
+  "runs": 9,
+  "recall_line": 0.8974358974358975,
+  "recall_exact_rule": 0.8974358974358975,
+  "precision_strong": 1,
+  "clean_lines_flagged_strong": 0,
+  "clean_lines_asked": 0,
+  "invented_quotes_dropped": 0,
+  "model_findings_proposed": 35,
+  "median_seconds": 1.897,
+  "per_jurisdiction": {
+   "england": {
+    "recall_line": 0.8333333333333334,
+    "fp_strong": 0
+   },
+   "nyc": {
+    "recall_line": 0.9090909090909091,
+    "fp_strong": 0
+   }
+  },
+  "missed": [
+   "rent_increases:nyc-rpl-226c-renewal-notice",
+   "missed_rent_notice:nyc-rpl-235e-late-notice",
+   "renewal_notice:nyc-rpl-226c-renewal-notice",
+   "legal_costs:eng-tfa-prohibited-payments"
+  ],
+  "false_positives": []
+ },
+ "results": [
+  {
+   "planted": 4,
+   "found": 2,
+   "exact": 2,
+   "strong": 2,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [
+    "rent_increases:nyc-rpl-226c-renewal-notice",
+    "missed_rent_notice:nyc-rpl-235e-late-notice"
+   ],
+   "fps": [],
+   "proposed": 2,
+   "dropped": 0,
+   "seconds": 2.051,
+   "id": "nyc-6",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 3,
+   "found": 2,
+   "exact": 2,
+   "strong": 2,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [
+    "renewal_notice:nyc-rpl-226c-renewal-notice"
+   ],
+   "fps": [],
+   "proposed": 2,
+   "dropped": 0,
+   "seconds": 2.094,
+   "id": "nyc-7",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 6,
+   "found": 5,
+   "exact": 5,
+   "strong": 5,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [
+    "legal_costs:eng-tfa-prohibited-payments"
+   ],
+   "fps": [],
+   "proposed": 5,
+   "dropped": 0,
+   "seconds": 2.964,
+   "id": "england-13",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 7,
+   "found": 7,
+   "exact": 7,
+   "strong": 7,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 7,
+   "dropped": 0,
+   "seconds": 3.05,
+   "id": "nyc-4",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 2,
+   "found": 2,
+   "exact": 2,
+   "strong": 2,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 2,
+   "dropped": 0,
+   "seconds": 1.365,
+   "id": "nyc-10",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 4,
+   "found": 4,
+   "exact": 4,
+   "strong": 4,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 4,
+   "dropped": 0,
+   "seconds": 1.651,
+   "id": "nyc-8",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 4,
+   "found": 4,
+   "exact": 4,
+   "strong": 3,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 4,
+   "dropped": 0,
+   "seconds": 1.717,
+   "id": "nyc-12",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 5,
+   "found": 5,
+   "exact": 5,
+   "strong": 5,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 5,
+   "dropped": 0,
+   "seconds": 1.897,
+   "id": "nyc-11",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 4,
+   "found": 4,
+   "exact": 4,
+   "strong": 4,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 4,
+   "dropped": 0,
+   "seconds": 1.725,
+   "id": "nyc-14",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+nyc-6#0 [gemini-3.5-flash-lite] planted 4 found 2 exact 2 fp 0 check-fp 0 dropped 0 2.051s
+nyc-7#0 [gemini-3.5-flash-lite] planted 3 found 2 exact 2 fp 0 check-fp 0 dropped 0 2.094s
+england-13#0 [gemini-3.5-flash-lite] planted 6 found 5 exact 5 fp 0 check-fp 0 dropped 0 2.964s
+nyc-4#0 [gemini-3.5-flash-lite] planted 7 found 7 exact 7 fp 0 check-fp 0 dropped 0 3.05s
+nyc-10#0 [gemini-3.5-flash-lite] planted 2 found 2 exact 2 fp 0 check-fp 0 dropped 0 1.365s
+nyc-8#0 [gemini-3.5-flash-lite] planted 4 found 4 exact 4 fp 0 check-fp 0 dropped 0 1.651s
+nyc-12#0 [gemini-3.5-flash-lite] planted 4 found 4 exact 4 fp 0 check-fp 0 dropped 0 1.717s
+nyc-11#0 [gemini-3.5-flash-lite] planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 1.897s
+nyc-14#0 [gemini-3.5-flash-lite] planted 4 found 4 exact 4 fp 0 check-fp 0 dropped 0 1.725s
+{
+ "leases": 30,
+ "runs": 9,
+ "recall_line": 0.8974358974358975,
+ "recall_exact_rule": 0.8974358974358975,
+ "precision_strong": 1,
+ "clean_lines_flagged_strong": 0,
+ "clean_lines_asked": 0,
+ "invented_quotes_dropped": 0,
+ "model_findings_proposed": 35,
+ "median_seconds": 1.897,
+ "per_jurisdiction": {
+  "england": {
+   "recall_line": 0.8333333333333334,
+   "fp_strong": 0
+  },
+  "nyc": {
+   "recall_line": 0.9090909090909091,
+   "fp_strong": 0
+  }
+ },
+ "missed": [
+  "rent_increases:nyc-rpl-226c-renewal-notice",
+  "missed_rent_notice:nyc-rpl-235e-late-notice",
+  "renewal_notice:nyc-rpl-226c-renewal-notice",
+  "legal_costs:eng-tfa-prohibited-payments"
+ ],
+ "false_positives": []
+}

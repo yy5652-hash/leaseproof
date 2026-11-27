@@ -1,44 +1,75 @@
 {
  "summary": {
   "leases": 30,
-  "runs": 30,
-  "recall_line": 1,
-  "recall_exact_rule": 1,
+  "runs": 28,
+  "recall_line": 0.9440559440559441,
+  "recall_exact_rule": 0.9440559440559441,
   "precision_strong": 1,
   "clean_lines_flagged_strong": 0,
   "clean_lines_asked": 0,
   "invented_quotes_dropped": 0,
-  "model_findings_proposed": 151,
-  "median_seconds": 7.827,
+  "model_findings_proposed": 135,
+  "median_seconds": 2.421,
   "per_jurisdiction": {
    "england": {
-    "recall_line": 1,
+    "recall_line": 0.9459459459459459,
     "fp_strong": 0
    },
    "nyc": {
-    "recall_line": 1,
+    "recall_line": 0.9420289855072463,
     "fp_strong": 0
    }
   },
-  "missed": [],
+  "missed": [
+   "legal_costs:eng-tfa-prohibited-payments",
+   "legal_costs:eng-tfa-prohibited-payments",
+   "legal_costs:eng-tfa-prohibited-payments",
+   "legal_costs:eng-tfa-prohibited-payments",
+   "deposit_return:nyc-gol-7108-return-14-days",
+   "missed_rent_notice:nyc-rpl-235e-late-notice",
+   "renewal_notice:nyc-rpl-226c-renewal-notice",
+   "renewal_notice:nyc-rpl-226c-renewal-notice"
+  ],
   "false_positives": []
  },
  "results": [
   {
-   "planted": 3,
-   "found": 3,
-   "exact": 3,
-   "strong": 3,
+   "planted": 5,
+   "found": 4,
+   "exact": 4,
+   "strong": 4,
    "fpStrong": 0,
    "fpCheck": 0,
    "unmatched": 0,
-   "missed": [],
+   "missed": [
+    "legal_costs:eng-tfa-prohibited-payments"
+   ],
    "fps": [],
-   "proposed": 3,
+   "proposed": 4,
    "dropped": 0,
-   "seconds": 6.194,
-   "id": "england-4",
-   "repeat": 0
+   "seconds": 2.537,
+   "id": "england-1",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 6,
+   "found": 5,
+   "exact": 5,
+   "strong": 5,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [
+    "legal_costs:eng-tfa-prohibited-payments"
+   ],
+   "fps": [],
+   "proposed": 5,
+   "dropped": 0,
+   "seconds": 2.611,
+   "id": "england-5",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 5,
@@ -52,9 +83,10 @@
    "fps": [],
    "proposed": 5,
    "dropped": 0,
-   "seconds": 6.974,
-   "id": "england-1",
-   "repeat": 0
+   "seconds": 2.729,
+   "id": "england-3",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 6,
@@ -68,57 +100,29 @@
    "fps": [],
    "proposed": 6,
    "dropped": 0,
-   "seconds": 8.492,
+   "seconds": 2.906,
    "id": "england-2",
-   "repeat": 0
-  },
-  {
-   "planted": 5,
-   "found": 5,
-   "exact": 5,
-   "strong": 5,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 5,
-   "dropped": 0,
-   "seconds": 8.568,
-   "id": "england-3",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 2,
-   "found": 2,
-   "exact": 2,
-   "strong": 2,
+   "found": 1,
+   "exact": 1,
+   "strong": 1,
    "fpStrong": 0,
    "fpCheck": 0,
    "unmatched": 0,
-   "missed": [],
+   "missed": [
+    "legal_costs:eng-tfa-prohibited-payments"
+   ],
    "fps": [],
-   "proposed": 2,
+   "proposed": 1,
    "dropped": 0,
-   "seconds": 4.619,
+   "seconds": 1.006,
    "id": "england-8",
-   "repeat": 0
-  },
-  {
-   "planted": 6,
-   "found": 6,
-   "exact": 6,
-   "strong": 6,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 6,
-   "dropped": 0,
-   "seconds": 9.354,
-   "id": "england-5",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 5,
@@ -132,9 +136,27 @@
    "fps": [],
    "proposed": 5,
    "dropped": 0,
-   "seconds": 7.977,
-   "id": "england-7",
-   "repeat": 0
+   "seconds": 1.727,
+   "id": "england-9",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 5,
+   "found": 5,
+   "exact": 5,
+   "strong": 5,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 5,
+   "dropped": 0,
+   "seconds": 1.723,
+   "id": "england-10",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 9,
@@ -148,25 +170,10 @@
    "fps": [],
    "proposed": 9,
    "dropped": 0,
-   "seconds": 12.282,
+   "seconds": 2.421,
    "id": "england-6",
-   "repeat": 0
-  },
-  {
-   "planted": 5,
-   "found": 5,
-   "exact": 5,
-   "strong": 5,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 5,
-   "dropped": 0,
-   "seconds": 7.94,
-   "id": "england-9",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 6,
@@ -180,9 +187,10 @@
    "fps": [],
    "proposed": 6,
    "dropped": 0,
-   "seconds": 7.247,
+   "seconds": 1.843,
    "id": "england-11",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 5,
@@ -196,41 +204,29 @@
    "fps": [],
    "proposed": 5,
    "dropped": 0,
-   "seconds": 8.325,
-   "id": "england-10",
-   "repeat": 0
-  },
-  {
-   "planted": 5,
-   "found": 5,
-   "exact": 5,
-   "strong": 5,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 5,
-   "dropped": 0,
-   "seconds": 8.698,
+   "seconds": 1.841,
    "id": "england-13",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 8,
-   "found": 8,
-   "exact": 8,
-   "strong": 8,
+   "found": 7,
+   "exact": 7,
+   "strong": 7,
    "fpStrong": 0,
    "fpCheck": 0,
    "unmatched": 0,
-   "missed": [],
+   "missed": [
+    "legal_costs:eng-tfa-prohibited-payments"
+   ],
    "fps": [],
-   "proposed": 8,
+   "proposed": 7,
    "dropped": 0,
-   "seconds": 10.807,
+   "seconds": 2.078,
    "id": "england-12",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 5,
@@ -244,9 +240,30 @@
    "fps": [],
    "proposed": 5,
    "dropped": 0,
-   "seconds": 9.669,
+   "seconds": 1.605,
    "id": "england-15",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 3,
+   "found": 1,
+   "exact": 1,
+   "strong": 1,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [
+    "deposit_return:nyc-gol-7108-return-14-days",
+    "missed_rent_notice:nyc-rpl-235e-late-notice"
+   ],
+   "fps": [],
+   "proposed": 1,
+   "dropped": 0,
+   "seconds": 0.898,
+   "id": "nyc-1",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 7,
@@ -260,41 +277,29 @@
    "fps": [],
    "proposed": 7,
    "dropped": 0,
-   "seconds": 10.046,
+   "seconds": 2.504,
    "id": "england-14",
-   "repeat": 0
-  },
-  {
-   "planted": 3,
-   "found": 3,
-   "exact": 3,
-   "strong": 3,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 3,
-   "dropped": 0,
-   "seconds": 4.484,
-   "id": "nyc-1",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 5,
-   "found": 5,
-   "exact": 5,
-   "strong": 5,
+   "found": 4,
+   "exact": 4,
+   "strong": 4,
    "fpStrong": 0,
    "fpCheck": 0,
    "unmatched": 0,
-   "missed": [],
+   "missed": [
+    "renewal_notice:nyc-rpl-226c-renewal-notice"
+   ],
    "fps": [],
-   "proposed": 5,
+   "proposed": 4,
    "dropped": 0,
-   "seconds": 5.855,
+   "seconds": 1.568,
    "id": "nyc-4",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 3,
@@ -308,9 +313,27 @@
    "fps": [],
    "proposed": 3,
    "dropped": 0,
-   "seconds": 6.428,
+   "seconds": 1.665,
    "id": "nyc-5",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 7,
+   "found": 7,
+   "exact": 7,
+   "strong": 7,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 7,
+   "dropped": 0,
+   "seconds": 2.267,
+   "id": "nyc-3",
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 9,
@@ -324,57 +347,29 @@
    "fps": [],
    "proposed": 9,
    "dropped": 0,
-   "seconds": 12.377,
+   "seconds": 2.807,
    "id": "nyc-2",
-   "repeat": 0
-  },
-  {
-   "planted": 7,
-   "found": 7,
-   "exact": 7,
-   "strong": 7,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 7,
-   "dropped": 0,
-   "seconds": 11.332,
-   "id": "nyc-3",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 6,
-   "found": 6,
-   "exact": 6,
-   "strong": 6,
+   "found": 5,
+   "exact": 5,
+   "strong": 5,
    "fpStrong": 0,
    "fpCheck": 0,
    "unmatched": 0,
-   "missed": [],
+   "missed": [
+    "renewal_notice:nyc-rpl-226c-renewal-notice"
+   ],
    "fps": [],
-   "proposed": 6,
+   "proposed": 5,
    "dropped": 0,
-   "seconds": 7.36,
+   "seconds": 1.7,
    "id": "nyc-6",
-   "repeat": 0
-  },
-  {
-   "planted": 3,
-   "found": 3,
-   "exact": 3,
-   "strong": 3,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 3,
-   "dropped": 0,
-   "seconds": 5.167,
-   "id": "nyc-8",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
   },
   {
    "planted": 5,
@@ -388,9 +383,61 @@
    "fps": [],
    "proposed": 5,
    "dropped": 0,
-   "seconds": 7.515,
+   "seconds": 1.78,
    "id": "nyc-7",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 5,
+   "found": 5,
+   "exact": 5,
+   "strong": 5,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 5,
+   "dropped": 0,
+   "seconds": 7.575,
+   "id": "nyc-9",
+   "repeat": 0,
+   "model": "gemini-3.1-flash-lite"
+  },
+  {
+   "planted": 3,
+   "found": 3,
+   "exact": 3,
+   "strong": 3,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 3,
+   "dropped": 0,
+   "seconds": 8.749,
+   "id": "nyc-8",
+   "repeat": 0,
+   "model": "gemini-3.1-flash-lite"
+  },
+  {
+   "planted": 3,
+   "found": 3,
+   "exact": 3,
+   "strong": 3,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 3,
+   "dropped": 0,
+   "seconds": 7.419,
+   "id": "nyc-11",
+   "repeat": 0,
+   "model": "gemini-3.1-flash-lite"
   },
   {
    "planted": 2,
@@ -404,41 +451,10 @@
    "fps": [],
    "proposed": 2,
    "dropped": 0,
-   "seconds": 3.462,
+   "seconds": 7.659,
    "id": "nyc-10",
-   "repeat": 0
-  },
-  {
-   "planted": 3,
-   "found": 3,
-   "exact": 3,
-   "strong": 3,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 3,
-   "dropped": 0,
-   "seconds": 4.331,
-   "id": "nyc-11",
-   "repeat": 0
-  },
-  {
-   "planted": 5,
-   "found": 5,
-   "exact": 5,
-   "strong": 5,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 5,
-   "dropped": 0,
-   "seconds": 7.827,
-   "id": "nyc-9",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.1-flash-lite"
   },
   {
    "planted": 6,
@@ -452,9 +468,44 @@
    "fps": [],
    "proposed": 6,
    "dropped": 0,
-   "seconds": 6.986,
+   "seconds": 2.083,
    "id": "nyc-12",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "planted": 2,
+   "found": 2,
+   "exact": 2,
+   "strong": 2,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 2,
+   "dropped": 0,
+   "seconds": 7.117,
+   "id": "nyc-15",
+   "repeat": 0,
+   "model": "gemini-3.1-flash-lite"
+  },
+  {
+   "planted": 6,
+   "found": 6,
+   "exact": 6,
+   "strong": 6,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 6,
+   "dropped": 0,
+   "seconds": 28.654,
+   "id": "nyc-14",
+   "repeat": 0,
+   "model": "gemini-3.1-flash-lite"
   },
   {
    "planted": 4,
@@ -468,41 +519,10 @@
    "fps": [],
    "proposed": 4,
    "dropped": 0,
-   "seconds": 5.045,
+   "seconds": 82.817,
    "id": "nyc-13",
-   "repeat": 0
-  },
-  {
-   "planted": 2,
-   "found": 2,
-   "exact": 2,
-   "strong": 2,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 2,
-   "dropped": 0,
-   "seconds": 4.612,
-   "id": "nyc-15",
-   "repeat": 0
-  },
-  {
-   "planted": 6,
-   "found": 6,
-   "exact": 6,
-   "strong": 6,
-   "fpStrong": 0,
-   "fpCheck": 0,
-   "unmatched": 0,
-   "missed": [],
-   "fps": [],
-   "proposed": 6,
-   "dropped": 0,
-   "seconds": 9.238,
-   "id": "nyc-14",
-   "repeat": 0
+   "repeat": 0,
+   "model": "gemini-3.1-flash-lite"
   }
  ]
 }

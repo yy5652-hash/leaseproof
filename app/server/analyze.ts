@@ -11,6 +11,7 @@ export interface Finding {
   amount: number | null; origin: 'computed' | 'model';
 }
 export interface Report {
+  model?: string;
   jurisdiction: string; rent?: { perMonth: number; perWeek: number; currency: string };
   findings: Finding[]; stats: { proposed: number; verified: number; dropped: number; computed: number };
   refused: boolean;
@@ -63,7 +64,7 @@ function guessJurisdiction(text: string): string {
 export async function analyze(pages: Page[], library: LibraryRule[], extractFn: typeof extract = extract, lang: 'en' | 'zh' = 'en'): Promise<Report> {
   const rules = new Map(library.map(r => [r.id, r]));
   const text = pages.map(p => p.text).join('\n\f\n');
-  const { data, refused } = await extractFn(text, library, lang);
+  const { data, refused, usage } = await extractFn(text, library, lang);
   const jurisdiction = data.jurisdiction !== 'other' ? data.jurisdiction : guessJurisdiction(text);
   const computed = moneyChecks(pages, jurisdiction, rules);
   const clauses = segment(pages);
@@ -82,7 +83,7 @@ export async function analyze(pages: Page[], library: LibraryRule[], extractFn: 
   const order = { illegal: 0, risky: 1, check: 2 };
   const findings = [...computed, ...verified].sort((a, b) => order[a.severity] - order[b.severity]);
   return {
-    jurisdiction, refused, findings,
+    jurisdiction, refused, findings, model: (usage as { model?: string } | undefined)?.model,
     rent: rent ? { perMonth: rent.perMonth, perWeek: rent.perWeek, currency: rent.currency } : undefined,
     stats: { proposed: data.findings.length, verified: verified.length, dropped, computed: computed.length },
   };

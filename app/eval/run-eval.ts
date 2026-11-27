@@ -6,6 +6,7 @@ import { redact } from '../src/core/redact';
 import { normalize } from '../src/core/text';
 import { analyze, type LibraryRule, type Report } from '../server/analyze';
 import { activeExtract } from '../server/extract';
+const ONLY = (() => { const i = process.argv.indexOf('--only'); return i > 0 ? new Set(process.argv[i + 1].split(',')) : null; })();
 
 interface Variant { text: string; violates: string[]; note?: string }
 interface Slot { slot: string; heading: string; variants: Variant[] }
@@ -81,18 +82,23 @@ const leases = [...Array.from({ length: N }, (_, i) => makeLease('england', i)),
 mkdirSync('../eval/out', { recursive: true });
 writeFileSync('../eval/out/leases.json', JSON.stringify(leases, null, 1));
 
-const jobs = leases.flatMap(l => Array.from({ length: REPEATS }, (_, r) => ({ l, r })));
+const jobs = leases.filter(l => !ONLY || ONLY.has(l.id)).flatMap(l => Array.from({ length: REPEATS }, (_, r) => ({ l, r })));
 const results: (ReturnType<typeof score> & { id: string; repeat: number })[] = [];
 let next = 0;
 async function worker() {
   while (next < jobs.length) {
     const { l, r } = jobs[next++];
-    const t0 = Date.now();
+    let t0 = Date.now();
     try {
-      const report = await analyze([{ page: 1, text: redact(l.text).text }], rules, activeExtract);
-      const sc = { ...score(l, report), seconds: (Date.now() - t0) / 1000, id: l.id, repeat: r };
+      let report: Report | undefined;
+      for (let a = 0; a < 3 && !report; a++) {
+        t0 = Date.now();
+        try { report = await analyze([{ page: 1, text: redact(l.text).text }], rules, activeExtract); }
+        catch (e) { if (a === 2) throw e; console.log(`${l.id}#${r} retry after: ${(e as Error).message.slice(0, 80)}`); await new Promise(res => setTimeout(res, 10_000)); }
+      }
+      const sc = { ...score(l, report!), seconds: (Date.now() - t0) / 1000, id: l.id, repeat: r, model: (report as unknown as { model?: string }).model ?? '' };
       results.push(sc);
-      console.log(`${l.id}#${r} planted ${sc.planted} found ${sc.found} exact ${sc.exact} fp ${sc.fpStrong} check-fp ${sc.fpCheck} dropped ${sc.dropped} ${sc.seconds}s`);
+      console.log(`${l.id}#${r} [${sc.model}] planted ${sc.planted} found ${sc.found} exact ${sc.exact} fp ${sc.fpStrong} check-fp ${sc.fpCheck} dropped ${sc.dropped} ${sc.seconds}s`);
     } catch (e) { console.log(`${l.id}#${r} ERROR ${(e as Error).message}`); }
   }
 }

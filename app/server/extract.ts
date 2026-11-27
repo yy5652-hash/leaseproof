@@ -89,8 +89,10 @@ function parseLoose(raw: string, rules: RuleForModel[], usage: unknown): { data:
 }
 
 // Gemini (free tier, Google AI Studio). JSON mode with a response schema; models are tried in order when one is busy.
-export const GEMINI_MODELS = (process.env.GEMINI_MODELS ?? 'gemini-3.5-flash,gemini-3.8-flash,gemini-flash-latest').split(',');
+export const GEMINI_MODELS = (process.env.GEMINI_MODELS ?? 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,gemini-flash-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest').split(',');
 export let lastModel = '';
+// Free-tier daily quota is per model; a model that hit it is skipped until its retry time.
+const exhausted = new Map<string, number>();
 export async function extractGemini(leaseText: string, rules: RuleForModel[], lang: 'en' | 'zh' = 'en'): Promise<{ data: Extraction; usage: unknown; refused: boolean }> {
   const ids = rules.map(r => r.id);
   const schema = { type: 'object', required: ['jurisdiction', 'findings'], properties: {
@@ -103,25 +105,33 @@ export async function extractGemini(leaseText: string, rules: RuleForModel[], la
     contents: [{ role: 'user', parts: [{ text: `Write every explanation in ${lang === 'zh' ? 'Simplified Chinese' : 'English'}; quotes stay in the lease's own words.\n\nLease text (pages separated by form feeds):\n\n${leaseText}` }] }],
     generationConfig: { temperature: 0, maxOutputTokens: 8192, responseMimeType: 'application/json', responseSchema: schema },
   });
-  let last = '';
-  for (let attempt = 0; attempt < GEMINI_MODELS.length * 2; attempt++) {
-    const model = GEMINI_MODELS[attempt % GEMINI_MODELS.length];
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },
-      body, signal: AbortSignal.timeout(Number(process.env.LLM_TIMEOUT_MS ?? 90_000)),
-    }).catch(e => ({ ok: false, status: 0, text: async () => String(e) }) as unknown as Response);
-    if (res.ok) {
-      const out = await res.json() as { candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[]; usageMetadata?: unknown };
-      const c = out.candidates?.[0];
-      if (!c || c.finishReason === 'SAFETY' || c.finishReason === 'PROHIBITED_CONTENT') return { data: { jurisdiction: 'other', findings: [] }, usage: out.usageMetadata, refused: true };
-      lastModel = model;
-      return parseLoose((c.content?.parts ?? []).map(p => p.text ?? '').join(''), rules, out.usageMetadata);
+  const errors: string[] = [];
+  for (let round = 0; round < 2; round++) {
+    for (const model of GEMINI_MODELS) {
+      if ((exhausted.get(model) ?? 0) > Date.now()) continue;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },
+        body, signal: AbortSignal.timeout(Number(process.env.LLM_TIMEOUT_MS ?? 90_000)),
+      }).catch(e => ({ ok: false, status: 0, text: async () => String(e) }) as unknown as Response);
+      if (res.ok) {
+        const out = await res.json() as { candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[]; usageMetadata?: unknown };
+        const c = out.candidates?.[0];
+        lastModel = model;
+        if (!c || c.finishReason === 'SAFETY' || c.finishReason === 'PROHIBITED_CONTENT') return { data: { jurisdiction: 'other', findings: [] }, usage: out.usageMetadata, refused: true };
+        try { return parseLoose((c.content?.parts ?? []).map(p => p.text ?? '').join(''), rules, { model, ...(out.usageMetadata as object) }); }
+        catch (e) { errors.push(`${model} ${(e as Error).message}`); continue; }
+      }
+      const text = await res.text();
+      errors.push(`${model} ${res.status}`);
+      if (res.status === 429 && /PerDay/.test(text)) {
+        const wait = Number(/"retryDelay":\s*"(\d+)s"/.exec(text)?.[1] ?? 3600);
+        exhausted.set(model, Date.now() + wait * 1000);
+      } else if (res.status === 429) await new Promise(r => setTimeout(r, 5000));
+      else if (![0, 500, 503].includes(res.status)) throw new Error(`gemini ${model} ${res.status} ${text.slice(0, 160)}`);
     }
-    last = `${model} ${res.status} ${(await res.text()).slice(0, 160)}`;
-    if (![0, 429, 500, 503].includes(res.status)) break;
-    await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+    await new Promise(r => setTimeout(r, 3000));
   }
-  throw new Error('gemini unavailable: ' + last);
+  throw new Error('gemini unavailable: ' + errors.slice(-4).join('; '));
 }
 
 /** The extractor the server uses: the local model when LLM_URL is set, else Claude. */

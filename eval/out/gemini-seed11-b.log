@@ -1,0 +1,61 @@
+england-1#0 [gemini-3.5-flash-lite] planted 5 found 4 exact 4 fp 0 check-fp 0 dropped 0 2.537s
+england-5#0 [gemini-3.5-flash-lite] planted 6 found 5 exact 5 fp 0 check-fp 0 dropped 0 2.611s
+england-3#0 [gemini-3.5-flash-lite] planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 2.729s
+england-2#0 [gemini-3.5-flash-lite] planted 6 found 6 exact 6 fp 0 check-fp 0 dropped 0 2.906s
+england-8#0 [gemini-3.5-flash-lite] planted 2 found 1 exact 1 fp 0 check-fp 0 dropped 0 1.006s
+england-9#0 [gemini-3.5-flash-lite] planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 1.727s
+england-10#0 [gemini-3.5-flash-lite] planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 1.723s
+england-6#0 [gemini-3.5-flash-lite] planted 9 found 9 exact 9 fp 0 check-fp 0 dropped 0 2.421s
+england-11#0 [gemini-3.5-flash-lite] planted 6 found 6 exact 6 fp 0 check-fp 0 dropped 0 1.843s
+england-13#0 [gemini-3.5-flash-lite] planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 1.841s
+england-12#0 [gemini-3.5-flash-lite] planted 8 found 7 exact 7 fp 0 check-fp 0 dropped 0 2.078s
+england-15#0 [gemini-3.5-flash-lite] planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 1.605s
+nyc-1#0 [gemini-3.5-flash-lite] planted 3 found 1 exact 1 fp 0 check-fp 0 dropped 0 0.898s
+england-14#0 [gemini-3.5-flash-lite] planted 7 found 7 exact 7 fp 0 check-fp 0 dropped 0 2.504s
+nyc-4#0 [gemini-3.5-flash-lite] planted 5 found 4 exact 4 fp 0 check-fp 0 dropped 0 1.568s
+nyc-5#0 [gemini-3.5-flash-lite] planted 3 found 3 exact 3 fp 0 check-fp 0 dropped 0 1.665s
+nyc-3#0 [gemini-3.5-flash-lite] planted 7 found 7 exact 7 fp 0 check-fp 0 dropped 0 2.267s
+nyc-2#0 [gemini-3.5-flash-lite] planted 9 found 9 exact 9 fp 0 check-fp 0 dropped 0 2.807s
+nyc-6#0 [gemini-3.5-flash-lite] planted 6 found 5 exact 5 fp 0 check-fp 0 dropped 0 1.7s
+nyc-7#0 [gemini-3.5-flash-lite] planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 1.78s
+nyc-9#0 [gemini-3.1-flash-lite] planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 7.575s
+nyc-8#0 [gemini-3.1-flash-lite] planted 3 found 3 exact 3 fp 0 check-fp 0 dropped 0 8.749s
+nyc-11#0 [gemini-3.1-flash-lite] planted 3 found 3 exact 3 fp 0 check-fp 0 dropped 0 7.419s
+nyc-10#0 [gemini-3.1-flash-lite] planted 2 found 2 exact 2 fp 0 check-fp 0 dropped 0 7.659s
+nyc-12#0 [gemini-3.5-flash-lite] planted 6 found 6 exact 6 fp 0 check-fp 0 dropped 0 2.083s
+nyc-15#0 [gemini-3.1-flash-lite] planted 2 found 2 exact 2 fp 0 check-fp 0 dropped 0 7.117s
+nyc-14#0 [gemini-3.1-flash-lite] planted 6 found 6 exact 6 fp 0 check-fp 0 dropped 0 28.654s
+nyc-13#0 [gemini-3.1-flash-lite] planted 4 found 4 exact 4 fp 0 check-fp 0 dropped 0 82.817s
+{
+ "leases": 30,
+ "runs": 28,
+ "recall_line": 0.9440559440559441,
+ "recall_exact_rule": 0.9440559440559441,
+ "precision_strong": 1,
+ "clean_lines_flagged_strong": 0,
+ "clean_lines_asked": 0,
+ "invented_quotes_dropped": 0,
+ "model_findings_proposed": 135,
+ "median_seconds": 2.421,
+ "per_jurisdiction": {
+  "england": {
+   "recall_line": 0.9459459459459459,
+   "fp_strong": 0
+  },
+  "nyc": {
+   "recall_line": 0.9420289855072463,
+   "fp_strong": 0
+  }
+ },
+ "missed": [
+  "legal_costs:eng-tfa-prohibited-payments",
+  "legal_costs:eng-tfa-prohibited-payments",
+  "legal_costs:eng-tfa-prohibited-payments",
+  "legal_costs:eng-tfa-prohibited-payments",
+  "deposit_return:nyc-gol-7108-return-14-days",
+  "missed_rent_notice:nyc-rpl-235e-late-notice",
+  "renewal_notice:nyc-rpl-226c-renewal-notice",
+  "renewal_notice:nyc-rpl-226c-renewal-notice"
+ ],
+ "false_positives": []
+}

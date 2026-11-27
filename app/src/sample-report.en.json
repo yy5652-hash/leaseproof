@@ -5,6 +5,7 @@
   {
    "rule_id": "eng-tfa-deposit-cap",
    "title": "Tenancy deposit cap",
+   "title_zh": "押金超过法定上限",
    "citation": "Tenant Fees Act 2019 Sch.1 para 2(3)",
    "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
    "quote": "A deposit equal to six (6) weeks' rent shall be paid on signing.",
@@ -13,134 +14,119 @@
    "severity": "illegal",
    "explanation": "This deposit is 6.0 weeks' rent (£1800). The legal cap is 5 weeks (£1500).",
    "amount": 300,
-   "origin": "computed",
-   "title_zh": "押金超过法定上限"
+   "origin": "computed"
   },
   {
    "rule_id": "eng-rra-periodic-no-fixed-term",
-   "quote": "2.1 The tenancy shall be for a fixed term of 12 months starting on 1 September 2026.",
+   "quote": "The tenancy shall be for a fixed term of 12 months starting on 1 September 2026.",
    "severity": "illegal",
-   "explanation": "Fixed terms no longer have any effect for assured tenancies in England. Your tenancy will run as a periodic, rolling monthly tenancy, whatever the agreement says.",
+   "explanation": "Under the Renters' Rights Act 2025, assured tenancies cannot be created for a fixed term and automatically operate as periodic tenancies.",
    "amount": null,
    "title": "Fixed terms are ineffective; tenancy is periodic",
+   "title_zh": "固定租期无效，租约按月滚动",
    "citation": "Renters' Rights Act 2025 ss.1-2 (new Housing Act 1988 s.4A); SI 2026/421 reg 2",
    "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/1/enacted",
    "page": 1,
    "clause": "2",
-   "origin": "model",
-   "title_zh": "固定租期无效，租约按月滚动"
+   "origin": "model"
   },
   {
    "rule_id": "eng-rra-tenant-notice-two-months",
-   "quote": "2.2 The Tenant may not end this tenancy before the end of the fixed term and shall remain liable for rent for the whole term.",
+   "quote": "The Tenant may not end this tenancy before the end of the fixed term and shall remain liable for rent for the whole term.",
    "severity": "illegal",
-   "explanation": "You have a legal right to end a periodic tenancy by giving at least two months' notice. This clause cannot lock you in or make you pay rent for the whole year.",
+   "explanation": "Under the Renters' Rights Act 2025, tenants have the statutory right to end a periodic tenancy at any time by giving two months' notice.",
    "amount": null,
    "title": "Tenant may end a periodic tenancy on 2 months' notice",
+   "title_zh": "租客提前两个月通知即可退租",
    "citation": "Renters' Rights Act 2025 s.20 (new Protection from Eviction Act 1977 s.5(1ZA)); SI 2026/421 reg 2",
    "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/20/enacted",
    "page": 1,
    "clause": "2",
-   "origin": "model",
-   "title_zh": "租客提前两个月通知即可退租"
+   "origin": "model"
   },
   {
    "rule_id": "eng-rra-rent-in-advance",
-   "quote": "3.2 The Tenant shall pay six months' rent in advance on signing this Agreement.",
+   "quote": "The Tenant shall pay six months' rent in advance on signing this Agreement.",
    "severity": "illegal",
-   "explanation": "After signing, the most that can be due in advance is the first rent period plus up to the first 28 days. Demanding six months' rent upfront is not allowed.",
-   "amount": 7800,
+   "explanation": "Landlords cannot require rent in advance prior to the tenancy starting beyond statutory limits.",
+   "amount": null,
    "title": "Rent in advance limit",
+   "title_zh": "预付房租受限",
    "citation": "Renters' Rights Act 2025 s.8 (HA 1988 s.4B); s.9 (Tenant Fees Act 2019 Sch.1 para 1(1A), s.5A)",
    "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/9/enacted",
    "page": 1,
    "clause": "3",
-   "origin": "model",
-   "title_zh": "预付房租受限"
+   "origin": "model"
   },
   {
    "rule_id": "eng-tfa-prohibited-payments",
-   "quote": "5.1 The Tenant shall pay a renewal fee of £180 upon any extension of this Agreement.",
+   "quote": "The Tenant shall pay a renewal fee of £180 upon any extension of this Agreement.",
    "severity": "illegal",
-   "explanation": "Renewal fees are not on the Tenant Fees Act's list of permitted payments, so the landlord cannot charge one.",
+   "explanation": "Renewal fees are prohibited payments under the Tenant Fees Act 2019.",
    "amount": 180,
    "title": "Prohibited payments: only Schedule 1 payments allowed",
+   "title_zh": "禁止收取的费用（只允许附表 1 所列款项）",
    "citation": "Tenant Fees Act 2019 s.1(1), s.3(1), Sch.1",
    "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/section/3",
    "page": 1,
    "clause": "5",
-   "origin": "model",
-   "title_zh": "禁止收取的费用（只允许附表 1 所列款项）"
+   "origin": "model"
   },
   {
    "rule_id": "eng-tfa-prohibited-payments",
-   "quote": "5.2 A professional cleaning charge of £250 shall be payable by the Tenant at the end of the tenancy.",
+   "quote": "A professional cleaning charge of £250 shall be payable by the Tenant at the end of the tenancy.",
    "severity": "illegal",
-   "explanation": "A fixed cleaning fee is a banned payment under the Tenant Fees Act, so you cannot be required to pay it.",
+   "explanation": "Mandatory end-of-tenancy cleaning fees are prohibited payments under the Tenant Fees Act 2019.",
    "amount": 250,
    "title": "Prohibited payments: only Schedule 1 payments allowed",
+   "title_zh": "禁止收取的费用（只允许附表 1 所列款项）",
    "citation": "Tenant Fees Act 2019 s.1(1), s.3(1), Sch.1",
    "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/section/3",
    "page": 1,
    "clause": "5",
-   "origin": "model",
-   "title_zh": "禁止收取的费用（只允许附表 1 所列款项）"
+   "origin": "model"
   },
   {
    "rule_id": "eng-tfa-default-late-rent",
-   "quote": "5.3 If any rent is unpaid 3 days after the due date the Tenant shall pay a late payment charge of £50.",
+   "quote": "If any rent is unpaid 3 days after the due date the Tenant shall pay a late payment charge of £50.",
    "severity": "illegal",
-   "explanation": "A late-rent charge is only allowed once rent is 14 days overdue. Even then, it is limited to interest of no more than 3% above the Bank of England base rate, not a flat £50.",
+   "explanation": "Late rent fees can only be charged if rent is at least 14 days overdue, and interest is capped at 3% above the Bank of England base rate. Fixed penalty fees are prohibited.",
    "amount": 50,
    "title": "Late-rent default charge",
+   "title_zh": "逾期房租罚款（逾期满 14 天后才可收）",
    "citation": "Tenant Fees Act 2019 Sch.1 para 4(2)(b), 4(5)",
    "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
    "page": 1,
    "clause": "5",
-   "origin": "model",
-   "title_zh": "逾期房租罚款（逾期满 14 天后才可收）"
-  },
-  {
-   "rule_id": "eng-rra-s21-abolished",
-   "quote": "7.1 The Landlord may serve notice under section 21 of the Housing Act 1988 at any time after month four.",
-   "severity": "illegal",
-   "explanation": "Section 21 'no-fault' evictions were abolished from 1 May 2026. To end your tenancy, the landlord must rely on a section 8 ground.",
-   "amount": null,
-   "title": "No-fault eviction (section 21) abolished",
-   "citation": "Renters' Rights Act 2025 s.2(b) (omits Housing Act 1988 Part 1 Chapter 2, incl. s.21); SI 2026/421 reg 2(a)",
-   "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/2",
-   "page": 1,
-   "clause": "7",
-   "origin": "model",
-   "title_zh": "无过错驱逐（第 21 条）已废除"
+   "origin": "model"
   },
   {
    "rule_id": "eng-rra-pet-request",
-   "quote": "6.2 The Tenant shall not keep any animal at the Property.",
-   "severity": "risky",
-   "explanation": "By law you still have the right to ask to keep a pet. The landlord must reply in writing within 28 days and cannot unreasonably refuse, so a blanket ban cannot remove that right.",
+   "quote": "The Tenant shall not keep any animal at the Property.",
+   "severity": "illegal",
+   "explanation": "Blanket bans on pets are unlawful under the Renters' Rights Act 2025, which gives tenants the right to request a pet and requires landlords not to unreasonably refuse consent.",
    "amount": null,
    "title": "Right to request a pet",
+   "title_zh": "租客有权申请养宠物",
    "citation": "Renters' Rights Act 2025 s.11 (new Housing Act 1988 s.16A); SI 2026/421 reg 2",
    "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/11/enacted",
    "page": 1,
    "clause": "6",
-   "origin": "model",
-   "title_zh": "租客有权申请养宠物"
+   "origin": "model"
   },
   {
-   "rule_id": "eng-ha2004-deposit-protection",
-   "quote": "4.2 The Landlord will protect the deposit in a government authorised scheme within 30 days of receipt.",
-   "severity": "check",
-   "explanation": "Your deposit must be handled under an authorised scheme, and you must receive the prescribed information within 30 days. Ask which scheme is being used and make sure you get that information.",
+   "rule_id": "eng-rra-s21-abolished",
+   "quote": "The Landlord may serve notice under section 21 of the Housing Act 1988 at any time after month four.",
+   "severity": "illegal",
+   "explanation": "Section 21 'no-fault' evictions have been abolished under the Renters' Rights Act 2025.",
    "amount": null,
-   "title": "Deposit protection and prescribed information",
-   "citation": "Housing Act 2004 s.213(1), (5)-(6)",
-   "source_url": "https://www.legislation.gov.uk/ukpga/2004/34/section/213",
+   "title": "No-fault eviction (section 21) abolished",
+   "title_zh": "无过错驱逐（第 21 条）已废除",
+   "citation": "Renters' Rights Act 2025 s.2(b) (omits Housing Act 1988 Part 1 Chapter 2, incl. s.21); SI 2026/421 reg 2(a)",
+   "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/2",
    "page": 1,
-   "clause": "4",
-   "origin": "model",
-   "title_zh": "押金须存入官方保护计划"
+   "clause": "7",
+   "origin": "model"
   }
  ],
  "rent": {
@@ -149,9 +135,10 @@
   "currency": "GBP"
  },
  "stats": {
-  "proposed": 10,
-  "verified": 9,
+  "proposed": 9,
+  "verified": 8,
   "dropped": 0,
   "computed": 1
- }
+ },
+ "model": "gemini-3.5-flash"
 }

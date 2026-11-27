@@ -1,0 +1,62 @@
+[
+ {
+  "id": "n1",
+  "say": "This lease asks a student for money the law doesn't allow."
+ },
+ {
+  "id": "n2",
+  "say": "Students sign leases in their first week in a new country. In England, the rules changed on the first of May. Many leases still carry clauses that stopped being legal."
+ },
+ {
+  "id": "n3",
+  "say": "Leaseproof reads your lease before you sign it."
+ },
+ {
+  "id": "n4",
+  "say": "Upload the PDF. Names, emails, phone numbers and addresses are removed in your browser, before anything is sent."
+ },
+ {
+  "id": "n5",
+  "say": "About half a minute later, every clause that breaks the law is marked on the page, quoted word for word, with the statute linked."
+ },
+ {
+  "id": "n6",
+  "say": "The deposit cap isn't guessed. It's calculated from your rent."
+ },
+ {
+  "id": "n7",
+  "say": "Jump to any issue, then copy a ready-made email asking your landlord to fix them."
+ },
+ {
+  "id": "n8",
+  "say": "Google's Gemini reads the lease against twenty-eight rules, each checked against the statute. Every quote it returns is matched, word for word, against your file. A quote that isn't in your lease never reaches you.",
+  "cap": "Google's Gemini reads the lease against 28 rules, each checked against the statute. Every quote it returns is matched, word for word, against your file. A quote that isn't in your lease never reaches you."
+ },
+ {
+  "id": "n9",
+  "say": "We tested it on sixty leases, built from clause wordings written by a different AI model. It found all three hundred and one unlawful clauses, and flagged none of the one thousand and seventy-nine lawful ones.",
+  "cap": "We tested it on 60 leases, built from clause wordings written by a different AI model. It found all 301 unlawful clauses, and flagged none of the 1,079 lawful ones."
+ },
+ {
+  "id": "n10",
+  "say": "In English or Chinese, on a laptop or a phone."
+ },
+ {
+  "id": "n11",
+  "say": "Leaseproof. Read your lease before you sign it."
+ },
+ {
+  "id": "n12",
+  "say": "Here, six weeks' rent is a deposit of one thousand eight hundred pounds. The legal limit is five weeks, so that's three hundred pounds too much.",
+  "cap": "Here, six weeks' rent is a deposit of \u00a31,800. The legal limit is five weeks, so that's \u00a3300 too much."
+ },
+ {
+  "id": "n13",
+  "say": "Even a blanket ban on pets gets flagged. Since May, tenants in England have the right to ask, and a landlord can't unreasonably say no."
+ },
+ {
+  "id": "n14",
+  "say": "Leaseproof explains the rules it checks. It isn't legal advice, and every result points to free help: Shelter in England, and three one one in New York.",
+  "cap": "Leaseproof explains the rules it checks. It isn't legal advice, and every result points to free help: Shelter in England, and 311 in New York."
+ }
+]

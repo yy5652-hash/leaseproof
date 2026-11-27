@@ -1,0 +1,362 @@
+england-1#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-3#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-2#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-4#0 planted 3 found 3 exact 3 fp 0 check-fp 0 dropped 0 43.029s
+england-1#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-2#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-3#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-5#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-1#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-2#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-3#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-5#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-6#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-8#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-5#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-7#0 planted 5 found 5 exact 5 fp 0 check-fp 0 dropped 0 54.466s
+england-6#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-9#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-8#0 retry after: gemini unavailable: gemini-flash-latest 503 {
+  "error": {
+    "code": 503,
+    
+england-10#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-6#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-9#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-8#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-10#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-11#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-12#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-9#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-10#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-11#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-13#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-12#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-14#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-11#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-13#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-12#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-14#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-15#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-1#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-13#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-14#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+england-15#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-2#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-1#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-3#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+england-15#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-2#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-1#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-3#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-4#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-5#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-2#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-3#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-4#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-6#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-5#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-7#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-4#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-6#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-5#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-7#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-8#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-9#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-6#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-7#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-8#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-10#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-9#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-11#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-8#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-10#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-9#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-11#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-12#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-13#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-10#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-11#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-12#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-14#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-13#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-15#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-12#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-14#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-13#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-15#0 retry after: gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    
+nyc-14#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+nyc-15#0 ERROR gemini unavailable: gemini-flash-latest 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+{
+ "leases": 30,
+ "runs": 2,
+ "recall_line": 1,
+ "recall_exact_rule": 1,
+ "precision_strong": 1,
+ "clean_lines_flagged_strong": 0,
+ "clean_lines_asked": 0,
+ "invented_quotes_dropped": 0,
+ "model_findings_proposed": 8,
+ "median_seconds": 54.466,
+ "per_jurisdiction": {
+  "england": {
+   "recall_line": 1,
+   "fp_strong": 0
+  },
+  "nyc": {
+   "recall_line": 0,
+   "fp_strong": 0
+  }
+ },
+ "missed": [],
+ "false_positives": []
+}

@@ -1,0 +1,60 @@
+{
+ "summary": {
+  "leases": 30,
+  "runs": 2,
+  "recall_line": 1,
+  "recall_exact_rule": 1,
+  "precision_strong": 1,
+  "clean_lines_flagged_strong": 0,
+  "clean_lines_asked": 0,
+  "invented_quotes_dropped": 0,
+  "model_findings_proposed": 8,
+  "median_seconds": 54.466,
+  "per_jurisdiction": {
+   "england": {
+    "recall_line": 1,
+    "fp_strong": 0
+   },
+   "nyc": {
+    "recall_line": 0,
+    "fp_strong": 0
+   }
+  },
+  "missed": [],
+  "false_positives": []
+ },
+ "results": [
+  {
+   "planted": 3,
+   "found": 3,
+   "exact": 3,
+   "strong": 3,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 3,
+   "dropped": 0,
+   "seconds": 43.029,
+   "id": "england-4",
+   "repeat": 0
+  },
+  {
+   "planted": 5,
+   "found": 5,
+   "exact": 5,
+   "strong": 5,
+   "fpStrong": 0,
+   "fpCheck": 0,
+   "unmatched": 0,
+   "missed": [],
+   "fps": [],
+   "proposed": 5,
+   "dropped": 0,
+   "seconds": 54.466,
+   "id": "england-7",
+   "repeat": 0
+  }
+ ]
+}
