@@ -58,9 +58,8 @@ export async function extract(leaseText: string, rules: RuleForModel[], lang: 'e
 // the JSON is validated here and findings with an unknown rule id are dropped. LLM_URL selects this path.
 export const LOCAL_MODEL = process.env.LLM_MODEL ?? 'gemma-4-31B-it-qat-4bit';
 export async function extractLocal(leaseText: string, rules: RuleForModel[], lang: 'en' | 'zh' = 'en'): Promise<{ data: Extraction; usage: unknown; refused: boolean }> {
-  const ids = new Set(rules.map(r => r.id));
   const shape = '{"jurisdiction": "england" | "nyc" | "other", "findings": [{"rule_id": string, "quote": string, "severity": "illegal" | "risky" | "check", "explanation": string, "amount": number | null}]}';
-  const res = await fetch(process.env.LLM_URL!.replace(/\/$/, '') + '/v1/chat/completions', {
+  const res = await fetch(process.env.LLM_URL!.replace(/\/$/, '') + '/chat/completions', {
     method: 'POST', headers: { 'content-type': 'application/json', ...(process.env.LLM_TOKEN ? { authorization: `Bearer ${process.env.LLM_TOKEN}` } : {}) },
     signal: AbortSignal.timeout(Number(process.env.LLM_TIMEOUT_MS ?? 240_000)),
     body: JSON.stringify({
@@ -73,17 +72,57 @@ export async function extractLocal(leaseText: string, rules: RuleForModel[], lan
   });
   if (!res.ok) throw new Error(`local model ${res.status}`);
   const body = await res.json() as { choices: { message: { content: string } }[]; usage?: unknown };
-  const raw = body.choices[0]?.message?.content ?? '';
+  return parseLoose(body.choices[0]?.message?.content ?? '', rules, body.usage);
+}
+
+function parseLoose(raw: string, rules: RuleForModel[], usage: unknown): { data: Extraction; usage: unknown; refused: boolean } {
+  const ids = new Set(rules.map(r => r.id));
   const json = raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1);
   const loose = z.object({ jurisdiction: z.string(), findings: z.array(z.object({ rule_id: z.string(), quote: z.string(), severity: z.string(), explanation: z.string(), amount: z.number().nullable().optional() })) });
   const p = loose.safeParse((() => { try { return JSON.parse(json); } catch { return null; } })());
-  if (!p.success) throw new Error('local model returned invalid JSON');
+  if (!p.success) throw new Error('model returned invalid JSON');
   const jur = (['england', 'nyc'].includes(p.data.jurisdiction) ? p.data.jurisdiction : 'other') as Extraction['jurisdiction'];
   const findings = p.data.findings
     .filter(f => ids.has(f.rule_id))
     .map(f => ({ ...f, severity: (['illegal', 'risky', 'check'].includes(f.severity) ? f.severity : 'check') as 'illegal' | 'risky' | 'check', amount: f.amount ?? null })) as Extraction['findings'];
-  return { data: { jurisdiction: jur, findings }, usage: body.usage, refused: false };
+  return { data: { jurisdiction: jur, findings }, usage, refused: false };
+}
+
+// Gemini (free tier, Google AI Studio). JSON mode with a response schema; models are tried in order when one is busy.
+export const GEMINI_MODELS = (process.env.GEMINI_MODELS ?? 'gemini-3.5-flash,gemini-3.8-flash,gemini-flash-latest').split(',');
+export let lastModel = '';
+export async function extractGemini(leaseText: string, rules: RuleForModel[], lang: 'en' | 'zh' = 'en'): Promise<{ data: Extraction; usage: unknown; refused: boolean }> {
+  const ids = rules.map(r => r.id);
+  const schema = { type: 'object', required: ['jurisdiction', 'findings'], properties: {
+    jurisdiction: { type: 'string', enum: ['england', 'nyc', 'other'] },
+    findings: { type: 'array', items: { type: 'object', required: ['rule_id', 'quote', 'severity', 'explanation', 'amount'], properties: {
+      rule_id: { type: 'string', enum: ids }, quote: { type: 'string' }, severity: { type: 'string', enum: ['illegal', 'risky', 'check'] },
+      explanation: { type: 'string' }, amount: { type: 'number', nullable: true } } } } } };
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemPrompt(rules) }] },
+    contents: [{ role: 'user', parts: [{ text: `Write every explanation in ${lang === 'zh' ? 'Simplified Chinese' : 'English'}; quotes stay in the lease's own words.\n\nLease text (pages separated by form feeds):\n\n${leaseText}` }] }],
+    generationConfig: { temperature: 0, maxOutputTokens: 8192, responseMimeType: 'application/json', responseSchema: schema },
+  });
+  let last = '';
+  for (let attempt = 0; attempt < GEMINI_MODELS.length * 2; attempt++) {
+    const model = GEMINI_MODELS[attempt % GEMINI_MODELS.length];
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },
+      body, signal: AbortSignal.timeout(Number(process.env.LLM_TIMEOUT_MS ?? 90_000)),
+    }).catch(e => ({ ok: false, status: 0, text: async () => String(e) }) as unknown as Response);
+    if (res.ok) {
+      const out = await res.json() as { candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[]; usageMetadata?: unknown };
+      const c = out.candidates?.[0];
+      if (!c || c.finishReason === 'SAFETY' || c.finishReason === 'PROHIBITED_CONTENT') return { data: { jurisdiction: 'other', findings: [] }, usage: out.usageMetadata, refused: true };
+      lastModel = model;
+      return parseLoose((c.content?.parts ?? []).map(p => p.text ?? '').join(''), rules, out.usageMetadata);
+    }
+    last = `${model} ${res.status} ${(await res.text()).slice(0, 160)}`;
+    if (![0, 429, 500, 503].includes(res.status)) break;
+    await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+  }
+  throw new Error('gemini unavailable: ' + last);
 }
 
 /** The extractor the server uses: the local model when LLM_URL is set, else Claude. */
-export const activeExtract = process.env.LLM_URL ? extractLocal : extract;
+export const activeExtract = process.env.LLM_URL ? extractLocal : process.env.GEMINI_API_KEY ? extractGemini : extract;
