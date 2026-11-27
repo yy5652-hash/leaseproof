@@ -2,7 +2,7 @@
 // (public/timeline.json, produced with the voiced narration; the mixed track is public/film.wav).
 import React from 'react';
 import { AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentFrame, Easing } from 'remotion';
-import { C, SANS, SERIF, f, FPS, Sheet, Spot, Cursor, Captions, Ground, useRamp, useWindow, Key, Sub } from './kit';
+import { C, SANS, SERIF, f, FPS, Sheet, Spot, Cursor, Captions, Ground, useRamp, useWindow, Key, Sub, ScanLine, LightCut, GLOW } from './kit';
 import timeline from '../public/timeline.json';
 import shots from '../public/shots.json';
 
@@ -52,7 +52,7 @@ export const LeasePaper: React.FC = () => {
 };
 const S1: React.FC = () => {
   const keys: Key[] = [{ t: 0, cx: 500, cy: 520, zoom: 0.92, rx: 22, ry: -14 }, { t: 2.2, cx: 420, cy: 640, zoom: 1.55, rx: 8, ry: -6 }, { t: 7.5, cx: 430, cy: 650, zoom: 1.7, rx: 4, ry: -3 }];
-  return <Scene a={0} b={7.5} fadeIn={0.6}><Ground /><Sheet src="" w={1000} h={1300} keys={keys} fy={470}><LeasePaper /></Sheet></Scene>;
+  return <Scene a={0} b={7.5} fadeIn={0.6}><Ground /><Sheet src="" w={1000} h={1300} keys={keys} fy={470}><LeasePaper /><ScanLine x={0} y0={60} y1={720} w={1000} a={0.3} b={2.0} /></Sheet></Scene>;
 };
 
 // ---------------------------------------------------------------- S2 context: the Great Wave
@@ -67,7 +67,7 @@ const S2: React.FC = () => {
         <Img src={staticFile('wave.jpg')} style={{ position: 'absolute', width: 1920 * 1.02, left: -20, top: -150, transform: `scale(${1 + 0.16 * k}) translate(${-40 * k}px, ${-30 * k}px)`, transformOrigin: '72% 62%' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(11,23,36,0.86) 0%, rgba(11,23,36,0.55) 38%, rgba(11,23,36,0) 62%)' }} />
         <div style={{ position: 'absolute', left: 140, top: 250, opacity: date, transform: `translateY(${(1 - up) * 16}px)` }}>
-          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 150, color: C.text, lineHeight: 1 }}>1 May 2026</div>
+          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 150, color: C.text, lineHeight: 1, textShadow: GLOW }}>1 May 2026</div>
           <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 46, color: C.foam, marginTop: 26, width: 760, lineHeight: 1.25 }}>England’s Renters’ Rights Act takes effect.</div>
         </div>
       </AbsoluteFill>
@@ -79,7 +79,7 @@ const S2: React.FC = () => {
 const S3: React.FC = () => {
   const keys: Key[] = [{ t: 21.1, cx: 720, cy: 600, zoom: 0.95, rx: 16, ry: 18 }, { t: 23.4, cx: 600, cy: 380, zoom: 1.3, rx: 0, ry: 0 }, { t: 26.3, cx: 600, cy: 385, zoom: 1.34 }];
   const up = R('home', 'upload');
-  return <Scene a={21.1} b={26.5}><Ground /><Sheet src="home.png" w={1440} h={H('home')} keys={keys}>
+  return <Scene a={21.1} b={26.5}><Ground /><Sheet src="home.png" w={1440} h={H('home')} keys={keys} sweep={21.5}>
     <Cursor from={[900, 760]} to={[up[0] + 70, up[1] + 30]} a={23.8} click={25.4} b={26.4} />
   </Sheet></Scene>;
 };
@@ -88,7 +88,9 @@ const S3: React.FC = () => {
 const S4: React.FC = () => {
   const c = ctr('busy', 'redacted');
   const keys: Key[] = [{ t: 26.3, cx: 720, cy: 300, zoom: 1.25 }, { t: 28.6, cx: c.cx, cy: c.cy - 30, zoom: 2.25 }, { t: 35.7, cx: c.cx, cy: c.cy - 30, zoom: 2.35 }];
-  return <Scene a={26.3} b={35.9}><Ground /><Sheet src="busy.png" w={1440} h={900} keys={keys}><Spot r={R('busy', 'redacted')} a={28.8} b={35.6} /></Sheet></Scene>;
+  return <Scene a={26.3} b={35.9}><Ground /><Sheet src="busy.png" w={1440} h={900} keys={keys}><Spot r={R('busy', 'redacted')} a={28.8} b={35.6} />
+    <ScanLine x={R('busy', 'redacted')[0] - 14} w={R('busy', 'redacted')[2] + 28} y0={R('busy', 'redacted')[1] - 10} y1={R('busy', 'redacted')[1] + R('busy', 'redacted')[3] + 10} a={29.2} b={31.4} />
+    <ScanLine x={R('busy', 'redacted')[0] - 14} w={R('busy', 'redacted')[2] + 28} y0={R('busy', 'redacted')[1] - 10} y1={R('busy', 'redacted')[1] + R('busy', 'redacted')[3] + 10} a={31.6} b={33.8} /></Sheet></Scene>;
 };
 
 // ---------------------------------------------------------------- S5-S9 the result page, one long take
@@ -114,7 +116,7 @@ const DepMath: React.FC = () => {
   const row = (v: number, label: string, val: string, col: string, size: number) => (
     <div style={{ opacity: v, transform: `translateY(${(1 - v) * 14}px)`, display: 'flex', alignItems: 'baseline', gap: 36, marginBottom: 26 }}>
       <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 50, color: C.foam, width: 640, textAlign: 'right' }}>{label}</div>
-      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: size, color: col, fontVariantNumeric: 'tabular-nums' }}>{val}</div>
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: size, color: col, fontVariantNumeric: 'tabular-nums', textShadow: col === C.ochre ? '0 0 40px rgba(212,163,92,0.45)' : GLOW }}>{val}</div>
     </div>);
   return (
     <AbsoluteFill style={{ opacity: o, justifyContent: 'center', alignItems: 'center' }}>
@@ -130,7 +132,7 @@ const DepMath: React.FC = () => {
 const S5to7: React.FC = () => (
   <Scene a={35.7} b={70.6}>
     <Ground />
-    <Sheet src="result.png" w={1440} h={H('result')} keys={LONG}>
+    <Sheet src="result.png" w={1440} h={H('result')} keys={LONG} sweep={36.1}>
       <Spot r={R('result', 'h1')} a={36.8} b={41.6} pad={10} />
       <Spot r={R('result', 'renew')} a={42.8} b={44.2} />
       <Spot r={R('result', 'clean')} a={44.4} b={45.9} />
@@ -185,7 +187,7 @@ const S10: React.FC = () => {
       <AbsoluteFill style={{ opacity: a }}>
         <RuleWall />
         <div style={{ position: 'absolute', left: 150, top: 230 }}>
-          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 260, color: C.text, lineHeight: 1, opacity: n }}>28</div>
+          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 260, color: C.text, lineHeight: 1, opacity: n, textShadow: GLOW }}>28</div>
           <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 50, color: C.foam, width: 720, lineHeight: 1.2, marginTop: 20 }}>rules for England and New York City, each tied to its statute</div>
         </div>
       </AbsoluteFill>
@@ -212,14 +214,14 @@ const S11: React.FC = () => {
   const c1 = useRamp(110.3, 110.9), c2 = useRamp(113.6, 114.2), c3 = useRamp(116.5, 117.1);
   const row = (v: number, big: React.ReactNode, label: string) => (
     <div style={{ opacity: v, transform: `translateY(${(1 - v) * 16}px)`, display: 'flex', alignItems: 'baseline', gap: 40, marginBottom: 34 }}>
-      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 160, color: C.text, lineHeight: 1, width: 900, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{big}</div>
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 160, color: C.text, lineHeight: 1, width: 900, textAlign: 'right', fontVariantNumeric: 'tabular-nums', textShadow: GLOW }}>{big}</div>
       <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 48, color: C.foam }}>{label}</div>
     </div>);
   return (
     <Scene a={102.7} b={119.7}>
       <Ground />
       <AbsoluteFill style={{ opacity: intro, justifyContent: 'center', paddingLeft: 180 }}>
-        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 240, color: C.text, lineHeight: 1, marginTop: -120 }}><Roll to={60} a={103.5} /></div>
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 240, color: C.text, lineHeight: 1, marginTop: -120, textShadow: GLOW }}><Roll to={60} a={103.5} /></div>
         <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 52, color: C.foam, marginTop: 24, width: 1100, lineHeight: 1.25 }}>test leases, built from clause wordings written by a different AI model</div>
       </AbsoluteFill>
       <AbsoluteFill style={{ opacity: g, justifyContent: 'center', alignItems: 'center', marginTop: -90 }}><div style={{ width: 1560 }}>
@@ -239,7 +241,7 @@ const S12: React.FC = () => {
   return (
     <Scene a={119.5} b={125.7}>
       <Ground />
-      <AbsoluteFill style={{ left: -380 }}><Sheet src="result_zh.png" w={1440} h={4125} keys={zk} fy={520} /></AbsoluteFill>
+      <AbsoluteFill style={{ left: -380 }}><Sheet src="result_zh.png" w={1440} h={4125} keys={zk} fy={520} sweep={119.9} /></AbsoluteFill>
       <div style={{ position: 'absolute', left: 1360, top: 110 - 20 * t, width: 390, height: 844, transform: `perspective(2000px) rotateY(${-14 + 4 * t}deg) scale(0.98)`, borderRadius: 44, overflow: 'hidden', border: '12px solid #0f1a26', boxShadow: '0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08)' }}>
         <Img src={staticFile('p/m_result.png')} style={{ width: 390 }} />
       </div>
@@ -257,12 +259,12 @@ const S13: React.FC = () => {
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(11,23,36,0.55), rgba(11,23,36,0.92) 75%)' }} />
       </AbsoluteFill>
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', marginTop: -90 }}>
-        <div style={{ opacity: w, transform: `translateY(${(1 - w) * 14}px)`, fontFamily: SERIF, fontWeight: 500, fontSize: 150, color: C.text }}>Leaseproof</div>
+        <div style={{ opacity: w, transform: `translateY(${(1 - w) * 14}px)`, fontFamily: SERIF, fontWeight: 500, fontSize: 150, color: C.text, textShadow: GLOW }}>Leaseproof</div>
         <div style={{ opacity: l, fontFamily: SANS, fontWeight: 500, fontSize: 54, color: C.foam, marginTop: 8 }}>Read your lease before you sign it.</div>
         <div style={{ opacity: u, fontFamily: SANS, fontWeight: 600, fontSize: 40, color: C.sky, marginTop: 56 }}>leaseproof.43-160-214-187.sslip.io</div>
         <div style={{ opacity: u, fontFamily: SANS, fontSize: 24, color: C.dim, marginTop: 70, textAlign: 'center', lineHeight: 1.5 }}>
           In the product: Google Gemini (free tier), on text with personal details removed in the browser.<br />
-          Art: Katsushika Hokusai, Under the Wave off Kanagawa, c. 1830–32. The Met, public domain. Music: Satie and Grieg, Musopen, public domain.
+          Art: Katsushika Hokusai, Under the Wave off Kanagawa, c. 1830–32. The Met, public domain. Music: original score made for this film; sound effects from Mixkit.
         </div>
       </AbsoluteFill>
     </Scene>
@@ -272,6 +274,7 @@ const S13: React.FC = () => {
 export const Land: React.FC = () => (
   <AbsoluteFill style={{ background: C.night }}>
     <S1 /><S2 /><S3 /><S4 /><S5to7 /><S8 /><S9 /><S10 /><S11 /><S12 /><S13 />
+    {[21.1, 35.7, 87.7, 102.7, 125.5].map((t) => <LightCut key={t} at={t} />)}
     <Captions subs={(timeline as any).subs as Sub[]} hide={[98.07]} />
     <Audio src={staticFile('film.wav')} />
   </AbsoluteFill>

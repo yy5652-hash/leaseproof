@@ -50,7 +50,7 @@ export const camAt = (keys: Key[], fr: number): Required<Key> => {
 
 /** A real full-page screenshot (2x texture) floating as a sheet in the dark, seen by a 2.5D camera.
  *  Children are positioned in page CSS px. fy = screen y of the focal point (captions live below). */
-export const Sheet: React.FC<{ src: string; w: number; h: number; keys: Key[]; fy?: number; children?: React.ReactNode; dim?: number }> = ({ src, w, h, keys, fy, children, dim = 0 }) => {
+export const Sheet: React.FC<{ src?: string; w: number; h: number; keys: Key[]; fy?: number; children?: React.ReactNode; dim?: number; sweep?: number }> = ({ src, w, h, keys, fy, children, dim = 0, sweep }) => {
   const fr = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const k = camAt(keys, fr);
@@ -62,24 +62,75 @@ export const Sheet: React.FC<{ src: string; w: number; h: number; keys: Key[]; f
         position: 'absolute', width: w, height: h, zoom: k.zoom,
         transform: `translate(${FX / k.zoom - k.cx}px, ${FY / k.zoom - k.cy}px) rotateY(${k.ry}deg) rotateX(${k.rx}deg)`,
         transformOrigin: `${k.cx}px ${k.cy}px`, borderRadius: 6, overflow: 'hidden',
-        boxShadow: '0 40px 120px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06)',
+        boxShadow: '0 40px 120px rgba(0,0,0,0.55), 0 0 0 1px rgba(143,179,214,0.38), 0 0 70px rgba(143,179,214,0.16)',
       }}>
         {src ? <Img src={staticFile(src)} style={{ position: 'absolute', width: w, height: h }} /> : null}
         {children}
         {dim > 0 ? <div style={{ position: 'absolute', inset: 0, background: C.night, opacity: dim }} /> : null}
+        {sweep !== undefined ? <GlassSweep at={sweep} /> : null}
       </div>
     </AbsoluteFill>
   );
 };
 
-/** Spotlight in page space: everything but rect r is dimmed. */
+/** Spotlight in page space: everything but rect r is dimmed; HUD corner brackets lock on. */
 export const Spot: React.FC<{ r: number[]; a: number; b: number; pad?: number }> = ({ r, a, b, pad = 14 }) => {
   const o = useWindow(a, b, 0.4);
-  return <div style={{
-    position: 'absolute', left: r[0] - pad, top: r[1] - pad, width: r[2] + pad * 2, height: r[3] + pad * 2, borderRadius: 10,
-    boxShadow: `0 0 0 6000px rgba(11,23,36,${0.5 * o})`, outline: `2px solid rgba(43,74,105,${0.9 * o})`,
-  }} />;
+  const lock = useRamp(a, a + 0.45);
+  const g = 18 * (1 - lock); // brackets close in from outside
+  const L = 22;
+  const corner = (x: number, y: number, sx: number, sy: number) => (
+    <div style={{ position: 'absolute', left: x, top: y, width: 0, height: 0, transform: `scale(${sx}, ${sy})`, filter: 'drop-shadow(0 0 6px rgba(143,179,214,0.9))' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: L, height: 3, background: C.sky }} />
+      <div style={{ position: 'absolute', left: 0, top: 0, width: 3, height: L, background: C.sky }} />
+    </div>);
+  const x0 = r[0] - pad - g, y0 = r[1] - pad - g, x1 = r[0] + r[2] + pad + g, y1 = r[1] + r[3] + pad + g;
+  return (<>
+    <div style={{ position: 'absolute', left: r[0] - pad, top: r[1] - pad, width: r[2] + pad * 2, height: r[3] + pad * 2, borderRadius: 10,
+      boxShadow: `0 0 0 6000px rgba(11,23,36,${0.55 * o}), inset 0 0 40px rgba(143,179,214,${0.12 * o})` }} />
+    <div style={{ position: 'absolute', inset: 0, opacity: o * lock }}>
+      {corner(x0, y0, 1, 1)}{corner(x1, y0, -1, 1)}{corner(x0, y1, 1, -1)}{corner(x1, y1, -1, -1)}
+    </div>
+  </>);
 };
+
+/** A soft diagonal light band that crosses a glass surface once, starting at `at`. */
+export const GlassSweep: React.FC<{ at: number; d?: number }> = ({ at, d = 1.3 }) => {
+  const fr = useCurrentFrame();
+  const p = interpolate(fr, [f(at), f(at + d)], [-0.4, 1.4], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.45, 0, 0.25, 1) });
+  if (p <= -0.4 || p >= 1.4) return null;
+  return <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'screen',
+    background: `linear-gradient(115deg, transparent ${(p - 0.18) * 100}%, rgba(201,214,220,0.32) ${p * 100}%, transparent ${(p + 0.18) * 100}%)` }} />;
+};
+
+/** A horizontal scan line moving down a region (page space), the product "reading". */
+export const ScanLine: React.FC<{ x: number; y0: number; y1: number; w: number; a: number; b: number }> = ({ x, y0, y1, w, a, b }) => {
+  const fr = useCurrentFrame();
+  const p = interpolate(fr, [f(a), f(b)], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.4, 0, 0.6, 1) });
+  const o = useWindow(a, b, 0.2);
+  const y = y0 + (y1 - y0) * p;
+  return (<div style={{ position: 'absolute', left: x, top: 0, width: w, height: 0, opacity: o, pointerEvents: 'none' }}>
+    <div style={{ position: 'absolute', left: 0, top: y - 90, width: w, height: 90, background: 'linear-gradient(to bottom, rgba(143,179,214,0), rgba(143,179,214,0.22))' }} />
+    <div style={{ position: 'absolute', left: 0, top: y - 1.5, width: w, height: 3, background: C.sky, boxShadow: '0 0 18px 4px rgba(143,179,214,0.75)' }} />
+  </div>);
+};
+
+/** Full-frame light sweep used on the big cuts (a clean optical transition, no template wipe). */
+export const LightCut: React.FC<{ at: number; d?: number }> = ({ at, d = 0.7 }) => {
+  const fr = useCurrentFrame();
+  const { width } = useVideoConfig();
+  if (fr < f(at - d / 2) || fr > f(at + d / 2)) return null;
+  const p = interpolate(fr, [f(at - d / 2), f(at + d / 2)], [0, 1], { easing: Easing.bezier(0.5, 0, 0.5, 1) });
+  const x = -0.3 * width + 1.6 * width * p;
+  const o = Math.sin(Math.PI * p);
+  return <AbsoluteFill style={{ pointerEvents: 'none', mixBlendMode: 'screen', opacity: o }}>
+    <div style={{ position: 'absolute', left: x - 260, top: -200, width: 520, height: '160%', transform: 'rotate(12deg)',
+      background: 'linear-gradient(90deg, transparent, rgba(143,179,214,0.18) 35%, rgba(243,239,230,0.55) 50%, rgba(143,179,214,0.18) 65%, transparent)' }} />
+  </AbsoluteFill>;
+};
+
+/** Glow for the big numbers: soft light around bold type, like a lit display. */
+export const GLOW = '0 0 36px rgba(143,179,214,0.38), 0 0 2px rgba(243,239,230,0.4)';
 
 /** Pointer that travels to (x,y) in page space and clicks at time `click`. */
 export const Cursor: React.FC<{ from: [number, number]; to: [number, number]; a: number; click: number; b: number }> = ({ from, to, a, click, b }) => {
@@ -118,7 +169,29 @@ export const Captions: React.FC<{ subs: Sub[]; size?: number; bottom?: number; m
   );
 };
 
-/** Dark ground with a faint vignette; never pure flat black. */
-export const Ground: React.FC = () => (
-  <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, ${C.night2} 0%, ${C.night} 70%)` }} />
-);
+/** Dark ground: vignette, a receding line grid (the floor of a holographic room) and a few slow motes. */
+export const Ground: React.FC = () => {
+  const fr = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const drift = (fr / FPS) * 24; // grid flows toward the viewer
+  const motes = React.useMemo(() => {
+    let s = 12345; const r = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
+    return Array.from({ length: 34 }, () => ({ x: r(), y: r(), z: 0.3 + r() * 0.7, ph: r() * 6.28 }));
+  }, []);
+  const t = fr / FPS;
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 38%, ${C.night2} 0%, ${C.night} 70%)`, overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: -width * 0.5, width: width * 2, top: height * 0.56, height: height * 1.2,
+        transform: 'perspective(700px) rotateX(74deg)', transformOrigin: '50% 0%',
+        backgroundImage: `linear-gradient(rgba(143,179,214,0.22) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(143,179,214,0.22) 1.5px, transparent 1.5px)`,
+        backgroundSize: '90px 90px', backgroundPosition: `0px ${drift}px`,
+        maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.4) 80%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: height * 0.56 - 60, height: 120, background: 'radial-gradient(ellipse at 50% 50%, rgba(143,179,214,0.14), transparent 70%)' }} />
+      {motes.map((m, i) => {
+        const x = ((m.x + t * 0.004 * m.z) % 1) * width, y = (m.y * height + Math.sin(t * 0.3 + m.ph) * 14 * m.z);
+        return <div key={i} style={{ position: 'absolute', left: x, top: y, width: 2 + 2 * m.z, height: 2 + 2 * m.z, borderRadius: '50%',
+          background: C.foam, opacity: 0.12 + 0.22 * m.z * (0.6 + 0.4 * Math.sin(t * 0.8 + m.ph)), boxShadow: '0 0 6px rgba(201,214,220,0.6)' }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
