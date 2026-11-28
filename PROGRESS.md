@@ -38,3 +38,9 @@
 - 用户：「ai味道太强这不好 你自己读全局md」。v2 问题：封面是奶油底+阴影卡片+波浪色块（网页截图式），视频是深蓝渐变+圆角卡片+①②③步骤卡+截图下小标题（模板套路），且没按全局规则用 Remotion + video-shotcraft。
 - 封面 v3（design/cover-v3.png，CoDesign 0aa5c09ea66e → 2ec63b4b8b80，judge pass）：大都会博物馆公有领域原图《神奈川冲浪里》（Met 45434，design/paintings/hokusai-met.jpg）满幅，天空留白处写标题、说明、289/301，普鲁士蓝题签式 wordmark。
 - 视频 v3：film-remotion/（Remotion 4.0.484，video-shotcraft 自主创作模式，PageCam 的 CSS zoom 运镜法）。线上真实截图做 2.5D 浮动纸面，深色普鲁士夜蓝底，一屏一个超大数字；开场是合同原文条款被朱红线划出，第二镜用北斋原画慢推 + "1 May 2026"；旁白和配乐沿用 v2 的混音（public/film.wav、p/film.wav），时间轴相同。`npx remotion render src/index.ts Land|Port out/*.mp4`。
+
+## 2026-11-28 交互改版（用户：「交互模仿gptzero claude」）
+- 首页：Claude 式输入框（直接粘贴、回形针上传 PDF、拖入 PDF、字符计数、⌘/Ctrl+Enter 提交）+「伦敦示例合同」快捷标签；去掉单独的粘贴页。
+- 检查中：显示去敏后的合同正文（去掉的信息画成黑条）+ 扫描线。
+- 结果页：GPTZero 式，左边原文按严重程度彩色高亮，右边固定面板（结论、涉及金额、条款占比条和图例、可展开发现卡片）；点高亮 ↔ 展开卡片，卡片「在合同中查看」跳回原文。配色仍是北斋色板。
+- 已部署（deploy.sh healthy，线上 index-D93Njceb.js）。视频 v4 里的网站截图还是旧界面，需重拍重渲。
