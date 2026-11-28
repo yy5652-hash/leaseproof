@@ -77,38 +77,42 @@ const S2: React.FC = () => {
 
 // ---------------------------------------------------------------- S3 the product
 const S3: React.FC = () => {
-  const keys: Key[] = [{ t: 21.1, cx: 720, cy: 600, zoom: 0.95, rx: 16, ry: 18 }, { t: 23.4, cx: 600, cy: 380, zoom: 1.3, rx: 0, ry: 0 }, { t: 26.3, cx: 600, cy: 385, zoom: 1.34 }];
+  const keys: Key[] = [{ t: 21.1, cx: 720, cy: 560, zoom: 0.95, rx: 16, ry: 18 }, { t: 23.4, cx: 720, cy: 450, zoom: 1.45, rx: 0, ry: 0 }, { t: 26.3, cx: 700, cy: 470, zoom: 1.55 }];
   const up = R('home', 'upload');
   return <Scene a={21.1} b={26.5}><Ground /><Sheet src="home.png" w={1440} h={H('home')} keys={keys} sweep={21.5}>
-    <Cursor from={[900, 760]} to={[up[0] + 70, up[1] + 30]} a={23.8} click={25.4} b={26.4} />
+    <Cursor from={[960, 720]} to={[up[0] + 30, up[1] + 26]} a={23.8} click={25.4} b={26.4} />
   </Sheet></Scene>;
 };
 
 // ---------------------------------------------------------------- S4 redaction in the browser
 const S4: React.FC = () => {
   const c = ctr('busy', 'redacted');
-  const keys: Key[] = [{ t: 26.3, cx: 720, cy: 300, zoom: 1.25 }, { t: 28.6, cx: c.cx, cy: c.cy - 30, zoom: 2.25 }, { t: 35.7, cx: c.cx, cy: c.cy - 30, zoom: 2.35 }];
-  return <Scene a={26.3} b={35.9}><Ground /><Sheet src="busy.png" w={1440} h={900} keys={keys}><Spot r={R('busy', 'redacted')} a={28.8} b={35.6} />
+  const keys: Key[] = [{ t: 26.3, cx: 720, cy: 420, zoom: 1.2 }, { t: 28.6, cx: c.cx, cy: c.cy + 90, zoom: 1.75 }, { t: 35.7, cx: c.cx, cy: c.cy + 100, zoom: 1.85 }];
+  return <Scene a={26.3} b={35.9}><Ground /><Sheet src="busy.png" w={1440} h={H('busy')} keys={keys}><Spot r={R('busy', 'redacted')} a={28.8} b={35.6} />
     <ScanLine x={R('busy', 'redacted')[0] - 14} w={R('busy', 'redacted')[2] + 28} y0={R('busy', 'redacted')[1] - 10} y1={R('busy', 'redacted')[1] + R('busy', 'redacted')[3] + 10} a={29.2} b={31.4} />
     <ScanLine x={R('busy', 'redacted')[0] - 14} w={R('busy', 'redacted')[2] + 28} y0={R('busy', 'redacted')[1] - 10} y1={R('busy', 'redacted')[1] + R('busy', 'redacted')[3] + 10} a={31.6} b={33.8} /></Sheet></Scene>;
 };
 
 // ---------------------------------------------------------------- S5-S9 the result page, one long take
 const LONG: Key[] = (() => {
-  const top = { cx: 720, cy: 330 };
-  const renew = ctr('result', 'renew'), clean = ctr('result', 'clean'), dep = ctr('result', 'dep'), pet = ctr('result', 'pet');
+  const renew = ctr('result', 'renew'), dep = ctr('result_dep', 'dep'), card = ctr('result_dep', 'card'), verdict = ctr('result', 'verdict');
   return [
-    { t: 35.7, ...top, zoom: 1.2, rx: 12, ry: 0 },
-    { t: 37.2, ...top, zoom: 1.5 },
-    { t: 41.4, ...top, zoom: 1.52 },
-    { t: 42.6, ...renew, zoom: 1.45, ry: -5 },
-    { t: 44.2, ...clean, zoom: 1.45, ry: -5 },
-    { t: 45.6, ...clean, zoom: 1.45, ry: -5 },
-    { t: 47.0, ...dep, zoom: 1.5, ry: 0 },
-    { t: 60.6, ...dep, zoom: 1.5, ry: 0 },
-    { t: 62.0, ...pet, zoom: 1.5, ry: 6 },
-    { t: 70.4, ...pet, zoom: 1.56, ry: -4 },
+    { t: 35.7, cx: 720, cy: 560, zoom: 0.95, rx: 12, ry: 0 },
+    { t: 37.4, cx: verdict.cx - 40, cy: verdict.cy, zoom: 1.75 },
+    { t: 41.4, cx: verdict.cx - 40, cy: verdict.cy + 6, zoom: 1.78 },
+    { t: 42.6, cx: 500, cy: renew.cy + 18, zoom: 1.55, ry: -5 },
+    { t: 45.6, cx: 500, cy: renew.cy + 18, zoom: 1.58, ry: -5 },
+    { t: 47.0, cx: dep.cx + 40, cy: dep.cy + 10, zoom: 1.7, ry: 0 },
+    { t: 48.2, cx: dep.cx + 40, cy: dep.cy + 10, zoom: 1.72, ry: 0 },
+    { t: 49.4, cx: card.cx - 20, cy: card.cy + 20, zoom: 1.85, ry: -4 },
+    { t: 60.6, cx: card.cx - 20, cy: card.cy + 24, zoom: 1.9, ry: -2 },
   ];
+})();
+// The pet clause: the line and its finding card sit side by side once the highlight is clicked.
+const PETK: Key[] = (() => {
+  const pet = ctr('result_pet', 'pet'), card = ctr('result_pet', 'card');
+  const cx = (pet.cx + card.cx) / 2 + 20, cy = (pet.cy + card.cy) / 2;
+  return [{ t: 60.4, cx, cy: cy + 80, zoom: 1.1, ry: 8 }, { t: 62.4, cx, cy, zoom: 1.4, ry: 0 }, { t: 70.4, cx, cy: cy + 6, zoom: 1.46, ry: -3 }];
 })();
 const DepMath: React.FC = () => {
   const o = useWindow(51.3, 60.9, 0.5);
@@ -129,36 +133,46 @@ const DepMath: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const S5to7: React.FC = () => (
-  <Scene a={35.7} b={70.6}>
-    <Ground />
-    <Sheet src="result.png" w={1440} h={H('result')} keys={LONG} sweep={36.1}>
-      <Spot r={R('result', 'h1')} a={36.8} b={41.6} pad={10} />
-      <Spot r={R('result', 'renew')} a={42.8} b={44.2} />
-      <Spot r={R('result', 'clean')} a={44.4} b={45.9} />
-      <Spot r={R('result', 'dep')} a={47.2} b={51.6} />
-      <Spot r={R('result', 'pet')} a={62.2} b={70.3} />
-    </Sheet>
-    <DepMath />
-  </Scene>
-);
+const S5to7: React.FC = () => {
+  const fr = useCurrentFrame();
+  return (<>
+    <Scene a={35.7} b={61.0}>
+      <Ground />
+      <Sheet src={fr >= f(46.6) ? 'result_dep.png' : 'result.png'} w={1440} h={H('result')} keys={LONG} sweep={36.1}>
+        <Spot r={R('result', 'verdict')} a={37.0} b={41.6} pad={6} />
+        <Spot r={R('result', 'renew')} a={42.8} b={44.2} pad={8} />
+        <Spot r={R('result', 'clean')} a={44.4} b={45.9} pad={8} />
+        <Spot r={R('result_dep', 'dep')} a={46.8} b={48.6} pad={8} />
+        <Spot r={R('result_dep', 'card')} a={48.6} b={51.4} pad={6} />
+      </Sheet>
+      <DepMath />
+    </Scene>
+    <Scene a={60.4} b={70.6} fadeIn={0.6}>
+      <Ground />
+      <Sheet src="result_pet.png" w={1440} h={H('result_pet')} keys={PETK}>
+        <Spot r={R('result_pet', 'pet')} a={62.4} b={65.6} pad={8} />
+        <Spot r={R('result_pet', 'card')} a={65.8} b={70.3} pad={6} />
+      </Sheet>
+    </Scene>
+  </>);
+};
 const S8: React.FC = () => {
-  const j = ctr('result', 'jump'), e = ctr('result', 'email'), cp = R('result', 'copy');
-  const keys: Key[] = [{ t: 70.5, ...j, zoom: 1.55, rx: 6 }, { t: 71.6, ...j, zoom: 1.62 }, { t: 72.8, ...j, zoom: 1.62 }];
+  const j = ctr('result', 'cards'), e = ctr('result', 'email'), cp = R('result', 'copy');
+  const keys: Key[] = [{ t: 70.5, cx: j.cx - 60, cy: j.cy - 120, zoom: 1.2, ry: -8 }, { t: 71.8, cx: j.cx - 60, cy: j.cy - 140, zoom: 1.3 }, { t: 72.8, cx: j.cx - 60, cy: j.cy - 140, zoom: 1.32 }];
   const keys2: Key[] = [{ t: 73.0, cx: e.cx + 120, cy: e.cy - 40, zoom: 1.25, ry: -8 }, { t: 74.4, cx: e.cx + 120, cy: e.cy + 40, zoom: 1.4, ry: 0 }, { t: 77.7, cx: e.cx + 120, cy: e.cy + 60, zoom: 1.42 }];
   const fr = useCurrentFrame();
   return (<>
-    <Scene a={70.5} b={73.2}><Ground /><Sheet src="result.png" w={1440} h={H('result')} keys={keys}><Spot r={R('result', 'jump')} a={70.8} b={73.0} /></Sheet></Scene>
+    <Scene a={70.5} b={73.2}><Ground /><Sheet src="result.png" w={1440} h={H('result')} keys={keys}><Spot r={R('result', 'cards')} a={70.8} b={73.0} pad={6} /></Sheet></Scene>
     <Scene a={72.9} b={78.0}><Ground />
       <Sheet src={fr >= f(75.0) ? 'result_copied.png' : 'result.png'} w={1440} h={H('result')} keys={keys2}>
-        <Cursor from={[900, 3700]} to={[cp[0] + 60, cp[1] + 26]} a={73.6} click={75.0} b={77.6} />
+        <Cursor from={[700, 1780]} to={[cp[0] + 60, cp[1] + 26]} a={73.6} click={75.0} b={77.6} />
       </Sheet>
     </Scene>
   </>);
 };
 const S9: React.FC = () => {
   const e = ctr('result', 'email'), ft = ctr('result', 'foot');
-  const keys: Key[] = [{ t: 77.7, cx: e.cx + 120, cy: e.cy + 60 + 45 / 1.42, zoom: 1.42 }, { t: 79.2, cx: 600, cy: 4300, zoom: 1.45, rx: 10 }, { t: 87.7, cx: 600, cy: 4310, zoom: 1.52, rx: 6 }];
+  const keys: Key[] = [{ t: 77.7, cx: e.cx + 120, cy: e.cy + 60 + 45 / 1.42, zoom: 1.42 }, { t: 79.2, cx: ft.cx - 120, cy: ft.cy - 40, zoom: 1.45, rx: 10 }, { t: 87.7, cx: ft.cx - 120, cy: ft.cy - 30, zoom: 1.52, rx: 6 }];
   return <Scene a={77.7} b={87.9} fadeIn={0.01}><Ground /><Sheet src="result_copied.png" w={1440} h={H('result')} keys={keys} fy={430}><Spot r={R('result', 'foot')} a={79.4} b={87.6} /></Sheet></Scene>;
 };
 
@@ -180,7 +194,7 @@ const S10: React.FC = () => {
   const a = useWindow(88.0, 93.8, 0.45), b = useWindow(93.6, 98.2, 0.45), c = useWindow(98.0, 102.7, 0.45);
   const n = useRamp(88.3, 89.1);
   const dep = R('result', 'dep');
-  const qk: Key[] = [{ t: 93.6, cx: dep[0] + 330, cy: dep[1] + 40, zoom: 1.7, ry: 12 }, { t: 98.4, cx: dep[0] + 360, cy: dep[1] + 50, zoom: 1.85, ry: 4 }];
+  const qk: Key[] = [{ t: 93.6, cx: dep[0] + dep[2] / 2 - 30, cy: dep[1] + 30, zoom: 1.9, ry: 12 }, { t: 98.4, cx: dep[0] + dep[2] / 2, cy: dep[1] + 36, zoom: 2.05, ry: 4 }];
   return (
     <Scene a={87.7} b={102.9}>
       <Ground />
@@ -241,7 +255,7 @@ const S12: React.FC = () => {
   return (
     <Scene a={119.5} b={125.7}>
       <Ground />
-      <AbsoluteFill style={{ left: -380 }}><Sheet src="result_zh.png" w={1440} h={4125} keys={zk} fy={520} sweep={119.9} /></AbsoluteFill>
+      <AbsoluteFill style={{ left: -380 }}><Sheet src="result_zh.png" w={1440} h={H('result_zh')} keys={zk} fy={520} sweep={119.9} /></AbsoluteFill>
       <div style={{ position: 'absolute', left: 1360, top: 110 - 20 * t, width: 390, height: 844, transform: `perspective(2000px) rotateY(${-14 + 4 * t}deg) scale(0.98)`, borderRadius: 44, overflow: 'hidden', border: '12px solid #0f1a26', boxShadow: '0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08)' }}>
         <Img src={staticFile('p/m_result.png')} style={{ width: 390 }} />
       </div>

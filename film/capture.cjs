@@ -75,7 +75,7 @@ async function makePdf(browser) {
     });
     await page.setInputFiles('#file', PDF);
     await page.waitForSelector('.busy .redacted');
-    if (lang === 'en') await shot(MODE === 'landscape' ? 'busy' : 'm_busy', { status: '.busy .status', redacted: '.busy .redacted', wave: '.busy .wave' });
+    if (lang === 'en') await shot(MODE === 'landscape' ? 'busy' : 'm_busy', { status: '.busy .status', redacted: '.busy .redacted', scan: '.busy .scan' });
     release();
     await page.waitForSelector('main.result', { timeout: 90000 });
     await page.unroute('**/api/analyze');
@@ -84,33 +84,35 @@ async function makePdf(browser) {
   };
 
   await page.goto(SITE, { waitUntil: 'networkidle' });
+  const M = (text) => ['.doc mark.hl', text];
+  const openAt = async (text) => { await page.click(`.doc mark.hl:has-text("${text}")`); await page.waitForTimeout(600); };
   if (MODE === 'landscape') {
-    await shot('home', { h1: '.intro h1', lead: '.intro .lead', actions: '.intro .actions', upload: '[data-act=upload]', preview: '.paper.preview', proof: '.proof', privacy: ['.intro .fine', 'removed'] });
+    await shot('home', { h1: '.intro h1', lead: '.intro .lead', composer: '.composer', upload: '.composer [data-act=upload]', chip: '.chips .chip', proof: '.proof' });
     const s = await upload('en');
     meta.analyzeSeconds = s;
     const R = {
-      h1: '.summary h1.big', stake: '.summary .stake', ok: '.summary .ok', jump: '.summary .jump',
-      dep: ['.doc .clause.marked', 'six (6) weeks'], renew: ['.doc .clause.marked', 'renewal fee'], clean: ['.doc .clause.marked', 'cleaning charge'],
-      s21: ['.doc .clause.marked', 'section 21'], advance: ['.doc .clause.marked', "months' rent in advance"],
-      depnote: ['.doc .clause.marked .note', 'six'], email: '.email', copy: '[data-act=copy]', foot: 'footer.foot', pet: ['.doc .clause.marked', 'animal'], jumppet: ['.summary .jump li', 'pet'], jumpdep: ['.summary .jump li', 'eposit'],
+      h1: '.verdict h1.big', stake: '.verdict .stake', meter: '.verdict .meter', verdict: '.verdict', panel: '.panel', cards: '.cards',
+      dep: M('six (6) weeks'), renew: M('renewal fee'), clean: M('cleaning charge'), pet: M('animal'), advance: M("months' rent in advance"),
+      email: '.email', copy: '[data-act=copy]', foot: 'footer.foot', doc: '.doc',
     };
-    // Note rectangles sit inside clause rows; fall back to the row when the text match is on the quote.
-    delete R.depnote;
     await shot('result', R);
+    await openAt('six (6) weeks');
+    await shot('result_dep', { card: '.card.open', dep: M('six (6) weeks') });
+    await openAt('animal');
+    await shot('result_pet', { card: '.card.open', pet: M('animal') });
+    await openAt('animal'); // close again
     await page.click('[data-act=copy]');
     await page.waitForTimeout(300);
     await shot('result_copied', { copy: '[data-act=copy]', email: '.email' });
-    // Chinese: switch language, upload the same PDF again (lang is part of the cache key: a real second check).
     await page.click('[data-act=home]');
     await page.click('[data-lang=zh]');
     await page.waitForTimeout(300);
-    await shot('home_zh', { h1: '.intro h1', actions: '.intro .actions' });
     await upload('zh');
-    await shot('result_zh', { h1: '.summary h1.big', stake: '.summary .stake', jump: '.summary .jump', dep: ['.doc .clause.marked', 'six (6) weeks'] });
+    await shot('result_zh', { h1: '.verdict h1.big', stake: '.verdict .stake', dep: M('six (6) weeks') });
   } else {
-    await shot('m_home', { h1: '.intro h1', actions: '.intro .actions' });
+    await shot('m_home', { h1: '.intro h1', composer: '.composer', upload: '.composer [data-act=upload]' });
     await upload('en');
-    await shot('m_result', { h1: '.summary h1.big', stake: '.summary .stake', jump: '.summary .jump', dep: ['.doc .clause.marked', 'six (6) weeks'], renew: ['.doc .clause.marked', 'renewal fee'], email: '.email' });
+    await shot('m_result', { h1: '.verdict h1.big', stake: '.verdict .stake', verdict: '.verdict', cards: '.cards', dep: M('six (6) weeks'), renew: M('renewal fee'), email: '.email' });
   }
   fs.writeFileSync(path.join(OUT, 'shots.json'), JSON.stringify({ view: VIEW, shots: meta }, null, 1));
   await browser.close();

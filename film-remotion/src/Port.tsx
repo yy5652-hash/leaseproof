@@ -16,16 +16,16 @@ const P1: React.FC = () => {
   return <Scene a={0} b={7.5} fadeIn={0.6}><Ground /><Sheet src="" w={1000} h={1300} keys={keys} fy={800}><LeasePaper /><ScanLine x={0} y0={60} y1={720} w={1000} a={0.3} b={2.0} /></Sheet></Scene>;
 };
 const P3: React.FC = () => {
-  const a = R('m_home', 'actions');
-  const keys: Key[] = [{ t: 7.5, cx: 195, cy: 360, zoom: 2.0, rx: 14, ry: 14 }, { t: 9.4, cx: 195, cy: 300, zoom: Z }, { t: 12.3, cx: 195, cy: 305, zoom: Z + 0.05 }];
+  const a = R('m_home', 'upload');
+  const keys: Key[] = [{ t: 7.5, cx: 195, cy: 380, zoom: 2.0, rx: 14, ry: 14 }, { t: 9.4, cx: 195, cy: 470, zoom: Z }, { t: 12.3, cx: 195, cy: 475, zoom: Z + 0.05 }];
   return <Scene a={7.5} b={12.4}><Ground /><Sheet src="p/m_home.png" w={390} h={H('m_home')} keys={keys} fy={760} sweep={7.9}>
-    <Cursor from={[300, 520]} to={[a[0] + 60, a[1] + 22]} a={9.8} click={11.3} b={12.3} />
+    <Cursor from={[260, 470]} to={[a[0] + 20, a[1] + 24]} a={9.8} click={11.3} b={12.3} />
   </Sheet></Scene>;
 };
 const P4: React.FC = () => {
   const c = ctr('m_busy', 'redacted');
-  const keys: Key[] = [{ t: 12.1, cx: 195, cy: 300, zoom: Z }, { t: 13.8, cx: c.cx, cy: c.cy - 20, zoom: 2.7 }, { t: 21.3, cx: c.cx, cy: c.cy - 20, zoom: 2.75 }];
-  return <Scene a={12.1} b={21.4}><Ground /><Sheet src="p/m_busy.png" w={390} h={844} keys={keys} fy={760}><Spot r={R('m_busy', 'redacted')} a={14.0} b={21.0} pad={8} />
+  const keys: Key[] = [{ t: 12.1, cx: 195, cy: 300, zoom: Z }, { t: 13.8, cx: c.cx, cy: c.cy + 70, zoom: 2.2 }, { t: 21.3, cx: c.cx, cy: c.cy + 80, zoom: 2.25 }];
+  return <Scene a={12.1} b={21.4}><Ground /><Sheet src="p/m_busy.png" w={390} h={H('m_busy')} keys={keys} fy={760}><Spot r={R('m_busy', 'redacted')} a={14.0} b={21.0} pad={8} />
     <ScanLine x={R('m_busy', 'redacted')[0] - 8} w={R('m_busy', 'redacted')[2] + 16} y0={R('m_busy', 'redacted')[1] - 6} y1={R('m_busy', 'redacted')[1] + R('m_busy', 'redacted')[3] + 6} a={14.6} b={16.8} /></Sheet></Scene>;
 };
 const P5: React.FC = () => {
