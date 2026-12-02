@@ -55,8 +55,8 @@ cd app
 npm install
 echo "GEMINI_API_KEY=your-key" > ../.env
 npx vitest run          # unit tests
-npm run dev             # front end on http://localhost:5173
-npx tsx --env-file=../.env server/server.ts   # API on :8787
+npm run build           # front end into dist/
+npx tsx --env-file=../.env server/server.ts   # app and API on http://localhost:8787
 ```
 
 Evaluation: `cd app && npx tsx --env-file=../.env eval/run-eval.ts --n 15 --seed 7`.
