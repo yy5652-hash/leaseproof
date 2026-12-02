@@ -48,3 +48,4 @@
 ## 2026-12-02 提交材料
 - 公开仓库 https://github.com/yy5652-hash/leaseproof（README 面向评委，含 AI 工具声明；docs/ 截图）。
 - 视频 v5 横屏 720p（<10 MB 上传限制）YouTube 不公开列出：https://youtu.be/Lz-eIIKHdM0 ，封面用 cover-v3 裁 16:9。
+- **12-02 已提交 Devpost**：https://devpost.com/software/leaseproof （主办方把截止延到 2026-12-25 17:00 EST，此前都能改）。封面 cover-v3、4 张图（视频 + 首页 + 结果页 + 封面）、源码 zip（附加信息，只评委可见）、标签、两条链接（网站、仓库）。文案见 DEVPOST.md。评委链接保持到 12-25 后公布结果之后。
