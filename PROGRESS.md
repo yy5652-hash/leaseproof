@@ -49,3 +49,4 @@
 - 公开仓库 https://github.com/yy5652-hash/leaseproof（README 面向评委，含 AI 工具声明；docs/ 截图）。
 - 视频 v5 横屏 720p（<10 MB 上传限制）YouTube 不公开列出：https://youtu.be/Lz-eIIKHdM0 ，封面用 cover-v3 裁 16:9。
 - **12-02 已提交 Devpost**：https://devpost.com/software/leaseproof （主办方把截止延到 2026-12-25 17:00 EST，此前都能改）。封面 cover-v3、4 张图（视频 + 首页 + 结果页 + 封面）、源码 zip（附加信息，只评委可见）、标签、两条链接（网站、仓库）。文案见 DEVPOST.md。评委链接保持到 12-25 后公布结果之后。
+- 12-02 ChatGPT 6 Pro 评委评审 6.0/10。核实属实并已修（91181eb，已部署）：£1300 无千分位被读成 £130 → 误报押金超额；"Tenant name:" 标签和非英文/中文姓名未去敏；模型拒答被显示成"0 个问题"；£ 符号即套英格兰规则（苏格兰合同误报）；中文模式下计算类解释是英文；示例结果未标"已存结果"；首页/README/Devpost/YouTube 措辞过满（every clause、verified、never leave the device、model never decides an amount、六周押金是 2019 年起就违法）。两条法规文字（预付房租 28 天、s13 涨租）按评审改写。新增 5 个回归测试（17/17）。live 复测 £1300/£1,300 两份合同都判 0 个问题。Devpost 文案和 YouTube 标题已同步。视频旁白里"every clause that breaks the law is marked"未改（需重配音）。
