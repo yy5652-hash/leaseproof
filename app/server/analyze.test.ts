@@ -23,3 +23,20 @@ describe('analyze', () => {
     expect(r.findings.find(f => f.origin === 'model')!.clause).toBe('3');
   });
 });
+
+describe('scope (judge review 12-02)', () => {
+  it('does not apply England rules to a Scottish lease just because rent is in pounds', async () => {
+    const scot = [{ page: 1, text: 'PRIVATE RESIDENTIAL TENANCY AGREEMENT (Scotland)\n1.1 The Rent is £1,000 per calendar month.\n2.1 The Tenant shall pay a deposit of £1,500.' }];
+    const fake = async () => ({ refused: false, usage: {}, data: { jurisdiction: 'other' as const, findings: [] } });
+    const r = await analyze(scot, lib, fake);
+    expect(r.jurisdiction).toBe('other');
+    expect(r.findings).toEqual([]);
+  });
+  it('reads an ungrouped rent (£1300) and finds no excess on a £1500 deposit', async () => {
+    const p = [{ page: 1, text: 'ASSURED TENANCY AGREEMENT (England)\n1.1 The Rent is £1300 per calendar month.\n2.1 The Tenant shall pay a deposit of £1500.' }];
+    const fake = async () => ({ refused: false, usage: {}, data: { jurisdiction: 'england' as const, findings: [] } });
+    const r = await analyze(p, lib, fake);
+    expect(r.findings).toEqual([]);
+    expect(r.rent?.perMonth).toBe(1300);
+  });
+});

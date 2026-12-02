@@ -46,3 +46,11 @@ describe('redact', () => {
     expect(redact('between Acme Lettings ("the Landlord") and').text).toContain('[NAME] ("the Landlord")');
   });
 });
+
+describe('name redaction formats (judge review 12-02)', () => {
+  it('removes labelled and non-English names', () => {
+    const r = redact('Tenant name: Priya Patel. Landlord name: James Brown.\nTenant: 张伟\nTenant: José García').text;
+    for (const n of ['Priya', 'Patel', 'James', 'Brown', '张伟', 'José', 'García']) expect(r).not.toContain(n);
+    expect(r).toContain('Landlord name: [NAME]');
+  });
+});

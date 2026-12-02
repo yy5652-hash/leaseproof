@@ -6,7 +6,8 @@ export interface Amount { value: number; currency: Currency; quote: string }
 export interface Rent extends Amount { perMonth: number; perWeek: number; annual: number }
 
 const NUM_WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
-const MONEY = /([£$])\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)/;
+// Whole numeric token, grouped (1,300) or not (1300); never a numeric prefix of a longer number.
+const MONEY = /([£$])\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)(?![\d,]*\d)/;
 
 function toNumber(s: string) { return parseFloat(s.replace(/,/g, '')); }
 function cur(sym: string): Currency { return sym === '£' ? 'GBP' : 'USD'; }

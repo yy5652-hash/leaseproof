@@ -20,7 +20,8 @@ export interface LibraryRule extends RuleForModel { title_zh?: string; source_ur
 
 const fmt = (n: number, c: string) => `${c === 'GBP' ? '£' : '$'}${n.toFixed(2).replace(/\.00$/, '')}`;
 
-export function moneyChecks(pages: Page[], jurisdiction: string, rules: Map<string, LibraryRule>): Finding[] {
+export function moneyChecks(pages: Page[], jurisdiction: string, rules: Map<string, LibraryRule>, lang: 'en' | 'zh' = 'en'): Finding[] {
+  const zh = lang === 'zh';
   const text = pages.map(p => p.text).join('\n');
   const rent = findRent(text);
   if (!rent) return [];
@@ -37,27 +38,32 @@ export function moneyChecks(pages: Page[], jurisdiction: string, rules: Map<stri
       const cap = rent.annual >= 50000 ? 6 : 5;
       const w = weeksOfRent(d.amount, rent);
       if (w > cap + 0.01) add('eng-tfa-deposit-cap', d.quote,
-        `This deposit is ${w.toFixed(1)} weeks' rent (${fmt(d.amount, d.currency)}). The legal cap is ${cap} weeks (${fmt(cap * rent.perWeek, d.currency)}).`,
+        zh ? `这笔押金相当于 ${w.toFixed(1)} 周房租（${fmt(d.amount, d.currency)}）。按月租 ${fmt(rent.perMonth, d.currency)} 计算，法定上限是 ${cap} 周（${fmt(cap * rent.perWeek, d.currency)}）。`
+          : `This deposit is ${w.toFixed(1)} weeks' rent (${fmt(d.amount, d.currency)}). On a monthly rent of ${fmt(rent.perMonth, d.currency)}, the legal cap is ${cap} weeks (${fmt(cap * rent.perWeek, d.currency)}).`,
         Math.round((d.amount - cap * rent.perWeek) * 100) / 100);
     }
     if (jurisdiction === 'england' && d.kind === 'holding') {
       const w = weeksOfRent(d.amount, rent);
       if (w > 1.01) add('eng-tfa-holding-deposit-cap', d.quote,
-        `This holding deposit is ${w.toFixed(1)} weeks' rent. The cap is one week (${fmt(rent.perWeek, d.currency)}).`,
+        zh ? `这笔定金相当于 ${w.toFixed(1)} 周房租。按月租 ${fmt(rent.perMonth, d.currency)} 计算，上限是一周（${fmt(rent.perWeek, d.currency)}）。`
+          : `This holding deposit is ${w.toFixed(1)} weeks' rent. On a monthly rent of ${fmt(rent.perMonth, d.currency)}, the cap is one week (${fmt(rent.perWeek, d.currency)}).`,
         Math.round((d.amount - rent.perWeek) * 100) / 100);
     }
     if (jurisdiction === 'nyc' && d.kind === 'deposit' && d.amount > rent.perMonth + 0.01) {
       add('nyc-gol-7108-deposit-cap', d.quote,
-        `This deposit is ${fmt(d.amount, d.currency)}, more than one month's rent (${fmt(rent.perMonth, d.currency)}).`,
+        zh ? `这笔押金为 ${fmt(d.amount, d.currency)}，超过一个月房租（${fmt(rent.perMonth, d.currency)}）。`
+          : `This deposit is ${fmt(d.amount, d.currency)}, more than one month's rent (${fmt(rent.perMonth, d.currency)}).`,
         Math.round((d.amount - rent.perMonth) * 100) / 100);
     }
   }
   return out;
 }
 
+// Only an explicit place or statute counts; a currency symbol alone says nothing (Scotland and Wales use £ too).
 function guessJurisdiction(text: string): string {
-  if (/£|England|Housing Act|assured (shorthold )?tenancy|Tenant Fees Act/i.test(text)) return 'england';
-  if (/\$|New York|NYC|Real Property Law|Rent Stabiliz/i.test(text)) return 'nyc';
+  if (/Scotland|Scottish|private residential tenancy|Wales|Welsh|occupation contract|Northern Ireland/i.test(text)) return 'other';
+  if (/\bEngland\b|Housing Act 1988|assured (shorthold |periodic )?tenancy|Tenant Fees Act|Renters['’] Rights Act/i.test(text)) return 'england';
+  if (/New York|\bNYC\b|Real Property Law|General Obligations Law|Rent Stabiliz/i.test(text)) return 'nyc';
   return 'other';
 }
 
@@ -66,14 +72,16 @@ export async function analyze(pages: Page[], library: LibraryRule[], extractFn: 
   const text = pages.map(p => p.text).join('\n\f\n');
   const { data, refused, usage } = await extractFn(text, library, lang);
   const jurisdiction = data.jurisdiction !== 'other' ? data.jurisdiction : guessJurisdiction(text);
-  const computed = moneyChecks(pages, jurisdiction, rules);
+  // Outside England and NYC none of the 28 rules apply: report that instead of applying them.
+  if (jurisdiction === 'other') return { jurisdiction, refused, findings: [], model: (usage as { model?: string } | undefined)?.model, stats: { proposed: data.findings.length, verified: 0, dropped: data.findings.length, computed: 0 } };
+  const computed = moneyChecks(pages, jurisdiction, rules, lang);
   const clauses = segment(pages);
   const verified: Finding[] = [];
   let dropped = 0;
   for (const f of data.findings) {
     const r = rules.get(f.rule_id);
     const v = verifyQuote(f.quote, pages, clauses);
-    if (!r || !v.found) { dropped++; continue; }
+    if (!r || !v.found || r.jurisdiction !== jurisdiction) { dropped++; continue; }
     // numeric caps are owned by code: skip the model's version of a computed rule
     if (computed.some(c => c.rule_id === f.rule_id)) continue;
     if (verified.some(x => x.rule_id === f.rule_id && x.quote === f.quote)) continue;

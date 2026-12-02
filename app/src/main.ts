@@ -149,7 +149,8 @@ function result(v: Extract<View, { name: 'result' }>) {
           <ul class="legend">${['illegal', 'risky', 'check', 'clear'].filter(k => count[k]).map(k => `<li class="lg-${k}"><span class="dot"></span>${esc(t().legend[k])} <b>${count[k]}</b></li>`).join('')}</ul>
           <p class="ok">${esc(t().verified(report.findings.length))}</p>
           ${redactionLine(redactions)}
-          ${report.findings.length === 0 ? `<p class="empty">${esc(t().none)}</p>` : ''}
+          ${report.findings.length === 0 ? `<p class="empty">${esc(report.jurisdiction === 'other' ? t().outOfScope : t().none)}</p>` : ''}
+          ${v.sample ? `<p class="sample-tag">${esc(t().sampleTag)}</p>` : ''}
         </section>
         ${findings.length ? `<h2 class="ftitle">${esc(t().findingsTitle)}</h2><ol class="cards">${findings.map(card).join('')}</ol>
           <a class="btn primary wide" href="#email">${esc(t().emailTitle)}</a>` : ''}
@@ -205,6 +206,8 @@ async function check(pages: Page[], sample = false) {
     const res = await fetch('/api/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pages: clean, lang }) });
     const data = await res.json();
     if (!res.ok) return setView({ name: 'error', code: data.error ?? 'network' });
+    // a blocked or empty model answer is not a clean lease
+    if (data.refused && !(data.findings ?? []).length) return setView({ name: 'error', code: 'incomplete' });
     setView({ name: 'result', pages: clean, redactions, report: data as Report, sample: false });
   } catch { setView({ name: 'error', code: 'network' }); }
 }

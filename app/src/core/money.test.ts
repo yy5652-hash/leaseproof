@@ -29,3 +29,18 @@ describe('money', () => {
     expect(findRent('Monthly rent: $2,450.00 per month.')!.currency).toBe('USD');
   });
 });
+
+describe('rent figures without a thousands separator (judge review 12-02)', () => {
+  it('reads £1300 and £1,300 the same way', () => {
+    expect(findRent('The Rent is £1300 per calendar month.')?.perMonth).toBe(1300);
+    expect(findRent('The Rent is £1,300 per calendar month.')?.perMonth).toBe(1300);
+    expect(findRent('Rent of $2450.50 per month.')?.perMonth).toBe(2450.5);
+  });
+  it('a five-week deposit on £1300 a month is within the cap', () => {
+    const t = 'The Rent is £1300 per calendar month.\nThe Tenant shall pay a deposit of £1500.';
+    const rent = findRent(t)!;
+    const [d] = findDeposits(t, rent);
+    expect(d.amount).toBe(1500);
+    expect(d.amount / rent.perWeek).toBeLessThanOrEqual(5.01);
+  });
+});

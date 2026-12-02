@@ -146,7 +146,7 @@
   "id": "eng-rra-rent-in-advance",
   "jurisdiction": "england",
   "title": "Rent in advance limit",
-  "rule": "Before the tenancy is entered into no rent may be required or taken (except a holding deposit/deposit); after signing, only initial rent (first rent period plus up to the first 28 days) can be due in advance, and later rent may not be due in advance.",
+  "rule": "Before the tenancy is entered into no rent may be required or taken (except a holding deposit or deposit). After signing, only the initial rent may be due in advance: the rent for the first rent period and for any later periods that end within 28 days of the start of the first period. Later rent may not be required in advance.",
   "citation": "Renters' Rights Act 2025 s.8 (HA 1988 s.4B); s.9 (Tenant Fees Act 2019 Sch.1 para 1(1A), s.5A)",
   "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/9/enacted",
   "params": {
@@ -161,7 +161,7 @@
   "id": "eng-rra-rent-increase-s13",
   "jurisdiction": "england",
   "title": "Rent increases once a year via section 13",
-  "rule": "Rent can rise only by a section 13 notice (or agreement/tribunal), not earlier than 52 weeks after the tenancy start or last increase, and the tribunal route is available to challenge it.",
+  "rule": "Rent can rise only through the section 13 notice process, no earlier than 52 weeks after the tenancy start or the last increase; the tenant can challenge the increase at the First-tier Tribunal. A clause that sets automatic or landlord-chosen increases outside this process is unenforceable.",
   "citation": "Renters' Rights Act 2025 ss.6-7; Housing Act 1988 s.13(2), (3A); SI 2026/421 reg 7",
   "source_url": "https://www.legislation.gov.uk/ukpga/1988/50/section/13",
   "params": {

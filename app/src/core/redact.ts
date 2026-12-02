@@ -17,8 +17,9 @@ const PATTERNS: [string, RegExp, string][] = [
 ];
 
 // "Tenant: Jane Smith", "Landlord(s): Acme Lettings Ltd", "between John Doe ("the Tenant")"
-const NAMED_PARTY = /\b((?:Tenant|Landlord|Lessee|Lessor|Guarantor|Agent)\(?s?\)?(?:'s name)?\s*[:\-]\s*)([A-Z][\w'.-]+(?:\s+[A-Z][\w'.-]+){0,4})/g;
-const DEFINED_PARTY = /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3})(\s*\(\s*"?(?:the\s+)?"?(?:Tenant|Landlord|Guarantor)s?"?\s*\))/g;
+// Labels include "Tenant name:", "Landlord's full name -", "Name of Tenant:"; names may be any script (José García, 张伟).
+const NAMED_PARTY = /((?:\b(?:Tenant|Landlord|Lessee|Lessor|Guarantor|Agent|Occupant)\(?s?\)?(?:['’]s)?(?:\s+(?:full\s+)?name)?|\bName\s+of\s+(?:the\s+)?(?:Tenant|Landlord|Guarantor|Agent)s?)\s*[:\-–]\s*)((?:\p{Lu}(?:[\p{L}'’-]+|\.)(?:[ \t]+\p{Lu}(?:[\p{L}'’-]+|\.)){0,4})|\p{Script=Han}{2,4})/gu;
+const DEFINED_PARTY = /(?<![\p{L}])(\p{Lu}\p{Ll}+(?:[ \t]+\p{Lu}\p{Ll}+){1,3})(\s*\(\s*["“]?(?:the\s+)?["“]?(?:Tenant|Landlord|Guarantor)s?["”]?\s*\))/gu;
 
 export function redact(input: string): RedactResult {
   const counts = new Map<string, number>();
