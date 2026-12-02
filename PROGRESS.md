@@ -44,3 +44,7 @@
 - 检查中：显示去敏后的合同正文（去掉的信息画成黑条）+ 扫描线。
 - 结果页：GPTZero 式，左边原文按严重程度彩色高亮，右边固定面板（结论、涉及金额、条款占比条和图例、可展开发现卡片）；点高亮 ↔ 展开卡片，卡片「在合同中查看」跳回原文。配色仍是北斋色板。
 - 已部署（deploy.sh healthy，线上 index-D93Njceb.js）。视频 v4 里的网站截图还是旧界面，需重拍重渲。
+
+## 2026-12-02 提交材料
+- 公开仓库 https://github.com/yy5652-hash/leaseproof（README 面向评委，含 AI 工具声明；docs/ 截图）。
+- 视频 v5 横屏 720p（<10 MB 上传限制）YouTube 不公开列出：https://youtu.be/Lz-eIIKHdM0 ，封面用 cover-v3 裁 16:9。
