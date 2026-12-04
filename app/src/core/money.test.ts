@@ -44,3 +44,17 @@ describe('rent figures without a thousands separator (judge review 12-02)', () =
     expect(d.amount / rent.perWeek).toBeLessThanOrEqual(5.01);
   });
 });
+
+describe('more rent and deposit formats (review round 2)', () => {
+  it.each([
+    ['The monthly rent is £1,300.', 1300], ['Rent of £1,300 is payable on the 1st of each month.', 1300],
+    ['The rent is 1,300 GBP per month.', 1300], ['Rent: $2,450.00/mo', 2450], ['The rent is £1.300 per month.', 1300],
+    ['The rent is £300 per week.', 1300], ['The annual rent is £15,600.', 1300],
+  ])('%s', (s, v) => expect(findRent(s as string)?.perMonth).toBeCloseTo(v as number, 2));
+  it('reads fractional and worded multiples of rent', () => {
+    const rent = findRent('The Rent is £1,300 per calendar month.')!;
+    expect(findDeposits("The deposit shall be 1.5 months' rent.", rent)[0].amount).toBe(1950);
+    expect(findDeposits("The deposit shall be one and a half months' rent.", rent)[0].amount).toBe(1950);
+    expect(findDeposits('The deposit of £1,950 will be protected in a government-approved scheme within 30 days.', rent)[0].amount).toBe(1950);
+  });
+});

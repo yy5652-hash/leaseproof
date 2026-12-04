@@ -81,7 +81,7 @@ function busy(msg: 'reading' | 'checking') {
 
 function redactionLine(red: Redaction[]) {
   if (!red.length) return '';
-  const parts = red.map(r => { const k = t().kinds[r.kind] ?? r.kind; return lang === 'zh' ? `${r.count} ${k}` : `${r.count} ${k}${r.count > 1 ? (k.endsWith('s') ? 'es' : 's') : ''}`; });
+  const parts = red.map(r => { const k = t().kinds[r.kind] ?? r.kind; return lang === 'zh' ? `${r.count} ${k}` : r.count > 1 && k === 'date of birth' ? `${r.count} dates of birth` : `${r.count} ${k}${r.count > 1 ? (k.endsWith('s') ? 'es' : 's') : ''}`; });
   return `<p class="redacted"><span>${esc(t().removed)}</span> ${esc(parts.join(lang === 'zh' ? '、' : ', '))}</p>`;
 }
 
@@ -105,7 +105,8 @@ function result(v: Extract<View, { name: 'result' }>) {
   const findings = [...report.findings].sort((a, b) => SEV_ORDER[a.severity] - SEV_ORDER[b.severity]);
   const fix = findings.filter(f => f.severity !== 'check');
   const ask = findings.filter(f => f.severity === 'check');
-  const stake = fix.filter(f => STAKE.has(f.rule_id)).reduce((n, f) => n + (f.amount ?? 0), 0);
+  // a model-reported deposit figure is the whole deposit, not the excess: only code-computed caps count towards the total
+  const stake = fix.filter(f => STAKE.has(f.rule_id) && !(f.origin === 'model' && /deposit-cap/.test(f.rule_id))).reduce((n, f) => n + (f.amount ?? 0), 0);
   const rows = pages.flatMap(p => p.text.split('\n')).filter(l => l.trim()).map(text => ({ text, head: /^\s*\d{1,2}\.?\s+[A-Z][\w\s]{0,40}$/.test(text), fs: [] as { f: Finding; i: number }[] }));
   findings.forEach((f, i) => {
     const key = normalize(stripNo(f.quote)).replace(/^"|"$/g, '').slice(0, 40);
@@ -151,6 +152,7 @@ function result(v: Extract<View, { name: 'result' }>) {
           ${redactionLine(redactions)}
           ${report.findings.length === 0 ? `<p class="empty">${esc(report.jurisdiction === 'other' ? t().outOfScope : t().none)}</p>` : ''}
           ${v.sample ? `<p class="sample-tag">${esc(t().sampleTag)}</p>` : ''}
+          ${report.refused ? `<p class="partial" role="status">${esc(t().partial)}</p>` : ''}
         </section>
         ${findings.length ? `<h2 class="ftitle">${esc(t().findingsTitle)}</h2><ol class="cards">${findings.map(card).join('')}</ol>
           <a class="btn primary wide" href="#email">${esc(t().emailTitle)}</a>` : ''}
@@ -206,7 +208,7 @@ async function check(pages: Page[], sample = false) {
     const res = await fetch('/api/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pages: clean, lang }) });
     const data = await res.json();
     if (!res.ok) return setView({ name: 'error', code: data.error ?? 'network' });
-    // a blocked or empty model answer is not a clean lease
+    // a blocked or empty model answer is not a clean lease; with code-computed findings it is a partial check
     if (data.refused && !(data.findings ?? []).length) return setView({ name: 'error', code: 'incomplete' });
     setView({ name: 'result', pages: clean, redactions, report: data as Report, sample: false });
   } catch { setView({ name: 'error', code: 'network' }); }

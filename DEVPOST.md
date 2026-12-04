@@ -25,7 +25,7 @@ Paste a lease, attach a PDF or drop one on the page. About 30 seconds later the 
 - **Word-for-word quote verification.** Every quote the model returns is matched against the lease text; a finding whose quote is not in the file is discarded, so every finding points to a real line of the lease.
 - **Deposit caps in code, not in the model.** Deposit and holding-deposit caps are calculated from the parsed rent, and the finding shows the rent and cap it used.
 - **Scope checks.** A lease that names neither England nor New York City gets an out-of-scope notice instead of English findings; a blocked model answer is shown as an incomplete check, never as a clean lease.
-- TypeScript front end (Vite, pdf.js) and Node server in Docker behind nginx, with a self-checking deploy that rolls back on failure. 17 unit tests.
+- TypeScript front end (Vite, pdf.js) and Node server in Docker behind nginx, with a self-checking deploy that rolls back on failure. 39 unit tests.
 
 ## Tested on 60 synthetic leases
 60 synthetic leases (30 England, 30 NYC) assembled from 155 clause wordings written by a different AI model and checked against the statutes, run through the exact production pipeline:

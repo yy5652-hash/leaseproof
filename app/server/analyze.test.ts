@@ -40,3 +40,28 @@ describe('scope (judge review 12-02)', () => {
     expect(r.rent?.perMonth).toBe(1300);
   });
 });
+
+describe('jurisdiction settling (review round 2)', () => {
+  const none = (j: 'england' | 'nyc' | 'other') => async () => ({ refused: false, usage: {}, data: { jurisdiction: j, findings: [] } });
+  const dep = '\n1.1 The Rent is £1,000 per calendar month.\n2.1 The Tenant shall pay a deposit of £1,500 on signing.';
+  it('an English lease governed by the law of England and Wales stays English', async () => {
+    const r = await analyze([{ page: 1, text: 'ASSURED TENANCY AGREEMENT under the Housing Act 1988. This agreement is governed by the law of England and Wales.' + dep }], lib, none('other'));
+    expect(r.jurisdiction).toBe('england');
+  });
+  it('a lease that names Scotland overrides a model that says England', async () => {
+    const r = await analyze([{ page: 1, text: 'PRIVATE RESIDENTIAL TENANCY, Edinburgh, Scotland.' + dep }], lib, none('england'));
+    expect(r.jurisdiction).toBe('other');
+  });
+  it('New York State outside the city is not NYC', async () => {
+    const r = await analyze([{ page: 1, text: 'RESIDENTIAL LEASE, Buffalo, New York 14201. The rent is $1,200 per month and the security deposit is $2,400.' }], lib, none('other'));
+    expect(r.jurisdiction).toBe('other');
+  });
+});
+
+describe('one deposit stated twice (review round 2)', () => {
+  it('reports the cap breach once', async () => {
+    const p = [{ page: 1, text: "ASSURED TENANCY AGREEMENT (England)\n1.1 The monthly rent is £1,300, payable on the 1st of each month.\n2.1 The deposit shall be 1.5 months' rent, payable on signing.\n2.2 The deposit of £1,950 will be protected in a government-approved scheme within 30 days." }];
+    const r = await analyze(p, lib, async () => ({ refused: false, usage: {}, data: { jurisdiction: 'england' as const, findings: [] } }));
+    expect(r.findings.filter(f => f.rule_id === 'eng-tfa-deposit-cap').map(f => f.amount)).toEqual([450]);
+  });
+});

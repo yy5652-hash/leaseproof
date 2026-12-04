@@ -50,16 +50,17 @@ export interface QuoteMatch { found: boolean; page?: number; clauseId?: string; 
  *  A trailing ellipsis in the quote is allowed: the prefix must match. */
 export function verifyQuote(quote: string, pages: Page[], clauses: Clause[] = segment(pages)): QuoteMatch {
   const q = normalize(quote).replace(/^"|"$/g, '').replace(/(\.\.\.|…)\s*$/, '').trim();
-  if (q.length < 12) return { found: false, score: 0 };
+  // too short to pin a clause down ("the tenant shall pay" is in every lease)
+  if (q.length < 30 || q.split(/\s+/).length < 6) return { found: false, score: 0 };
   for (const c of clauses) {
     if (normalize(c.text).includes(q)) return { found: true, page: c.page, clauseId: c.id, score: 1 };
   }
   // quote may straddle a page/clause boundary
+  // a quote may run over a page break inside one clause, but not across clause numbers
   const whole = normalize(pages.map(p => p.text).join('\n'));
-  if (whole.includes(q)) {
-    const firstWords = q.slice(0, 24);
-    const c = clauses.find(cl => normalize(cl.text).includes(firstWords));
-    return { found: true, page: c?.page, clauseId: c?.id, score: 1 };
+  if (whole.includes(q) && !/(^|\s)\d{1,2}(\.\d{1,2})*\.?\s+\S/.test(q.slice(3))) {
+    const c = clauses.find(cl => normalize(cl.text).includes(q.slice(0, 24)));
+    if (c) return { found: true, page: c.page, clauseId: c.id, score: 1 };
   }
   return { found: false, score: 0 };
 }

@@ -1,5 +1,5 @@
-// Model step: Claude reads the (already redacted) lease and maps clauses to rules
-// from our verified library. It only proposes; quotes are checked in code afterwards.
+// Model step: a language model (Gemini in production; Claude or a local model are also wired) reads the
+// already redacted lease and maps clauses to our rule library. It only proposes; quotes are checked in code afterwards.
 import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';

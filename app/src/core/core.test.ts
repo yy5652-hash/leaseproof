@@ -54,3 +54,15 @@ describe('name redaction formats (judge review 12-02)', () => {
     expect(r).toContain('Landlord name: [NAME]');
   });
 });
+
+describe('more redaction formats (review round 2)', () => {
+  it.each([
+    ['TENANT: JANE SMITH', 'TENANT: [NAME]'], ['Tenant 1: Jane Smith', 'Tenant 1: [NAME]'], ['Signed: Jane Smith', 'Signed: [NAME]'],
+    ['The Tenant is Jane Smith.', 'The Tenant is [NAME].'], ['Tenant\nJane Smith', 'Tenant\n[NAME]'], ['Tenant: Jane van der Berg', 'Tenant: [NAME]'],
+    ['Flat 2, 7 Mill Close, London', 'Flat 2, [ADDRESS], London'], ['New York, New York 10118', 'New York, New York [ZIP]'],
+    ['1. Tenant\nThe Tenant shall pay the rent.', '1. Tenant\nThe Tenant shall pay the rent.'],
+  ])('%s', (input, out) => expect(redact(input as string).text).toBe(out));
+  it('rejects quotes too short to identify a clause', () => {
+    expect(verifyQuote('the tenant shall pay', pages).found).toBe(false);
+  });
+});

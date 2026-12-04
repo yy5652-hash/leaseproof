@@ -92,7 +92,7 @@
  {
   "id": "eng-tfa-holding-deposit-repay",
   "jurisdiction": "england",
-  "title": "Holding deposit must be repaid within 7 days (ADDED)",
+  "title": "Holding deposit must be repaid within 7 days",
   "rule": "A holding deposit must be repaid within 7 days of the tenancy being agreed, the landlord deciding not to proceed, or the 15-day deadline for agreement passing, unless a Sch.2 exception applies and written notice is given within 7 days.",
   "citation": "Tenant Fees Act 2019 Sch.2 paras 2(1), 3, 4, 5",
   "source_url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/2",
@@ -329,7 +329,7 @@
  {
   "id": "nyc-gol-7103-deposit-trust",
   "jurisdiction": "nyc",
-  "title": "Deposit held in trust (ADDED)",
+  "title": "Deposit held in trust",
   "rule": "A security deposit must be held in trust and not mingled with the landlord's own money; for buildings with six or more units it must go in an interest-bearing account, and tenants must be told the bank's name and address.",
   "citation": "General Obligations Law s.7-103(1), (2), (2-a)",
   "source_url": "https://www.nysenate.gov/legislation/laws/GOB/7-103",
@@ -342,7 +342,7 @@
  {
   "id": "nyc-rpl-226c-renewal-notice",
   "jurisdiction": "nyc",
-  "title": "Notice of rent increase of 5% or more or non-renewal (ADDED)",
+  "title": "Notice of rent increase of 5% or more or non-renewal",
   "rule": "Landlord must give at least 30 days (under 1 year of occupancy or lease), 60 days (1-2 years) or 90 days (over 2 years) notice before a lease ends if it will raise rent by 5% or more or not renew.",
   "citation": "Real Property Law s.226-c",
   "source_url": "https://www.nysenate.gov/legislation/laws/RPP/226-C",
@@ -358,7 +358,7 @@
  {
   "id": "nyc-rpl-235e-late-notice",
   "jurisdiction": "nyc",
-  "title": "Written notice of missed rent within 5 days (ADDED)",
+  "title": "Written notice of missed rent within 5 days",
   "rule": "If rent is not received within five days of the due date, the landlord must send a written notice of non-receipt by certified mail.",
   "citation": "Real Property Law s.235-e(d)",
   "source_url": "https://www.nysenate.gov/legislation/laws/RPP/235-E",

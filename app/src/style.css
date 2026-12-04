@@ -140,6 +140,7 @@ mark.hl.active { outline: 2px solid var(--c); outline-offset: 1px; }
 .lg-check .dot, .card.sev-check .dot { background: var(--foam); }
 .lg-clear .dot { background: color-mix(in srgb, var(--ok) 45%, var(--rule)); }
 .verdict .ok, .verdict .redacted { margin: 4px 0; font-size: 14px; }
+.partial { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--ochre) 14%, transparent); color: var(--ink); font-size: 14px; }
 .sample-tag { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--foam); }
 .ftitle { font: 600 15px var(--sans); color: var(--foam); margin: 4px 4px -6px; }
 .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
